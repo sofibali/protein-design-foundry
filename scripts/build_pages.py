@@ -776,6 +776,43 @@ def nextstep(page):
             '</div>')
 
 
+def check_ids(page, html):
+    """Every getElementById in the page must name an element the page has.
+
+    Neither checker looks at a rendered page, and this is the fault that gets
+    through: delete a section from the markup, leave the line that fills it in
+    the script, and the whole script dies at that line with a TypeError. Every
+    section after it renders blank. It happened on 2026-11-30 - the landing
+    page went out with three empty headings and no styling - and it is cheap
+    to catch here, because both halves are in the same file.
+    """
+    ids = set(re.findall(r'\bid="([a-zA-Z0-9_-]+)"', html))
+    missing = sorted(set(re.findall(r"getElementById\('([^']+)'\)", html)) - ids)
+    if missing:
+        sys.exit(f"{page}: the script fills elements the page does not have: "
+                 f"{', '.join(missing)}")
+
+
+def check_css_braces(page, html):
+    """The inline stylesheet has to close every block it opens.
+
+    Same day, same cause: a regex that replaced the palette ran past the end
+    of the print block and took its closing brace with it, so every rule after
+    it was swallowed and all four pages rendered unstyled.
+    """
+    for m in re.finditer(r'<style>(.*?)</style>', html, re.S):
+        depth = 0
+        for ch in m.group(1):
+            if ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+            if depth < 0:
+                sys.exit(f"{page}: a stylesheet closes a block it never opened")
+        if depth:
+            sys.exit(f"{page}: a stylesheet leaves {depth} block(s) unclosed")
+
+
 def bundle(page, src_tag, var, payload):
     """Inline one data blob into one page and write it to dist/."""
     blob = json.dumps(payload, indent=1, sort_keys=False)
@@ -806,6 +843,9 @@ def bundle(page, src_tag, var, payload):
     if kit_tag in html:
         html = html.replace(kit_tag, "<script>\n%s</script>"
                             % (PAGES / "figkit.js").read_text(encoding="utf-8"))
+
+    check_ids(page, html)
+    check_css_braces(page, html)
 
     leftover = re.findall(r'<script src="([^"]+)"', html)
     if leftover:

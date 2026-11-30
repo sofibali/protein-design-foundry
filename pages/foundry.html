@@ -28,6 +28,17 @@
 
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
+  @media print{
+    :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
+          --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
+    .tabs,.next,.skip,.topbar{display:none !important}
+    details{display:block !important}
+    details > *{display:revert !important}
+    details .ddb,details .why,details .gitems,.egd .eg{display:block !important}
+    .sheet,.elev{background:#fff !important}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
+    section,article,.head1,.pf,.gi,.wf{break-inside:avoid}
+  }
   /* ---- the site's one palette ----------------------------------------
      Deep teal, one hue, the same eight tokens on every page. The SAME set is
      in static/css/main.css for the Jekyll pages: change both together or the
@@ -320,9 +331,9 @@
   // Nothing planned, modelled, or arithmetic over hardware that is not
   // installed goes on this page - see the comment above `what:` in
   // _data/stages.yml for why.
+  // The two halves sit under the section's own heading now, so there is no
+  // sub-heading and no lede of their own to write.
   const HD = F.what;
-  document.getElementById('hd-t').textContent = HD.title;
-  document.getElementById('hd-lede').textContent = HD.lede;
   document.getElementById('heads').innerHTML = HD.halves.map(h =>
     `<div class="head1"><div class="fig">${esc(h.fig)}</div>
       <h3>${esc(h.name)}</h3>

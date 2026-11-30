@@ -28,6 +28,20 @@
 
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
+  @media print{
+    :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
+          --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
+    .tabs,.next,.skip,.topbar{display:none !important}
+    details{display:block !important}
+    details > *{display:revert !important}
+    details .ddb,details .why,details .gitems{display:block !important}
+    .bd[hidden]{display:block !important}
+    .lbd[hidden]{display:block !important}
+    .chev{display:none !important}
+    .sheet,.elev{background:#fff !important}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
+    section,article,.lev,.gi,.wf{break-inside:avoid}
+  }
   /* ---- the site's one palette ----------------------------------------
      Deep teal, one hue, the same eight tokens on every page. The SAME set is
      in static/css/main.css for the Jekyll pages: change both together or the

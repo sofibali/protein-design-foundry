@@ -28,6 +28,19 @@
 
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
+  @media print{
+    :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
+          --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
+    .tabs,.next,.skip,.topbar{display:none !important}
+    details{display:block !important}
+    details > *{display:revert !important}
+    details .ddb,details .why,details .gitems{display:block !important}
+    details > summary{list-style:none}
+    .guide summary::before{display:none}
+    .sheet,.elev{background:#fff !important}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
+    section,article,.lev,.gi,.wf{break-inside:avoid}
+  }
 /* A label every assistive technology can reach, placed off-screen rather than
    display:none, which would remove it from the accessibility tree too. */
   .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
