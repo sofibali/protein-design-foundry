@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Propose a Campaign</title>
 <style>
-  /* --muted carries most of the explanatory text on this page. At #8e8e93 on
+  /* --ink-dim carries most of the explanatory text on this page. At #8e8e93 on
      white it is 3.26:1, under the 4.5:1 WCAG AA needs for body text. #6e6e73
      is 5.07:1 and passes. It cannot be one value for both themes: #6e6e73 on
      the dark background is only 3.63:1, so dark keeps #8e8e93, which is
@@ -29,36 +29,37 @@
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
   @media print{
-    :root{--bg:#fff;--ink:#000;--muted:#333;--rule:#999}
-    .path,.next,.skip,.nav{display:none !important}
-    details{display:block !important}
-    details > *{display:revert !important}
-    details .ddb,details .why,details .gitems{display:block !important}
-    details > summary{list-style:none}
-    .guide summary::before{display:none}
-    .sheet,.elev{background:#fff !important}
-    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
-    section,article,.lev,.gi,.wf{break-inside:avoid}
-  }
+  /* ---- the site's one palette ----------------------------------------
+     Deep teal, one hue, the same eight tokens on every page. The SAME set is
+     in static/css/main.css for the Jekyll pages: change both together or the
+     two halves of the site drift apart.
 
-/* A label every assistive technology can reach, placed off-screen rather than
-   display:none, which would remove it from the accessibility tree too. */
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-/* Questions on the left, one at a time. The pipeline on the right rebuilds
-   on every answer. Workflow ids, gates and minutes mirror data/protocols.yml. */
-:root{
-  --bg:#fff; --panel:#fafafa; --ink:#1d1d1f; --muted:#6e6e73; --rule:#d2d2d7;
-  --field:#fff; --accent:#0072B2; --ok:#009E73; --warn:#E69F00; --stop:#D55E00;
-  --font:"Helvetica Neue",Helvetica,Arial,sans-serif; color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141416; --panel:#1c1c1f; --ink:#f2f2f4; --muted:#8e8e93; --rule:#3a3a3d;
-  --field:#242427; --accent:#5aa9e6; --ok:#3fc39b; --warn:#e8b14a; --stop:#f0794b;
-  color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141416; --panel:#1c1c1f; --ink:#f2f2f4; --muted:#8e8e93;
-  --rule:#3a3a3d; --field:#242427; --accent:#5aa9e6; --ok:#3fc39b; --warn:#e8b14a;
-  --stop:#f0794b; color-scheme:dark}
+     Measured (light / dark), text on --bg: --ink 16.5 / 15.4, --ink-dim
+     5.6 / 7.0, --accent 4.9 / 9.7. Every body pair clears 4.5:1 on --bg,
+     --surface and --surface-2. The one pair that does not is --accent on
+     --accent-soft, 4.2:1 in light, so --accent-soft only ever carries
+     --ink (14.3:1). */
+  :root {
+    --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
+    --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
+    --accent:#0b7a6e; --accent-soft:#d6ebe8;
+    --field:#ffffff; color-scheme:light dark;
+    --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  /* The two dark blocks must carry the SAME token names. check_templates.py
+     compares them and fails the build when one gains a token the other
+     lacks - that bug shipped once and left muted text at its light value on
+     a dark page. */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+  }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;
   line-height:1.5;-webkit-font-smoothing:antialiased;
@@ -74,15 +75,15 @@ h1{font-weight:400;font-size:clamp(23px,3vw,30px);margin:0 0 20px;letter-spacing
 .s:first-of-type{border-top:0;padding-top:0}
 .s.on{opacity:1;transform:none}
 .s[hidden]{display:none}
-.k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+.k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-dim);
    font-weight:600;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .c{font:inherit;font-size:14px;color:var(--ink);background:var(--field);cursor:pointer;
    border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
-.c:hover{border-color:var(--muted)}
+.c:hover{border-color:var(--ink-dim)}
 .c[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.c.bad[aria-pressed="true"]{background:var(--stop);border-color:var(--stop);color:#fff}
-.c.mid[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#1d1d1f}
+.c.bad[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.c.mid[aria-pressed="true"]{background:var(--ink-dim);border-color:var(--ink-dim);color:#1d1d1f}
 input,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--field);
   border:1px solid var(--rule);border-radius:9px;padding:9px 11px}
 textarea{resize:vertical;min-height:72px;overflow:hidden}
@@ -92,43 +93,43 @@ textarea{resize:vertical;min-height:72px;overflow:hidden}
 
 /* the pipeline */
 aside{position:sticky;top:14px}
-.bp{border:1px solid var(--rule);border-radius:13px;background:var(--panel);
+.bp{border:1px solid var(--rule);border-radius:13px;background:var(--surface);
     padding:15px 16px 17px;margin-bottom:11px}
 .bp.alt{background:transparent}
 .bph{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
 .bph b{font-weight:600;font-size:15.5px}
-.bph .d0{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bps{font-size:12.5px;color:var(--muted);margin-bottom:11px}
+.bph .d0{margin-left:auto;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.bps{font-size:12.5px;color:var(--ink-dim);margin-bottom:11px}
 ol.steps{list-style:none;margin:0;padding:0}
 ol.steps li{display:grid;grid-template-columns:46px 34px 1fr auto;gap:9px;align-items:center;
   padding:5px 0;border-top:1px solid var(--rule);font-size:13.5px}
 ol.steps li:first-child{border-top:0}
-ol.steps .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+ol.steps .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-dim)}
   ol.steps .gl svg{display:block;width:46px;height:auto}
   svg .ln{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
-  svg .mu{fill:none;stroke:var(--muted);stroke-width:1}
+  svg .mu{fill:none;stroke:var(--ink-dim);stroke-width:1}
   svg .dash{stroke-dasharray:3 2.5}
   svg .fl,svg .none{stroke:none}
   svg text.lb{font-size:8.5px;fill:var(--ink)}
-  svg text.sm{font-size:7.5px;fill:var(--muted)}
+  svg text.sm{font-size:7.5px;fill:var(--ink-dim)}
 ol.steps .g{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.03em}
 ol.steps li.off{opacity:.42}
-ol.steps li.off .g{color:var(--muted);text-decoration:line-through}
+ol.steps li.off .g{color:var(--ink-dim);text-decoration:line-through}
 .cost{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:12.5px;
-  color:var(--muted);font-variant-numeric:tabular-nums}
+  color:var(--ink-dim);font-variant-numeric:tabular-nums}
 .flag{font-size:12.5px;margin-top:8px;display:grid;grid-template-columns:13px 1fr;gap:7px}
-.flag.stop{color:var(--stop)} .flag.warn{color:var(--warn)} .flag.ok{color:var(--muted)}
+.flag.stop{color:var(--ink)} .flag.warn{color:var(--ink-dim)} .flag.ok{color:var(--ink-dim)}
 .empty{border:1px dashed var(--rule);border-radius:13px;padding:22px 16px;text-align:center;
-  color:var(--muted);font-size:13.5px}
+  color:var(--ink-dim);font-size:13.5px}
 button.send{width:100%;margin-top:4px;border:0;border-radius:10px;background:var(--ink);
   color:var(--bg);font:inherit;font-weight:500;font-size:15px;padding:11px;cursor:pointer}
 button.send:disabled{opacity:.3;cursor:not-allowed}
 .acts{display:grid;gap:7px}
 button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-.note{font-size:12px;color:var(--muted);margin-top:8px}
+.note{font-size:12px;color:var(--ink-dim);margin-top:8px}
 
-.nav{font-size:12.5px;color:var(--muted);margin:-12px 0 22px}
-.nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.nav{font-size:12.5px;color:var(--ink-dim);margin:-12px 0 22px}
+.nav a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ink);border-bottom-color:var(--rule)}
 
 /* Guidance, not a gate. These four used to sit on the landing page under
@@ -140,26 +141,26 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
   cursor:pointer;list-style:none;padding-left:21px;position:relative}
 .guide summary::-webkit-details-marker{display:none}
 .guide summary::before{content:"";position:absolute;left:3px;top:50%;
-  width:6px;height:6px;border-right:1.6px solid var(--muted);
-  border-bottom:1.6px solid var(--muted);
+  width:6px;height:6px;border-right:1.6px solid var(--ink-dim);
+  border-bottom:1.6px solid var(--ink-dim);
   transform:translateY(-70%) rotate(-45deg);transition:transform .15s ease}
 .guide details[open] summary::before{transform:translateY(-30%) rotate(45deg)}
 .guide summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.guide summary::before{transition:none}}
 .guide .scope{font-size:11px;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--muted);margin-top:9px;line-height:1.5;max-width:70ch}
-.guide .g-note{font-size:13px;color:var(--muted);line-height:1.55;
+  color:var(--ink-dim);margin-top:9px;line-height:1.5;max-width:70ch}
+.guide .g-note{font-size:13px;color:var(--ink-dim);line-height:1.55;
   max-width:72ch;margin:12px 0 18px}
 .gitems{display:grid;gap:10px}
 .gi{border:1px solid var(--rule);border-radius:10px;padding:13px 15px}
 .gi h3{margin:0;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
-.gi .v{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
-.gi .do{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:9px;
+.gi .v{font-size:12.5px;color:var(--ink-dim);margin-top:4px;line-height:1.45}
+.gi .do{font-size:12.5px;color:var(--ink-dim);line-height:1.55;margin-top:9px;
   padding-top:9px;border-top:1px solid var(--rule);max-width:72ch}
 .gi .do b{color:var(--ink);font-weight:500}
-.sent{border:1px solid var(--ok);border-radius:11px;padding:13px 15px;margin-bottom:18px;font-size:14px}
+.sent{border:1px solid var(--accent);border-radius:11px;padding:13px 15px;margin-bottom:18px;font-size:14px}
 .sent b{font-family:ui-monospace,Menlo,monospace}
-.err{color:var(--stop);font-size:12.5px;margin-top:8px}
+.err{color:var(--ink);font-size:12.5px;margin-top:8px}
 @media (max-width:900px){.cols{grid-template-columns:1fr}aside{position:static}}
 @media (max-width:560px){.three{grid-template-columns:1fr}}
 </style>
@@ -421,7 +422,7 @@ function card(p, t) {
   const steps = ids.map(id => {
     const w = W[id];
     const off = (dead && w.g.includes('D6')) || (no('homolog') && id === '4.8');
-    const col = off ? 'var(--muted)' : (w.p || 'var(--ink)');
+    const col = off ? 'var(--ink-dim)' : (w.p || 'var(--ink)');
     const gl = STEP[w.d] ? figsvg(STEP[w.d](30, 17, col), w.n, 34, 60) : '';
     return `<li class="${off?'off':''}"><span class="gl">${gl}</span>
       <span class="id">${id}</span><span>${esc(w.n)}</span>

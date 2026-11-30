@@ -35,7 +35,7 @@ const G = {
     const an = Math.atan2(y2 - y1, x2 - x1), hh = gv(o, 'h', 4.2);
     const bx = x2 - Math.cos(an) * hh, by = y2 - Math.sin(an) * hh;
     const px = Math.sin(an) * hh * .52, py = -Math.cos(an) * hh * .52;
-    const col = gv(o, 'fill', 'var(--muted)');
+    const col = gv(o, 'fill', 'var(--ink-dim)');
     return G.l(x1, y1, bx, by, {c: gv(o, 'c', 'mu')})
       + `<path class="fl" fill="${col}" d="M${n1(x2)} ${n1(y2)}L${n1(bx + px)} ${n1(by + py)}`
       + `L${n1(bx - px)} ${n1(by - py)}Z"/>`;

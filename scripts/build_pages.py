@@ -717,49 +717,60 @@ PATH = [
     ("blueprint.html", "System blueprint",  "the machine the protocols run on"),
     ("intake.html",    "Propose a campaign", "send us a target"),
 ]
-PATHCSS = """<style>
-  .path{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 20px;padding:0;list-style:none;
-        border:1px solid var(--rule);border-radius:9px;overflow:hidden}
-  .path li{flex:1 1 150px;min-width:0}
-  .path a,.path span{display:block;padding:9px 12px;font-size:12.5px;text-decoration:none;
-        color:var(--muted);background:transparent;border-left:1px solid var(--rule);
-        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .path li:first-child a,.path li:first-child span{border-left:0}
-  .path a:hover{color:var(--ink);background:var(--tab-bg)}
-  .path a:focus-visible,.path span:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-  .path .n{font-variant-numeric:tabular-nums;margin-right:7px;opacity:.65}
-  .path [aria-current=step]{color:var(--ink);font-weight:500;background:var(--tab-bg)}
-  .next{margin:34px 0 0;font-size:13px}
-  .next a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
+# The tab bar, and its twin.
+#
+# THIS MARKUP AND CSS ARE DUPLICATED in static/css/main.css and
+# _layouts/default.html, which clothe the Jekyll half of the site. These four
+# pages are standalone files - they are mailed and opened off a disk - so they
+# cannot share a stylesheet with Jekyll, and the only way the bar looks like
+# one bar is for someone to change both. If you touch either, touch the other.
+#
+# It replaced two systems at once: a seven-link header on the Jekyll pages and
+# a numbered step strip here. Four tabs, the current one marked, nothing else.
+# Capabilities, projects and the inventory are not tabs; they are reached from
+# the landing page and from the link at the foot of every page.
+TABCSS = """<style>
+  .topbar{max-width:1150px;margin:0 auto;padding:16px 16px 0}
+  .brand{text-decoration:none;color:inherit;display:block;font-size:16px;
+        font-weight:600;letter-spacing:-.01em}
+  .brand span{display:block;color:var(--ink-dim);font-size:12.5px;font-weight:400}
+  .tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:14px 0 0}
+  .tabs a,.tabs span{padding:10px 14px;font-size:13.5px;color:var(--ink-dim);
+        text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;
+        white-space:nowrap}
+  .tabs a:hover{color:var(--ink)}
+  .tabs [aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);
+        font-weight:600}
+  .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:3px}
+  .tabs a:first-child,.tabs span:first-child{padding-left:0}
+  .next{margin:40px 0 0;font-size:13px}
+  .next a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--rule)}
   .next a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .skip{position:absolute;left:-9999px}
-  .skip:focus{left:8px;top:8px;z-index:50;position:fixed;background:var(--bg);color:var(--ink);
-        border:1px solid var(--ink);border-radius:7px;padding:9px 13px;font-size:13px}
+  .skip:focus{left:8px;top:8px;z-index:50;position:fixed;background:var(--surface);
+        color:var(--ink);border:1px solid var(--accent);border-radius:7px;
+        padding:9px 13px;font-size:13px}
 </style>"""
 
 
 def pathbar(page):
-    """Where this page sits in the path, as an ordered list."""
-    out = [PATHCSS, '<nav aria-label="Where you are"><ol class="path">']
-    for n, (href, label, _) in enumerate(PATH, 1):
-        num = f'<span class="n">{n}</span>'
+    """The tab bar: four tabs, the current one marked and not a link."""
+    out = [TABCSS,
+           '<div class="topbar">',
+           '<a class="brand" href="{{SITE}}/">Protein Design Foundry'
+           '<span>An automated protein design facility at UCSF Mission Bay.</span></a>',
+           '<nav class="tabs" aria-label="Sections">']
+    for href, label, _ in PATH:
         if href == page:
-            out.append(f'<li><span aria-current="step">{num}{label}</span></li>')
+            out.append(f'<span aria-current="page">{label}</span>')
         else:
-            out.append(f'<li><a href="{href}">{num}{label}</a></li>')
-    out.append('</ol></nav>')
+            out.append(f'<a href="{href}">{label}</a>')
+    out.append('</nav></div>')
     return "\n".join(out)
 
 
 def nextstep(page):
-    """The one link off the path: back to the site the four pages belong to.
-
-    Not a "next page" panel. The strip at the top of every page already links
-    the other three, so a panel naming one of them again was a second button
-    to a place the reader could already see. What no page could reach from
-    here was the Jekyll site - capabilities, projects and the inventory - so
-    that is what this is.
-    """
+    """The one link off the tab set: the three pages that are not tabs."""
     return ('<div class="next">'
             '<a href="{{SITE}}/">&larr; Capabilities, projects and inventory</a>'
             '</div>')

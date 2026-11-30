@@ -5,16 +5,8 @@ standfirst: An automated protein design facility at UCSF Mission Bay. It is bein
 ---
 
 
-<div class="note" markdown="1">
-### [Start here &mdash; what the foundry is for &rarr;]({{ '/static/pages/foundry.html' | relative_url }})
-</div>
+The four tabs above are the facility. These three are the reference behind them.
 
-<details markdown="1">
-<summary markdown="span">How this stays accurate</summary>
-
-The inventory lives in `_data/` and every table is rendered from it at build
-time. A number changes in one place. Figures taken from somewhere else say
-where they came from, and figures that are arithmetic rather than measurement
-say that too.
-
-</details>
+- [Capabilities]({{ '/capabilities/' | relative_url }}) &mdash; what the system does, at what scale, and where it stops.
+- [Projects]({{ '/projects/' | relative_url }}) &mdash; the first projects, each a claim about a capability.
+- [Inventory]({{ '/inventory/' | relative_url }}) &mdash; every instrument, with its specification sheet.

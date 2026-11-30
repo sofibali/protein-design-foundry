@@ -8,24 +8,22 @@
   <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}">
 </head>
 <body>
-  <header class="site">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <strong>{{ site.short_name }}</strong>
-      <span>{{ site.description }}</span>
-    </a>
-    <nav>
-      {% for item in site.nav %}
-        <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} class="on"{% endif %}>{{ item.title }}</a>
-      {% endfor %}
+  <!-- The tab bar. Its twin is tabbar() in scripts/build_pages.py, which
+       emits the same markup for the four standalone pages. Change both. -->
+  <div class="topbar">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.short_name }}
+      <span>{{ site.description }}</span></a>
+    <nav class="tabs" aria-label="Sections">
+      {%- for item in site.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
     </nav>
-  </header>
+  </div>
 
   <main>{{ content }}</main>
 
   <footer class="site">
-    <p>{{ site.name }}. Built at UCSF Mission Bay.</p>
-    <p class="muted">The inventory is generated from <code>_data/</code>, so a number
-    changes in one place. Pricing is deliberately absent from this site.</p>
+    <p>{{ site.name }}. Built at UCSF Mission Bay. Tentative install &mdash; April 2027.</p>
   </footer>
 </body>
 </html>

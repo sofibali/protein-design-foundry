@@ -1,62 +1,93 @@
+/* ---- the site's one palette -------------------------------------------
+   Deep teal, one hue. The SAME eight tokens are in the inline <style> of
+   each page under pages/; change both together or the two halves of the
+   site drift apart.
+
+   Measured (light / dark), text on --bg: --ink 16.5 / 15.4, --ink-dim
+   5.6 / 7.0, --accent 4.9 / 9.7. Every body pair clears 4.5:1 on --bg,
+   --surface and --surface-2. The one pair that does not is --accent on
+   --accent-soft, 4.2:1 in light, so --accent-soft only ever carries --ink
+   (14.3:1) - which is why the accented pill below is a tinted background
+   under ordinary ink, not coloured text.
+
+   There is no second hue. The status colours this file used to carry - red
+   open, amber pending, green settled - are gone; inside one hue the
+   hierarchy is weight and tint, not colour. */
 :root{
-  --bg:#ffffff; --sunk:#f4f6f6; --ink:#16201f; --ink2:#5a6866; --line:#dde3e1;
-  --accent:#0d6b63; --open:#a33228; --open-bg:#f8e3e0;
-  --pending:#8a5a06; --pending-bg:#f7ebd6; --settled:#2c6e42; --settled-bg:#dfeee4;
-  --drop:#6b7572; --drop-bg:#eceeed;
+  --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
+  --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
+  --accent:#0b7a6e; --accent-soft:#d6ebe8;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#131a19; --sunk:#1b2423; --ink:#e6ecea; --ink2:#9aa8a5; --line:#2b3634;
-    --accent:#5fcfc2; --open:#f0a197; --open-bg:#3a211e; --pending:#e5bc72;
-    --pending-bg:#352a16; --settled:#8fd3a8; --settled-bg:#1b3023;
-    --drop:#9aa8a5; --drop-bg:#242c2b;
-  }
+/* Both dark blocks carry the same token names, deliberately. */
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+  --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+  --accent:#4fd0bd; --accent-soft:#163331;
+}}
+:root[data-theme="dark"]{
+  --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+  --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+  --accent:#4fd0bd; --accent-soft:#163331;
 }
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-main{max-width:52rem;margin:0 auto;padding:2rem 1rem 4rem}
-header.site{border-bottom:1px solid var(--line);padding:1rem;display:flex;
-  flex-wrap:wrap;gap:.75rem 1.5rem;align-items:baseline;max-width:52rem;margin:0 auto}
-.brand{text-decoration:none;color:inherit;display:flex;flex-direction:column;margin-right:auto}
-.brand strong{font-size:1.05rem}
-.brand span{color:var(--ink2);font-size:.82rem}
-header.site nav{display:flex;flex-wrap:wrap;gap:1rem}
-header.site nav a{color:var(--ink2);text-decoration:none;font-size:.9rem}
-header.site nav a:hover,header.site nav a.on{color:var(--accent)}
-footer.site{border-top:1px solid var(--line);max-width:52rem;margin:0 auto;
-  padding:1.5rem 1rem 3rem;font-size:.85rem;color:var(--ink2)}
-h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem}
-h2{font-size:1.25rem;margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+
+/* ---- the tab bar ------------------------------------------------------
+   THIS BLOCK IS DUPLICATED. The identical markup and rules are emitted by
+   tabbar() in scripts/build_pages.py for the four built pages, which are
+   standalone files and cannot share a stylesheet with Jekyll. Change this
+   and change that, or the bar looks like two different bars depending on
+   which half of the site you are on. */
+.topbar{max-width:52rem;margin:0 auto;padding:1rem 1rem 0}
+.brand{text-decoration:none;color:inherit;display:block;font-size:1rem;font-weight:600}
+.brand span{display:block;color:var(--ink-dim);font-size:.8rem;font-weight:400}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);
+  margin:.9rem 0 0;max-width:52rem}
+.tabs a{padding:.6rem .85rem;font-size:.86rem;color:var(--ink-dim);
+  text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;
+  white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);
+  font-weight:600}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:3px}
+.tabs a:first-child{padding-left:0}
+
+footer.site{border-top:1px solid var(--rule);max-width:52rem;margin:0 auto;
+  padding:1.5rem 1rem 3rem;font-size:.85rem;color:var(--ink-dim)}
+
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
 h3{font-size:1.02rem;margin:1.4rem 0 .3rem}
-.standfirst{font-size:1.08rem;color:var(--ink2);margin:0 0 1.5rem}
+.standfirst{font-size:1.08rem;color:var(--ink-dim);margin:0 0 1.5rem}
 a{color:var(--accent)}
-code{background:var(--sunk);padding:.1em .35em;border-radius:3px;font-size:.88em}
+code{background:var(--surface-2);padding:.1em .35em;border-radius:3px;font-size:.88em}
+
+/* Borderless: a rule under the header row and nothing else. A table is not
+   a box, so it does not get one. */
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.88rem}
-th,td{border-bottom:1px solid var(--line);padding:.45rem .55rem;text-align:left;vertical-align:top}
-th{background:var(--sunk);font-weight:600}
-td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:.45rem .6rem .45rem 0;text-align:left;vertical-align:top;border:0}
+th{border-bottom:1px solid var(--rule);font-weight:600;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim)}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+
+/* Two pill treatments, one hue: a tinted ground for the affirmative states
+   and the plain surface for everything else. */
 .pill{display:inline-block;padding:.08em .5em;border-radius:999px;font-size:.76rem;
-  white-space:nowrap;background:var(--drop-bg);color:var(--drop)}
-.pill.open{background:var(--open-bg);color:var(--open)}
-.pill.pending{background:var(--pending-bg);color:var(--pending)}
-.pill.settled{background:var(--settled-bg);color:var(--settled)}
+  white-space:nowrap;background:var(--surface-2);color:var(--ink-dim)}
+.pill.on{background:var(--accent-soft);color:var(--ink)}
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1.2rem 0;font-size:.9rem}
-dl.facts dt{color:var(--ink2)}
+dl.facts dt{color:var(--ink-dim)}
 dl.facts dd{margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.5rem 0}
-.card{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;background:var(--sunk)}
-.card h3{margin:0 0 .3rem}
-.card p{margin:0;font-size:.88rem;color:var(--ink2)}
-.card a{text-decoration:none}
-.note{border-left:3px solid var(--accent);background:var(--sunk);
-  padding:.7rem .9rem;margin:1.2rem 0;font-size:.9rem;border-radius:0 6px 6px 0}
-.muted{color:var(--ink2);font-size:.85rem}
-ul.open li::marker{color:var(--open)}
+.muted{color:var(--ink-dim);font-size:.85rem}
 @media(max-width:34rem){
   table{font-size:.8rem}
-  th,td{padding:.35rem}
-  /* a five-column table cannot fit a phone; let it scroll rather than push the page wide */
+  th,td{padding:.35rem .35rem .35rem 0}
+  /* a five-column table cannot fit a phone; let it scroll rather than push
+     the page wide */
   table.wide{display:block;overflow-x:auto;min-width:100%}
 }
 
@@ -64,8 +95,8 @@ ul.open li::marker{color:var(--open)}
    Pages carry more prose than anyone scans, so the detail sits behind its
    own heading. <details> rather than hover: hover has no equivalent on a
    phone or a keyboard, and this needs no JS to work. */
-details{border-top:1px solid var(--line);padding:2px 0}
-details+details{border-top:1px solid var(--line)}
+details{border-top:1px solid var(--rule);padding:2px 0}
+details+details{border-top:1px solid var(--rule)}
 details>summary{
   cursor:pointer;list-style:none;padding:11px 2px 11px 22px;position:relative;
   font-weight:600;color:var(--ink)}
@@ -78,7 +109,7 @@ details[open]>summary::before{transform:translateY(-30%) rotate(45deg)}
 details>summary:hover{color:var(--accent)}
 details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 details>summary .count{
-  font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums;
+  font-weight:400;color:var(--ink-dim);font-variant-numeric:tabular-nums;
   margin-left:6px}
 details>summary+*{margin-top:2px}
 details>:last-child{margin-bottom:14px}

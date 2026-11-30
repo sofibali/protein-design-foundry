@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Protocols</title>
 <style>
-  /* --muted carries most of the explanatory text on this page. At #8e8e93 on
+  /* --ink-dim carries most of the explanatory text on this page. At #8e8e93 on
      white it is 3.26:1, under the 4.5:1 WCAG AA needs for body text. #6e6e73
      is 5.07:1 and passes. It cannot be one value for both themes: #6e6e73 on
      the dark background is only 3.63:1, so dark keeps #8e8e93, which is
@@ -29,36 +29,39 @@
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
   @media print{
-    :root{--bg:#fff;--ink:#000;--muted:#333;--rule:#999}
-    .path,.next,.skip,.nav{display:none !important}
-    details{display:block !important}
-    details > *{display:revert !important}
-    details .ddb,details .why,details .gitems{display:block !important}
-    .bd[hidden]{display:block !important}
-    .lbd[hidden]{display:block !important}
-    .chev{display:none !important}
-    .sheet,.elev{background:#fff !important}
-    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
-    section,article,.lev,.gi,.wf{break-inside:avoid}
-  }
+  /* ---- the site's one palette ----------------------------------------
+     Deep teal, one hue, the same eight tokens on every page. The SAME set is
+     in static/css/main.css for the Jekyll pages: change both together or the
+     two halves of the site drift apart.
 
+     Measured (light / dark), text on --bg: --ink 16.5 / 15.4, --ink-dim
+     5.6 / 7.0, --accent 4.9 / 9.7. Every body pair clears 4.5:1 on --bg,
+     --surface and --surface-2. The one pair that does not is --accent on
+     --accent-soft, 4.2:1 in light, so --accent-soft only ever carries
+     --ink (14.3:1). */
   :root {
-    --bg:#fff; --ink:#1d1d1f; --muted:#6e6e73; --rule:#d2d2d7; --tab-bg:#f2f2f4;
-    --fillop:0.14; --chipop:0.10; --warn:#E69F00;
-    /* same accent as the blueprint: #56B4E9 is 2.3:1 on white, so the light
-       theme needs its own value and it flips the way --muted does. */
-    --accent:#1168a8;
+    --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
+    --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
+    --accent:#0b7a6e; --accent-soft:#d6ebe8;
+    --fillop:0.14; --chipop:0.10;
     --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
-  @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){
-    --bg:#141416; --ink:#f2f2f4; --muted:#8e8e93; --rule:#3a3a3d; --tab-bg:#242427;
-    --fillop:0.24; --chipop:0.20; --accent:#56B4E9;
+  /* The two dark blocks must carry the SAME token names. check_templates.py
+     compares them and fails the build when one gains a token the other
+     lacks - that bug shipped once and left muted text at its light value on
+     a dark page. */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+    --fillop:0.24; --chipop:0.20;
   }}
-  /* --muted has to be here too, not only in the media query: with the
-     attribute set and a light OS preference, the light #6e6e73 was left on
-     the dark background at 3.63:1. The blueprint carries the same line. */
-  :root[data-theme=dark]{ --bg:#141416; --ink:#f2f2f4; --rule:#3a3a3d; --tab-bg:#242427;
-                          --muted:#8e8e93; --fillop:0.24; --chipop:0.20; --accent:#56B4E9; }
+  :root[data-theme="dark"]{
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+    --fillop:0.24; --chipop:0.20;
+  }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
        -webkit-font-smoothing:antialiased}
@@ -66,9 +69,9 @@
   header{text-align:center;margin-bottom:22px}
   h1{font-weight:400;font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:-.01em}
   .sub{font-size:clamp(15px,2vw,19px);margin-top:3px}
-  .note{color:var(--muted);font-size:13px;margin-top:6px}
+  .note{color:var(--ink-dim);font-size:13px;margin-top:6px}
   .nav{text-align:center;font-size:13px;margin-top:10px}
-  .nav a{color:var(--muted)}
+  .nav a{color:var(--ink-dim)}
   .nav a:hover{color:var(--ink)}
 
   /* A whole section behind its own title, drawn the way the instrument sheets
@@ -84,7 +87,7 @@
     transform:translateY(-70%) rotate(-45deg);transition:transform .15s ease}
   .sect[open] > summary::before{transform:translateY(-30%) rotate(45deg)}
   .sect > summary:hover{color:var(--accent)}
-  .sect > summary .count{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;
+  .sect > summary .count{font-weight:400;color:var(--ink-dim);font-variant-numeric:tabular-nums;
                          margin-left:7px}
   .sect > :last-child{margin-bottom:16px}
   @media (prefers-reduced-motion:reduce){ .sect > summary::before{transition:none} }
@@ -95,56 +98,56 @@
 
   /* instrument bar */
   .bar{padding:0;margin:0}
-  .barnote{color:var(--muted);font-size:12.5px;line-height:1.5;margin:-4px 0 12px}
+  .barnote{color:var(--ink-dim);font-size:12.5px;line-height:1.5;margin:-4px 0 12px}
   .barnote a{color:var(--ink)}
   .igroups{display:grid;gap:11px}
   .ig{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:baseline}
   .ig > h4{font-size:11.5px;font-weight:500;color:var(--ink);margin:3px 0 0}
-  .ig > h4 .gn{display:block;color:var(--muted);font-size:11px;font-weight:400;
+  .ig > h4 .gn{display:block;color:var(--ink-dim);font-size:11px;font-weight:400;
                 line-height:1.35;margin-top:1px}
   /* sealing, peeling and spinning serve the plate rather than the assay, so
      the group is here but reads quieter than the four that do the science. */
   .ig.minor{opacity:.72;border-top:1px solid var(--rule);padding-top:9px}
   .insts{display:flex;flex-wrap:wrap;gap:7px}
-  .ichip{font:inherit;font-size:12.5px;color:var(--ink);background:var(--tab-bg);
+  .ichip{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface-2);
          border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;
          display:inline-flex;align-items:center;gap:7px;transition:background .12s,border-color .12s}
   .ichip:hover{border-color:var(--rule)}
-  .ichip .n{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .ichip .n{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
   .ichip[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}
   .ichip[aria-pressed=true] .n{color:var(--ink)}
-  .role{color:var(--muted);font-size:12.5px;margin-top:12px;min-height:1.3em;line-height:1.5}
+  .role{color:var(--ink-dim);font-size:12.5px;margin-top:12px;min-height:1.3em;line-height:1.5}
   .role b{color:var(--ink);font-weight:500}
-  .role a{color:var(--muted)}
+  .role a{color:var(--ink-dim)}
   @media (max-width:620px){ .ig{grid-template-columns:1fr;gap:2px} }
   /* --- plan a day --- */
   .plan{border:1px solid var(--rule);border-radius:12px;padding:14px 16px 16px;margin:34px 0 4px}
   .plan h2{font-size:16px;font-weight:500;margin:0 0 3px}
-  .plan .lede{color:var(--muted);font-size:12.5px;margin-bottom:11px;max-width:74ch}
+  .plan .lede{color:var(--ink-dim);font-size:12.5px;margin-bottom:11px;max-width:74ch}
   .routes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .rt{border:1px solid var(--rule);background:none;color:inherit;border-radius:999px;
       padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer}
   .rt:hover{border-color:var(--ink)}
   .rt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .rt.clr{color:var(--muted)}
+  .rt.clr{color:var(--ink-dim)}
   .chain-edit{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px;min-height:26px}
   .pill2{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);
          border-radius:7px;padding:3px 5px 3px 9px;font-size:12.5px}
-  .pill2 .x{cursor:pointer;color:var(--muted);border:0;background:none;font:inherit;padding:0 3px}
+  .pill2 .x{cursor:pointer;color:var(--ink-dim);border:0;background:none;font:inherit;padding:0 3px}
   .pill2 .x:hover{color:#D55E00}
-  .pill2 .n{font-variant-numeric:tabular-nums;color:var(--muted);min-width:18px;text-align:center}
+  .pill2 .n{font-variant-numeric:tabular-nums;color:var(--ink-dim);min-width:18px;text-align:center}
   .pill2 button.s{border:1px solid var(--rule);background:none;color:inherit;border-radius:4px;
        width:19px;height:19px;line-height:1;cursor:pointer;font:inherit;padding:0}
   .bars{display:grid;gap:8px}
   .barrow{display:grid;grid-template-columns:78px minmax(0,1fr) 98px;gap:11px;align-items:center;font-size:12.5px}
-  .barrow .nm2{color:var(--muted)}
-  .track{height:9px;background:var(--tab-bg);border-radius:5px;overflow:hidden}
+  .barrow .nm2{color:var(--ink-dim)}
+  .track{height:9px;background:var(--surface-2);border-radius:5px;overflow:hidden}
   .track i{display:block;height:100%;border-radius:5px;transition:width .25s}
-  .barrow .v2{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .barrow .v2{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-dim)}
   .verdict{margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:13px}
   .verdict b{font-weight:500}
   .verdict .cult{color:#D55E00;font-weight:500}
-  .plan .empty2{color:var(--muted);font-size:12.5px;font-style:italic}
+  .plan .empty2{color:var(--ink-dim);font-size:12.5px;font-style:italic}
 
   /* --- the cascade: a protocol, its gate, and where each outcome goes --- */
   .cascade{display:grid;gap:0;margin-top:4px}
@@ -152,40 +155,40 @@
   .cstep{border:1px solid var(--rule);border-left-width:3px;border-radius:10px;
          padding:11px 13px 12px}
   .cstep .ch{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-  .cstep .ord{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;
+  .cstep .ord{font-size:11px;color:var(--ink-dim);font-variant-numeric:tabular-nums;
               border:1px solid var(--rule);border-radius:999px;width:21px;height:21px;
               display:inline-grid;place-items:center;flex:none;align-self:center}
-  .cstep .cid{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cstep .cid{font-size:11.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
   .cstep .cnm{font-size:15px}
-  .cstep .cgv{font-size:12.5px;color:var(--muted);margin-top:3px;margin-left:30px}
-  .cstep .creps{font-size:11.5px;color:var(--muted);margin-left:auto}
+  .cstep .cgv{font-size:12.5px;color:var(--ink-dim);margin-top:3px;margin-left:30px}
+  .cstep .creps{font-size:11.5px;color:var(--ink-dim);margin-left:auto}
   .gatebox{margin:10px 0 0 30px;border:1px solid var(--rule);border-radius:9px;
            padding:9px 11px 10px}
   .gatebox + .gatebox{margin-top:7px}
   .gatebox.defer{border-style:dashed}
   .gatebox .gh{font-size:13px;font-weight:500}
-  .gatebox .gh .gi{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums;
+  .gatebox .gh .gi{color:var(--ink-dim);font-weight:400;font-variant-numeric:tabular-nums;
                    margin-right:6px}
-  .gatebox .gm{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .gatebox .gm{font-size:12px;color:var(--ink-dim);margin-top:3px;line-height:1.45}
   .branches{display:grid;gap:5px;margin-top:9px}
   .br{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;
       font-size:12.5px;line-height:1.45}
   .br .bk{font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:500;
           padding-top:1px}
-  .br .bv{color:var(--muted)}
+  .br .bv{color:var(--ink-dim)}
   .br .bv b{color:var(--ink);font-weight:500}
   .br.pass .bk{color:#009E73} .br.fail .bk{color:#D55E00} .br.amb .bk{color:#E69F00}
   .feeds{display:flex;align-items:stretch;gap:10px;margin:0 0 0 40px;padding:0}
   .feeds .rail{width:2px;background:var(--rule);flex:none;margin-left:9px}
-  .feeds .ftxt{font-size:12px;color:var(--muted);padding:9px 0;line-height:1.45;max-width:78ch}
+  .feeds .ftxt{font-size:12px;color:var(--ink-dim);padding:9px 0;line-height:1.45;max-width:78ch}
   .feeds .ftxt b{color:var(--ink);font-weight:500}
   .cend{margin:0 0 0 40px;display:flex;align-items:center;gap:10px;padding:10px 0 0;
-        font-size:12.5px;color:var(--muted)}
+        font-size:12.5px;color:var(--ink-dim)}
   .cend .dot2{width:9px;height:9px;border-radius:999px;background:var(--ink);flex:none;
               margin-left:5px}
   .deckcost{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
   .deckcost > summary{font-size:12px;text-transform:uppercase;letter-spacing:.06em;
-       color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+       color:var(--ink-dim);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
   .deckcost > summary::-webkit-details-marker{display:none}
   .deckcost > summary::before{content:"+";font-size:13px;line-height:1;width:11px;text-align:center}
   .deckcost[open] > summary::before{content:"\2212"}
@@ -193,9 +196,9 @@
   .deckcost .bars{margin-top:11px}
   .libhead{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;
            margin:40px 0 0;padding-bottom:6px;border-bottom:2px solid var(--rule)}
-  .libnote{color:var(--muted);font-size:12.5px;margin:9px 0 0}
+  .libnote{color:var(--ink-dim);font-size:12.5px;margin:9px 0 0}
   .limits{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-  .limits li{color:var(--muted);font-size:13.5px;padding-left:19px;position:relative;
+  .limits li{color:var(--ink-dim);font-size:13.5px;padding-left:19px;position:relative;
              line-height:1.45}
   .limits li::before{content:"\00d7";position:absolute;left:3px;top:-1px;color:#D55E00;font-size:15px}
   @media (max-width:560px){ .barrow{grid-template-columns:62px minmax(0,1fr) 80px;gap:8px} }
@@ -203,7 +206,7 @@
      the protocol that will reach it first, and they sit under the bars that
      measure the same machines. */
   .ceil{border-top:1px solid var(--rule);margin-top:14px;padding-top:11px;
-        font-size:12.5px;color:var(--muted);line-height:1.5}
+        font-size:12.5px;color:var(--ink-dim);line-height:1.5}
   .ceil > h3{font-size:12.5px;font-weight:500;color:var(--ink);margin:0 0 2px}
   .ceil > p{margin:0 0 9px;max-width:74ch}
   .ceil dl{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 12px;margin:0}
@@ -217,7 +220,7 @@
   }
 
   /* status legend */
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-dim);
           margin:0 0 26px;padding-left:2px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .dot{width:9px;height:9px;border-radius:999px;flex:none}
@@ -246,22 +249,22 @@
   .hd .gl{display:block;line-height:0}
   .hd .gl svg{display:block;width:46px;height:auto;font-family:var(--font)}
   .hd .nm,.hd .sb{display:block}
-  .hd .when{font-size:12px;color:var(--muted);white-space:nowrap;justify-self:end}
-  .chev{width:9px;height:9px;border-right:1.5px solid var(--muted);flex:none;
-        border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin-right:3px;
+  .hd .when{font-size:12px;color:var(--ink-dim);white-space:nowrap;justify-self:end}
+  .chev{width:9px;height:9px;border-right:1.5px solid var(--ink-dim);flex:none;
+        border-bottom:1.5px solid var(--ink-dim);transform:rotate(-45deg);margin-right:3px;
         transition:transform .15s}
   .wf.open .chev{transform:rotate(45deg)}
   .bd{padding:2px 14px 13px;border-top:1px solid var(--rule);margin:0 0 0 0}
-  .bd > h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  .bd > h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);
            font-weight:500;margin:15px 0 0}
-  .wf .id{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .wf .id{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
   /* minmax(0,...) lets the name column shrink below its longest word, so the
      word has to be allowed to break or it overflows the track and lands on
      the + Add button. Measured at a 320px viewport: without this,
      "transformation" put 4.14's name 24px INTO the button. */
   .hd .nm,.hd .sb,.hd .when{overflow-wrap:break-word}
   .wf .nm{font-size:15px}
-  .wf .sb{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .wf .sb{color:var(--ink-dim);font-size:12.5px;margin-top:1px}
   .wf .tags{margin-top:11px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 
   /* the procedure, as a comparison. Each row is one operation said twice:
@@ -269,56 +272,56 @@
      given equal width and the deck side is never styled as the winner. */
   .steps{margin:8px 0 0;padding:0 0 0 22px;font-size:13px;line-height:1.5}
   .steps > li{margin-bottom:11px;padding-left:3px}
-  .steps > li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+  .steps > li::marker{color:var(--ink-dim);font-variant-numeric:tabular-nums}
   .sname{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
   .sname > b{font-weight:500}
   .son{font-size:11.5px;border:1px solid var(--rule);border-radius:6px;padding:1px 7px;
-       color:var(--muted);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
-  .son.on{border-color:var(--ink);background:var(--tab-bg);color:var(--ink);font-weight:500}
+       color:var(--ink-dim);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+  .son.on{border-color:var(--ink);background:var(--surface-2);color:var(--ink);font-weight:500}
   .son.off{border-style:dashed;opacity:.55}
-  .st{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .st{font-size:11.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
   .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:5px;
        background:var(--rule);border:1px solid var(--rule);border-radius:7px;overflow:hidden}
   .cmp > div{background:var(--bg);padding:6px 9px 7px;font-size:12.5px;line-height:1.45;
-             color:var(--muted)}
+             color:var(--ink-dim)}
   .cmp .lbl{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;
-            color:var(--muted);margin-bottom:2px}
+            color:var(--ink-dim);margin-bottom:2px}
   .cmp .ondeck{color:var(--ink)}
   @media (max-width:620px){ .cmp{grid-template-columns:1fr} }
   .pill{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid}
-  .gate{font-size:11px;border-radius:4px;padding:1px 5px;background:var(--tab-bg);color:var(--muted);
+  .gate{font-size:11px;border-radius:4px;padding:1px 5px;background:var(--surface-2);color:var(--ink-dim);
         font-variant-numeric:tabular-nums}
 
   .chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:1px 0 9px}
   .step{font-size:12.5px;border:1px solid var(--rule);border-radius:7px;padding:3px 9px;
          white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
-  .step.on{border-color:var(--ink);background:var(--tab-bg);font-weight:500}
-  .step.off{border-style:dashed;color:var(--muted)}
-  .arr{color:var(--muted);font-size:12px;flex:none}
+  .step.on{border-color:var(--ink);background:var(--surface-2);font-weight:500}
+  .step.off{border-style:dashed;color:var(--ink-dim)}
+  .arr{color:var(--ink-dim);font-size:12px;flex:none}
 
-  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px}
+  .meta{font-size:12.5px;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:2px 14px}
   .meta b{font-weight:400;color:var(--ink)}
-  .holds{font-size:12px;color:var(--muted);margin:-4px 0 9px;display:flex;
+  .holds{font-size:12px;color:var(--ink-dim);margin:-4px 0 9px;display:flex;
          flex-wrap:wrap;align-items:center;gap:5px}
   .holds .lbl{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
   .hchip{font-size:12px;border:1px dashed var(--rule);border-radius:7px;padding:2px 8px;
          white-space:nowrap;transition:border-color .12s,color .12s,background .12s}
-  .hchip.on{border-style:solid;border-color:var(--ink);background:var(--tab-bg);color:var(--ink)}
-  .hchip.off{color:var(--muted);opacity:.5}
+  .hchip.on{border-style:solid;border-color:var(--ink);background:var(--surface-2);color:var(--ink)}
+  .hchip.off{color:var(--ink-dim);opacity:.5}
   .cost{font-size:12px;margin-top:8px;padding:6px 10px;border-radius:7px;
-        background:var(--tab-bg);line-height:1.5;color:var(--muted)}
+        background:var(--surface-2);line-height:1.5;color:var(--ink-dim)}
   .cost b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
   .cost .bar{display:inline-block;vertical-align:middle;width:84px;height:5px;border-radius:999px;
              background:var(--rule);overflow:hidden;margin:0 7px;border:0;padding:0}
   .cost .bar i{display:block;height:100%;background:var(--ink)}
   .cost .lim{display:block;margin-top:2px}
-  .ends{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .ends{font-size:12.5px;color:var(--ink-dim);margin-top:5px}
   /* materials. It was a disclosure inside the card; now the whole card is
      the disclosure, so a second one would be a click to reach a click. */
   .mats{margin:7px 0 2px;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;
         font-size:12.5px;line-height:1.45}
   .mats dt{font-weight:500;white-space:nowrap}
-  .mats dd{margin:0;color:var(--muted)}
+  .mats dd{margin:0;color:var(--ink-dim)}
   /* one column here, so the term is on its own line and nowrap buys nothing
      - and "Hotspot point-mutant of your own target" is about 238px against
      288px of content at a 320px viewport. */
@@ -327,28 +330,28 @@
     .mats dd{margin-bottom:6px} }
   .body{font-size:13px;line-height:1.46;margin:8px 0 0}
   .warn{font-size:12.5px;line-height:1.45;margin:8px 0 0;padding:7px 10px;border-radius:7px;
-        border:1px solid var(--warn);background:var(--tab-bg)}
+        border:1px solid var(--ink-dim);background:var(--surface-2)}
   .fmts{margin:9px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.5}
-  .fmts li{padding:2px 0 2px 13px;position:relative;color:var(--muted)}
+  .fmts li{padding:2px 0 2px 13px;position:relative;color:var(--ink-dim)}
   .fmts li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;
-                   border-radius:999px;background:var(--muted)}
+                   border-radius:999px;background:var(--ink-dim)}
   .fmts b{color:var(--ink);font-weight:500}
 
   /* loops */
   .loops{margin-top:42px;padding-top:4px}
   .loops > h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;
               margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule)}
-  .loops .intro{color:var(--muted);font-size:12.5px;margin:10px 0 18px}
+  .loops .intro{color:var(--ink-dim);font-size:12.5px;margin:10px 0 18px}
   .loop{border:1px solid var(--rule);border-radius:10px;margin-bottom:9px}
   .loop .lhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;
              font:inherit;color:inherit;text-align:left;background:none;border:0;
              padding:13px 14px;cursor:pointer;border-radius:10px}
-  .loop .lhd:hover{background:var(--tab-bg)}
+  .loop .lhd:hover{background:var(--surface-2)}
   .loop .lhd h3{font-size:15px;font-weight:400;margin:0;flex:1 1 auto}
-  .loop .closes{font-size:11.5px;color:var(--muted)}
+  .loop .closes{font-size:11.5px;color:var(--ink-dim)}
   .loop .lbd{padding:0 14px 11px}
   .loop .chev{width:9px;height:9px;flex:none;align-self:center;
-              border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+              border-right:1.5px solid var(--ink-dim);border-bottom:1.5px solid var(--ink-dim);
               transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
   .loop.open .chev{transform:rotate(225deg) translate(-2px,-2px)}
   /* The loop figure has a 840px viewBox and a 560px floor, because scaling it
@@ -368,38 +371,38 @@
   .loop svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--font)}
   .loop .rt{font-size:13px;line-height:1.46;margin:4px 0 0}
   .lp-lbl{font-size:12.5px;fill:var(--ink)}
-  .lp-arc{font-size:11.5px;fill:var(--muted)}
+  .lp-arc{font-size:11.5px;fill:var(--ink-dim)}
 
   /* figures: one schematic, one sample output, per protocol */
   .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0 2px}
   .figs.one{grid-template-columns:minmax(0,460px);margin:8px 0 2px}
   .figs figure{margin:0;border:1px solid var(--rule);border-radius:9px;padding:8px 9px;min-width:0}
   .figs figcaption{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
-                   color:var(--muted);margin-bottom:4px}
+                   color:var(--ink-dim);margin-bottom:4px}
   .figs svg{display:block;width:100%;height:auto;font-family:var(--font)}
-  .figs .cap{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:6px}
+  .figs .cap{font-size:11.5px;color:var(--ink-dim);line-height:1.45;margin-top:6px}
   svg .ln{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
-  svg .mu{fill:none;stroke:var(--muted);stroke-width:1}
+  svg .mu{fill:none;stroke:var(--ink-dim);stroke-width:1}
   svg .dash{stroke-dasharray:3 2.5}
   svg .fl,svg .none{stroke:none}
   svg text.lb{font-size:8.5px;fill:var(--ink)}
-  svg text.sm{font-size:7.5px;fill:var(--muted)}
-  svg text.tg{font-size:7px;fill:var(--muted);letter-spacing:.04em}
+  svg text.sm{font-size:7.5px;fill:var(--ink-dim)}
+  svg text.tg{font-size:7px;fill:var(--ink-dim);letter-spacing:.04em}
   .io{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;
       font-size:12.5px;line-height:1.45}
   .io dt{font-weight:500;white-space:nowrap}
-  .io dd{margin:0;color:var(--muted)}
+  .io dd{margin:0;color:var(--ink-dim)}
 
   /* a disclosure used wherever the surface should stay short */
   .pnote,.gdet{margin-top:7px}
   .pnote > summary,.gdet > summary{font-size:11px;text-transform:uppercase;letter-spacing:.06em;
-       color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+       color:var(--ink-dim);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
   .pnote > summary::-webkit-details-marker,.gdet > summary::-webkit-details-marker{display:none}
   .pnote > summary::before,.gdet > summary::before{content:"+";font-size:13px;line-height:1;
        width:11px;text-align:center}
   .pnote[open] > summary::before,.gdet[open] > summary::before{content:"\2212"}
   .pnote > summary:hover,.gdet > summary:hover{color:var(--ink)}
-  .pnote{color:var(--muted);line-height:1.5}
+  .pnote{color:var(--ink-dim);line-height:1.5}
   .pnote > *:not(summary){margin-top:6px}
 
   @media (max-width:780px){
@@ -764,7 +767,7 @@
         const v = R() < .12 ? 0.55 + R() * 0.4 : 0.06 + R() * 0.22;
         const x = 46 + i * 9.8, y = 100 - v * 76, on = v > 0.5;
         if (on) hit++;
-        b += G.l(x, 100, x, y, {c: on ? 'ln' : 'mu'}) + G.dot(x, y, 2.4, on ? c : 'var(--muted)');
+        b += G.l(x, 100, x, y, {c: on ? 'ln' : 'mu'}) + G.dot(x, y, 2.4, on ? c : 'var(--ink-dim)');
       }
       return b + G.l(40, 100 - 0.5 * 76, 304, 100 - 0.5 * 76, {c: 'mu dash'})
         + G.t(46, 100 - 0.5 * 76 + 9, 'hit threshold', {c: 'sm', a: 'start'})
@@ -869,7 +872,7 @@
       let b = G.ax(44, 18, 266, 82);
       [[A, 'ln', 'holds'], [B, 'mu', 'gone by 60 C']].forEach(s => {
         b += G.poly(s[0].map((v, i) => [X(i), Y(v)]), {c: s[1]});
-        s[0].forEach((v, i) => { b += G.dot(X(i), Y(v), 2.4, s[1] === 'ln' ? c : 'var(--muted)'); });
+        s[0].forEach((v, i) => { b += G.dot(X(i), Y(v), 2.4, s[1] === 'ln' ? c : 'var(--ink-dim)'); });
         b += G.t(X(2), Y(s[0][2]) + (s[1] === 'ln' ? -8 : 13), s[2], {c: 'sm'});
       });
       ['37', '50', '60', '70'].forEach((t, i) => { b += G.t(X(i), 112, t + ' C', {c: 'sm'}); });
@@ -1440,20 +1443,20 @@
       parts.push(`<text x="${x + W / 2}" y="${Y + H - 11}" text-anchor="middle"
         class="lp-lbl">${esc(st.label)}</text>`);
       if (i < n - 1) parts.push(`<line x1="${x + W + 3}" y1="${Y + H / 2}"
-        x2="${x + W + gap - 3}" y2="${Y + H / 2}" stroke="var(--muted)" stroke-width="1.3"
+        x2="${x + W + gap - 3}" y2="${Y + H / 2}" stroke="var(--ink-dim)" stroke-width="1.3"
         marker-end="url(#${mk})"/>`);
     });
     // the return path: last box down, back along the bottom, up into the first
     const x0 = PAD + W / 2, xN = PAD + (n - 1) * (W + gap) + W / 2, by = Y + H + 22;
     parts.push(`<path d="M${xN} ${Y + H + 2} L${xN} ${by} L${x0} ${by} L${x0} ${Y + H + 4}"
-      fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#${mk})"/>`);
+      fill="none" stroke="var(--ink-dim)" stroke-width="1.3" marker-end="url(#${mk})"/>`);
     parts.push(`<text x="${VW / 2}" y="${by + 15}" text-anchor="middle" class="lp-arc"
       >closes in ${esc(lp.closes)}</text>`);
     return `<svg viewBox="0 0 ${VW} ${by + 22}" role="img"
       aria-label="${esc(lp.name)}, closes in ${esc(lp.closes)}">
       <defs><marker id="${mk}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7"
         markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none"
-        stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"
+        stroke="var(--ink-dim)" stroke-width="1.6" stroke-linecap="round"
         stroke-linejoin="round"/></marker></defs>${parts.join('')}</svg>`;
   }
 
