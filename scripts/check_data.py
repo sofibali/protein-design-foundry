@@ -86,6 +86,46 @@ def main():
         fail("decisions.yml", "is back in the public repo - it belongs in "
                               "protein-design-foundry-internal")
 
+    # This repository is public, and the rule is that a page carries a
+    # decision and its date, not the person who made it. Twice in one week a
+    # session put the lead's first name into a source comment - once in a
+    # data file, once in a script block that gets inlined into a served page -
+    # and both times every check passed and the name went live. CLAUDE.md
+    # documents the grep that would have caught it; nothing ran it. This does.
+    #
+    # The one allowed use is the `lead:` line in a project's front matter,
+    # which is ordinary authorship credit, plus CLAUDE.md itself, which is
+    # instructions for sessions rather than a page and which the lead has
+    # asked to keep as it is. Git author metadata is settled as acceptable
+    # and is not in tracked content, so this never sees it.
+    #
+    # The patterns are assembled rather than written out, so that adding this
+    # check does not itself put another copy of the name in the repository.
+    needles = ["".join(["Sof", "ia"]), "".join(["sofia", ".bali@"])]
+    allowed_whole_file = {"CLAUDE.md"}
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith((".git/", "_site/", "vendor/", ".jekyll-cache/")):
+            continue
+        if rel in allowed_whole_file:
+            continue
+        try:
+            text = path.read_text()
+        except (UnicodeDecodeError, OSError):
+            continue
+        for n, line in enumerate(text.split("\n"), 1):
+            if not any(x in line for x in needles):
+                continue
+            # the allowed case: `lead: <name>` in a project's front matter
+            if rel.startswith("_projects/") and line.strip().startswith("lead:"):
+                continue
+            fail(f"{rel}:{n}",
+                 "names a person in a public repository - carry the decision "
+                 "and its date instead. If this is genuine authorship credit, "
+                 "it belongs on a `lead:` line in _projects/")
+
     projects = sorted((ROOT / "_projects").glob("*.md"))
     if not projects:
         fail("_projects", "no project files")
