@@ -1198,7 +1198,9 @@
     // A stable anchor per protocol, so the site search can link to 4.6 itself
     // rather than to the top of this page. Dots become dashes: 4.6 -> wf-4-6,
     // CF2H -> wf-CF2H. build_search_index.py builds the same slug; change both.
-    const aid = 'wf-' + w.id.replace(/[^\w]+/g, '-');
+    // [^A-Za-z0-9_] rather than \w: Python's \w is Unicode-aware and this
+    // one is not, so the two slugs would diverge on a non-ASCII id.
+    const aid = 'wf-' + w.id.replace(/[^A-Za-z0-9_]+/g, '-');
     return `<article class="wf" id="${aid}" style="border-left-color:${ph.c}" data-id="${esc(w.id)}">
       <div class="hdrow">
         <button class="hd" type="button" aria-expanded="false" aria-controls="${bid}">

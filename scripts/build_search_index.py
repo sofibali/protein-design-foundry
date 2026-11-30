@@ -135,6 +135,22 @@ def join(*bits):
     return re.sub(r"\s+", " ", " ".join(out)).strip()[:TEXT_CAP]
 
 
+def anchor(wf_id):
+    """The per-protocol anchor, built to match pages/workflows.html exactly.
+
+    The character class is spelled out rather than written `\\w` for two
+    reasons, both found by review rather than by a test. Python's `\\w` is
+    Unicode-aware and JavaScript's is ASCII-only, so the two would silently
+    disagree the first time a protocol id carried a non-ASCII character;
+    there are none today, which is precisely why nothing would have caught
+    it. And the earlier version put this expression inside an f-string,
+    where a backslash is a SyntaxError on Python 3.11 and below - CI pins
+    3.12 so it ran, but it would have failed on an older interpreter for a
+    reason that has nothing to do with search.
+    """
+    return "wf-" + re.sub(r"[^A-Za-z0-9_]+", "-", wf_id)
+
+
 def protocols(base, protos, labels):
     """The 15 workflows, with the words their steps are written in.
 
@@ -145,7 +161,6 @@ def protocols(base, protos, labels):
     places - non-word runs become a dash - so 4.6 is wf-4-6 and CF2H is
     wf-CF2H. Change the slug here and in pages/workflows.html together.
     """
-    import re as _re
     docs = []
     for w in protos["workflows"]:
         binds = [labels.get(i, i) for i in (w.get("deck") or [])]
@@ -164,8 +179,7 @@ def protocols(base, protos, labels):
             # first. It is in the text either way, but so is "74.6 cm deep" on
             # the Echo sheet, and a substring match cannot tell those apart.
             "tags": [w["id"]] + binds + holds + gates,
-            "url": f"{base}/static/pages/workflows.html"
-                   f"#wf-{_re.sub(r'[^\w]+', '-', w['id'])}",
+            "url": f"{base}/static/pages/workflows.html#{anchor(w['id'])}",
             "text": join(w["id"], w["name"], w.get("short"), w.get("sub"),
                          w.get("gives"), w.get("input"), w.get("output"),
                          w.get("phase"), w.get("status"), w.get("scale"),
