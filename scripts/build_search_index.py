@@ -105,6 +105,10 @@ def plain(md):
     s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)      # links keep their text
     s = re.sub(r"[`*_#>|]+", " ", s)                    # emphasis, headings, tables
     s = re.sub(r"&[a-z]+;", " ", s)                     # entities
+    # A Markdown table's separator row is |---|---|---|, and taking the pipes
+    # out leaves "--- --- --- ---" in the middle of every snippet cut from a
+    # page that has a table in it. The capability pages are mostly tables.
+    s = re.sub(r"(?:(?<=\s)|^)-{2,}(?=\s|$)", " ", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip()
 
