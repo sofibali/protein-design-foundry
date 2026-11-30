@@ -126,6 +126,8 @@ textarea{resize:vertical;min-height:72px;overflow:hidden}
 .drop input[type=file]{width:auto;flex:1 1 220px;border:1px dashed var(--ink-dim);
   background:transparent;font-size:13.5px;padding:8px 10px;cursor:pointer}
 .fsay{font-size:12.5px;color:var(--ink-dim);margin-top:8px}
+.fsay.bad{color:var(--stop)}
+.links{margin-top:15px;padding-top:14px;border-top:1px solid var(--rule)}
 table.files{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
 table.files th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.07em;
   text-transform:uppercase;color:var(--ink-dim);padding:0 8px 5px 0}
@@ -351,6 +353,11 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
       <div class="fsay" id="fsay"></div>
       <div id="flist"></div>
+      <div class="links">
+        <label class="vh" for="links">Share links</label>
+        <textarea id="links" placeholder="Or paste a share link &mdash; one a line."></textarea>
+        <div class="fsay" id="lsay"></div>
+      </div>
     </div>
 
     <div class="s" data-s="shape" data-for="idea caps" data-need="shape">
@@ -891,9 +898,18 @@ const FILES = [];     // {name, size, text, ok, why} - never persisted
 const CITED = [];     // {id, kind, title, url} - picked out of the search
 const T = () => TYPES[A.type] || null;
 
-/* Where a finished proposal should be sent. Deliberately empty: this
-   repository is public, so no address is published in it. Set it and the
-   Email button appears; leave it and the page offers copy and download. */
+/* Where a finished proposal should be sent, and the address a share link
+   should be shared WITH. Deliberately empty: this repository is public, so
+   no address is published in it.
+
+   When one exists it must be a ROLE address and never a person's. This page
+   is public and git history keeps everything, so a person's address put here
+   is published permanently even if a later commit takes it out again.
+
+   One constant, and the page is already correct both ways. Empty: copy and
+   download, and the share-link line says the link is for whoever reads the
+   proposal. Set: the Email button appears, and that same line tells the
+   visitor which address to share the file with before pasting the link. */
 const CONTACT = '';
 
 // Guidance on shaping a binder question. Rendered only if the data is there,
@@ -914,6 +930,47 @@ const CONTACT = '';
 })();
 
 const val = id => ($(id)?.value || '').trim();
+
+/* ---- share links --------------------------------------------------------
+   A link is a reference, not an attachment. This page cannot open a private
+   Drive, Box or OneDrive file and does not pretend to: there is no backend,
+   there is no sign-in, and a public page asking a researcher for Drive
+   access is the shape of a phishing page whatever it actually does. The link
+   travels in the proposal and the person who receives it opens it with their
+   own credentials.
+
+   Which is what the role address in CONTACT is for: share the file with that
+   one address, paste the link, and whoever is on rota can open it. That is a
+   workflow a static page can support honestly, and it needs no integration.
+
+   http and https only. A bare host is reported rather than quietly repaired,
+   because a proposal should carry the link the person meant to send. */
+function parseLinks() {
+  return val('links').split('\n').map(x => x.trim()).filter(Boolean).map(raw => {
+    let u = null;
+    try { u = new URL(raw); } catch (e) {}
+    const ok = !!u && (u.protocol === 'http:' || u.protocol === 'https:');
+    return {raw, ok, host: ok ? u.host : ''};
+  });
+}
+
+function linksPaint() {
+  const L = parseLinks(), bad = L.filter(l => !l.ok).length, el = $('lsay');
+  if (!L.length) {
+    el.textContent = CONTACT
+      ? 'Share the file with ' + CONTACT + ', then paste the link. Nothing here opens it.'
+      : 'Nothing here opens the link. It goes into the proposal, for whoever '
+        + 'reads it to open with their own access.';
+  } else if (bad) {
+    el.textContent = bad + (bad === 1 ? ' line is not a web address'
+                                      : ' lines are not web addresses')
+      + ' \u2014 paste the whole https:// link.';
+  } else {
+    el.textContent = L.length + (L.length === 1 ? ' link' : ' links')
+      + ' in the proposal. Nothing here opens them.';
+  }
+  el.classList.toggle('bad', bad > 0);
+}
 
 /* ---- blueprints ---------------------------------------------------------- */
 const met = k => A[k] === 'met' || A[k] === 'met2';
@@ -1032,6 +1089,9 @@ function basket() {
   const rows = [];
   CITED.forEach((c, i) => rows.push(['cited', c.id.split(':')[1], c.title, i]));
   FILES.forEach((f, i) => rows.push(['file', '', f.name, i]));
+  // A link has no remove button: it is removed by editing the box it was
+  // pasted into, which is on screen a few centimetres away.
+  parseLinks().forEach(l => rows.push(['link', l.host || '?', l.raw, -1]));
   if (!rows.length) return;
 
   const el = document.createElement('div');
@@ -1050,17 +1110,19 @@ function basket() {
     const b = document.createElement('td');
     b.textContent = title;
     const c = document.createElement('td');
-    const x = document.createElement('button');
-    x.type = 'button';
-    x.textContent = 'remove';
-    x.setAttribute('aria-label', 'Remove ' + title);
-    x.addEventListener('click', () => {
-      (what === 'cited' ? CITED : FILES).splice(i, 1);
-      filesPaint();
-      paint();
-      searchPaint();
-    });
-    c.append(x);
+    if (i >= 0) {
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = 'remove';
+      x.setAttribute('aria-label', 'Remove ' + title);
+      x.addEventListener('click', () => {
+        (what === 'cited' ? CITED : FILES).splice(i, 1);
+        filesPaint();
+        paint();
+        searchPaint();
+      });
+      c.append(x);
+    }
     tr.append(a, b, c);
     tb.append(tr);
   }
@@ -1100,6 +1162,7 @@ function paint() {
   }
 
   const d = d0(), ps = plans();
+  linksPaint();
   $('bp').innerHTML = ps.length ? ps.map(p => card(p, d)).join('')
     : '<div class="empty">' + (t === 'idea'
         ? 'An idea does not get a route yet. The proposal carries what you wrote.'
@@ -1112,18 +1175,20 @@ function paint() {
                  goal:'what you want it to do'};
   const missing = ['who','pi','email','goal'].filter(k => !val(k)).map(k => NEEDS[k]);
   if (!t) missing.unshift('what you are bringing');
-  // A pipeline proposal with no pipeline in it is an empty proposal.
-  const noPipe = t === 'pipeline' && !val('steps') && !FILES.some(f => f.ok);
+  // A pipeline proposal with no pipeline in it is an empty proposal. Typed,
+  // attached or linked all count as having brought one.
+  const noPipe = t === 'pipeline' && !val('steps') && !FILES.some(f => f.ok)
+                 && !parseLinks().some(l => l.ok);
   const ready = !missing.length && !noPipe;
   ['copy','dl','dltxt','mail'].forEach(k => { $(k).disabled = !ready; });
   $('note').textContent = missing.length ? 'Needs: ' + missing.join(', ') + '.'
-    : noPipe ? 'Needs the steps, typed or attached.' : 'Ready.';
+    : noPipe ? 'Needs the steps \u2014 typed, attached or linked.' : 'Ready.';
 
   // File contents are deliberately NOT saved. Somebody attaching an
   // unpublished protocol should not find it in this browser's storage later.
   try { localStorage.setItem('foundry-proposal', JSON.stringify({A, who:val('who'),
     pi:val('pi'), email:val('email'), goal:val('goal'), steps:val('steps'),
-    notes:val('notes'), cited:CITED})); } catch(e){}
+    notes:val('notes'), links:val('links'), cited:CITED})); } catch(e){}
 }
 
 /* ---- wiring -------------------------------------------------------------- */
@@ -1172,7 +1237,7 @@ function pressAll() {
 try {
   const d = JSON.parse(localStorage.getItem('foundry-proposal') || '{}');
   if (d.A) { Object.assign(A, d.A); A.limits = d.A.limits || []; }
-  ['who','pi','email','goal','steps','notes'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
+  ['who','pi','email','goal','steps','notes','links'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
   (d.cited || []).forEach(c => { if (c && c.id && c.title) CITED.push(c); });
 } catch(e){}
 pressAll();
@@ -1479,6 +1544,7 @@ function record() {
     who: val('who'), pi: val('pi'), email: val('email'), goal: val('goal'),
     notes: val('notes'),
     cited: CITED.map(c => ({id:c.id, title:c.title, url:c.url})),
+    links: parseLinks().map(l => ({url:l.raw, host:l.host, reachable_by_the_page:false})),
     files: FILES.map(f => ({name:f.name, bytes:f.size, read:!!f.ok,
       characters: f.ok ? f.text.length : 0, truncated: !!f.cut,
       refused: f.ok ? '' : f.why})),
@@ -1556,6 +1622,15 @@ function asText() {
   }
 
   if (r.notes) L.push('', 'NOTES', '  ' + r.notes);
+
+  // Links sit with the attachments, because to the person reading this they
+  // are the same thing: material the proposal came with. The header says
+  // plainly that nobody has opened them.
+  if (r.links.length) {
+    L.push('', 'SHARED LINKS (not opened by the page \u2014 open with your own access)');
+    r.links.forEach(l => L.push('  ' + pad((l.host || 'not a web address').slice(0, 26))
+      + l.url));
+  }
 
   // The attachments last, in full, because this is the thing the proposal is
   // actually about when somebody brought a protocol rather than a paragraph.
