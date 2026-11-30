@@ -133,3 +133,14 @@ details>summary .count{
 details>summary+*{margin-top:2px}
 details>:last-child{margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){details>summary::before{transition:none}}
+
+/* Matches .skip in scripts/build_pages.py: off-screen until focused, then a
+   real, visible, 24px-plus target at the top left. Change both together. */
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:50;position:fixed;background:var(--surface);
+  color:var(--ink);border:1px solid var(--accent);border-radius:7px;
+  padding:9px 13px;font-size:13px}
+/* A link alone in a paragraph is a standalone target, so the 24px minimum of
+   WCAG 2.5.8 applies: the inline-in-a-sentence exception does not reach it.
+   "All instruments" on a spec sheet measured 15px tall. */
+p.muted>a:only-child{display:inline-block;padding:4px 2px;min-height:24px}

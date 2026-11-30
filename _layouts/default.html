@@ -8,6 +8,10 @@
   <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}">
 </head>
 <body>
+  <!-- The four standalone pages have had a skip link since they were built;
+       these did not, so a keyboard user landing here had to tab the whole
+       tab bar on every page. Same markup and same behaviour as theirs. -->
+  <a class="skip" href="#main">Skip to content</a>
   <!-- The tab bar. Its twin is tabbar() in scripts/build_pages.py, which
        emits the same markup for the four standalone pages. Change both. -->
   <div class="topbar">
@@ -20,7 +24,7 @@
     </nav>
   </div>
 
-  <main>{{ content }}</main>
+  <main id="main">{{ content }}</main>
 
   <footer class="site">
     <p>{{ site.name }}. Built at UCSF Mission Bay. Tentative install &mdash; April 2027.</p>
