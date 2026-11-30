@@ -852,7 +852,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---- three intake types -------------------------------------------------
-   Sofia's structure, and the reason the form is built around a first
+   Settled 2026-11-30. The reason the form is built around a first
    question rather than around a fixed list of fields: someone arriving with
    one paragraph and someone arriving with four protocols are having two
    different conversations, and a form that asks both of them about alanine
@@ -1091,7 +1091,7 @@ function basket() {
   FILES.forEach((f, i) => rows.push(['file', '', f.name, i]));
   // A link has no remove button: it is removed by editing the box it was
   // pasted into, which is on screen a few centimetres away.
-  parseLinks().forEach(l => rows.push(['link', l.host || '?', l.raw, -1]));
+  parseLinks().forEach(l => rows.push(['link', l.ok ? l.host : 'not a link', l.raw, -1]));
   if (!rows.length) return;
 
   const el = document.createElement('div');
@@ -1106,7 +1106,10 @@ function basket() {
     const tr = document.createElement('tr');
     const a = document.createElement('td');
     a.className = 'id';
-    a.textContent = what === 'cited' ? id : 'file';
+    // The first column says what the row IS: a protocol id, the word file, or
+    // the host a link points at. It used to read "file" for anything that was
+    // not a citation, which labelled every pasted link a file.
+    a.textContent = what === 'file' ? 'file' : id;
     const b = document.createElement('td');
     b.textContent = title;
     const c = document.createElement('td');
