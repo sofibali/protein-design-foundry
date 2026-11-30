@@ -309,10 +309,10 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
 <div class="topbar">
 <a class="brand" href="https://sofibali.github.io/protein-design-foundry/">Protein Design Foundry<span>An automated protein design facility at UCSF Mission Bay.</span></a>
 <nav class="tabs" aria-label="Sections">
-<a href="foundry.html">What the foundry is for</a>
-<a href="workflows.html">Sample protocols</a>
-<a href="blueprint.html">System blueprint</a>
-<span aria-current="page">Propose a campaign</span>
+<a href="foundry.html">Home</a>
+<a href="workflows.html">Protocols</a>
+<a href="blueprint.html">Blueprint</a>
+<span aria-current="page">Contribute</span>
 </nav></div>
 <main id="main">
 <h1>Propose a campaign</h1>
@@ -654,21 +654,21 @@ window.PIPE = {
    "g": [],
    "c": 3,
    "d": "dna",
-   "p": "#0072B2"
+   "p": "var(--ph-dna)"
   },
   "4.2": {
    "n": "Build a pooled library",
    "g": [],
    "c": 30,
    "d": "dna",
-   "p": "#0072B2"
+   "p": "var(--ph-dna)"
   },
   "4.13": {
    "n": "In-vitro assembly",
    "g": [],
    "c": 22,
    "d": "dna",
-   "p": "#0072B2"
+   "p": "var(--ph-dna)"
   },
   "4.3": {
    "n": "Cell-free expression",
@@ -678,7 +678,7 @@ window.PIPE = {
    ],
    "c": 44,
    "d": "plate",
-   "p": "#009E73"
+   "p": "var(--ph-express)"
   },
   "4.4": {
    "n": "E. coli expression",
@@ -687,7 +687,7 @@ window.PIPE = {
    ],
    "c": 0,
    "d": "cells",
-   "p": "#009E73"
+   "p": "var(--ph-express)"
   },
   "4.5": {
    "n": "Magnetic bead purification",
@@ -696,7 +696,7 @@ window.PIPE = {
    ],
    "c": 60,
    "d": "beads",
-   "p": "#56B4E9"
+   "p": "var(--ph-purify)"
   },
   "4.6": {
    "n": "Protein QC",
@@ -705,7 +705,7 @@ window.PIPE = {
    ],
    "c": 24,
    "d": "plot",
-   "p": "#56B4E9"
+   "p": "var(--ph-purify)"
   },
   "4.7": {
    "n": "Binding ladder",
@@ -715,7 +715,7 @@ window.PIPE = {
    ],
    "c": 11,
    "d": "assay",
-   "p": "#D55E00"
+   "p": "var(--ph-bind)"
   },
   "4.8": {
    "n": "Counter-screen",
@@ -724,7 +724,7 @@ window.PIPE = {
    ],
    "c": 11,
    "d": "counter",
-   "p": "#D55E00"
+   "p": "var(--ph-bind)"
   },
   "4.9": {
    "n": "Dose-response",
@@ -733,21 +733,21 @@ window.PIPE = {
    ],
    "c": 11,
    "d": "curve",
-   "p": "#D55E00"
+   "p": "var(--ph-bind)"
   },
   "4.10": {
    "n": "Thermal stability",
    "g": [],
    "c": 32,
    "d": "heat",
-   "p": "#56B4E9"
+   "p": "var(--ph-purify)"
   },
   "4.14": {
    "n": "Heat-shock transformation",
    "g": [],
    "c": 27,
    "d": "cells",
-   "p": "#0072B2"
+   "p": "var(--ph-dna)"
   },
   "4.11": {
    "n": "Crystallisation screen",
@@ -756,14 +756,14 @@ window.PIPE = {
    ],
    "c": 9,
    "d": "drop",
-   "p": "#CC79A7"
+   "p": "var(--ph-structure)"
   },
   "4.12": {
    "n": "Fragment screen",
    "g": [],
    "c": 11,
    "d": "chem",
-   "p": "#D55E00"
+   "p": "var(--ph-bind)"
   },
   "CF2H": {
    "n": "Two-hybrid, one well",
@@ -774,7 +774,7 @@ window.PIPE = {
    ],
    "c": 43,
    "d": "model",
-   "p": "#D55E00"
+   "p": "var(--ph-bind)"
   }
  },
  "routes": {

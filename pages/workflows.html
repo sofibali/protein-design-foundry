@@ -31,6 +31,17 @@
   @media print{
     :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
           --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
+    /* The five protocol phases. Five categories cannot be told apart inside
+       one hue, so they keep their own colours - but tuned to this palette
+       and to these backgrounds rather than taken off the shelf. One value
+       per phase cannot work: a colour dark enough for 4.5:1 on the light
+       background is too dark for the dark one, so each theme gets its own.
+       Measured against --bg, --surface and --surface-2: every one clears
+       4.5:1 in its own theme. Worst-case separation under simulated
+       deuteranopia and protanopia is 41 light / 46 dark, against 37 for the
+       Okabe-Ito set these replace - four of whose five fell below 3:1 on
+       one background or the other. */
+    --ph-dna:#2970A3; --ph-express:#1E7668; --ph-purify:#1F7A26; --ph-bind:#8B6523; --ph-structure:#AB31C4;
     .tabs,.next,.skip,.topbar{display:none !important}
     details{display:block !important}
     details > *{display:revert !important}
@@ -71,6 +82,7 @@
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
+    --ph-dna:#4994CA; --ph-express:#2E9E8B; --ph-purify:#2FA239; --ph-bind:#B68735; --ph-structure:#C36DD5;
     --warn:#e5bc72; --warn-soft:#352a16;
     --fillop:0.24; --chipop:0.20;
   }}
@@ -78,6 +90,7 @@
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
+    --ph-dna:#4994CA; --ph-express:#2E9E8B; --ph-purify:#2FA239; --ph-bind:#B68735; --ph-structure:#C36DD5;
     --warn:#e5bc72; --warn-soft:#352a16;
     --fillop:0.24; --chipop:0.20;
   }

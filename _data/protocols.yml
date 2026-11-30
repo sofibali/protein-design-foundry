@@ -600,12 +600,20 @@ racs:
       A second liquid handler. It is what raises the ~75 two-plate protocols a
       day ceiling without changing the Bravo's head.
 
+# `c` names a CSS token rather than a hex so the phase colour follows the
+# theme; the values live in each page's three theme blocks. They were five
+# Okabe-Ito colours, which are colourblind-safe but were picked against no
+# particular background: four of the five fell below 3:1 on either the light
+# or the dark one. Replacements are tuned per theme, clear 4.5:1 in their
+# own, and separate better under simulated deuteranopia and protanopia than
+# the set they replace. Source: scripts in the 2026-11-30 session; the
+# measured figures are in the comment beside the tokens.
 phases:
-  - {id: dna,       label: DNA,          c: '#0072B2'}
-  - {id: express,   label: Express,      c: '#009E73'}
-  - {id: purify,    label: Purify and QC, c: '#56B4E9'}
-  - {id: bind,      label: Bind,         c: '#D55E00'}
-  - {id: structure, label: Structure,    c: '#CC79A7'}
+  - {id: dna,       label: DNA,          c: 'var(--ph-dna)'}
+  - {id: express,   label: Express,      c: 'var(--ph-express)'}
+  - {id: purify,    label: Purify and QC, c: 'var(--ph-purify)'}
+  - {id: bind,      label: Bind,         c: 'var(--ph-bind)'}
+  - {id: structure, label: Structure,    c: 'var(--ph-structure)'}
 
 workflows:
 

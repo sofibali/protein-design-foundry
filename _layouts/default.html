@@ -15,7 +15,11 @@
   <!-- The tab bar. Its twin is tabbar() in scripts/build_pages.py, which
        emits the same markup for the four standalone pages. Change both. -->
   <div class="topbar">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.short_name }}
+    <!-- The brand points where the Home tab points. It used to lead to /,
+         so the two home-shaped links on every page went to different places;
+         / is still the index of capabilities, projects and inventory, and is
+         reached from the link at the foot of each built page. -->
+    <a class="brand" href="{{ '/static/pages/foundry.html' | relative_url }}">{{ site.short_name }}
       <span>{{ site.description }}</span></a>
     <nav class="tabs" aria-label="Sections">
       {%- for item in site.nav %}

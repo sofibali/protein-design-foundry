@@ -707,15 +707,17 @@ def sheet_specs():
 # same four pages for the Jekyll side of the site. Rename a page in both, or
 # it has two names depending on where you came from.
 PATH = [
-    # Step 1 is the landing page: the one link a donor or a prospective user
-    # is sent. It was called "What happens here", which said nothing about
-    # what was behind it; the label is now what the step's own `why` already
-    # said it was for.
-    ("foundry.html",   "What the foundry is for",
+    # Tab labels are page names, not descriptions of what a page argues.
+    # They have been "What happens here", then "What the foundry is for" -
+    # both of which read as a question somebody was asked rather than as a
+    # place you can go. A tab bar is wayfinding: four nouns. The descriptive
+    # version of each still exists as the page's own h1 and subtitle, which
+    # is where a sentence belongs.
+    ("foundry.html",   "Home",
      "the goals, the machine, and the kinds of project it takes"),
-    ("workflows.html", "Sample protocols",  "what it runs, and what each step decides"),
-    ("blueprint.html", "System blueprint",  "the machine the protocols run on"),
-    ("intake.html",    "Propose a campaign", "send us a target"),
+    ("workflows.html", "Protocols",  "what it runs, and what each step decides"),
+    ("blueprint.html", "Blueprint",  "the machine the protocols run on"),
+    ("intake.html",    "Contribute", "send us a target"),
 ]
 # The tab bar, and its twin.
 #

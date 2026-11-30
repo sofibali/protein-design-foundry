@@ -39,10 +39,10 @@ defaults:
 # NOT tabs - they are reference behind the four, reached from the homepage and
 # from the link at the foot of every built page.
 nav:
-  - {title: "What the foundry is for", url: "/static/pages/foundry.html"}
-  - {title: "Sample protocols",  url: "/static/pages/workflows.html"}
-  - {title: "System blueprint",  url: "/static/pages/blueprint.html"}
-  - {title: "Propose a campaign", url: "/static/pages/intake.html"}
+  - {title: "Home",       url: "/static/pages/foundry.html"}
+  - {title: "Protocols",  url: "/static/pages/workflows.html"}
+  - {title: "Blueprint",  url: "/static/pages/blueprint.html"}
+  - {title: "Contribute", url: "/static/pages/intake.html"}
 
 
 exclude:
