@@ -18,17 +18,17 @@
                   --surface-2  5.20 /  5.76
        --accent   on --bg  4.85 /  9.65, --surface  5.22 /  8.84,
                   --surface-2  4.52 /  7.97
-       --warn     on --bg  5.51 /  8.24, --surface  5.93 /  7.55,
-                  --surface-2  5.13 /  6.80
-       --danger   on --bg  6.51 /  7.83, --surface  7.00 /  7.18,
-                  --surface-2  6.06 /  6.47
+       --warn     on --bg  5.51 / 10.24, --surface  5.92 /  9.38,
+                  --surface-2  5.12 /  8.45
+       --stop     on --bg  6.42 /  8.92, --surface  6.90 /  8.17,
+                  --surface-2  5.97 /  7.36
      Every one clears 4.5:1, and --ink-dim on --bg is the pair to re-measure
      first after any palette change - it is what most of this page is set in
      and it has gone under twice. The one pair that does not clear is
      --accent on --accent-soft, 4.20:1 in light, so --accent-soft only ever
      carries --ink (14.27 / 11.40).
 
-     --warn and --danger are here because a warning and an error carry
+     --warn and --stop are here because a warning and an error carry
      meaning rather than decoration. Nothing else on the page is coloured.
 
      DO NOT put this block inside @media print. It was, between 8ca7c7f and
@@ -38,7 +38,7 @@
     --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
     --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
     --accent:#0b7a6e; --accent-soft:#d6ebe8;
-    --warn:#8a5a00; --danger:#a8291c; --field:#ffffff;
+    --warn:#8a5a06; --stop:#a33228; --field:#ffffff;
     color-scheme:light dark;
     --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
@@ -50,13 +50,13 @@
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
-    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+    --warn:#e5bc72; --stop:#f0a197; --field:#1e282a;
   }}
   :root[data-theme="dark"]{
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
-    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+    --warn:#e5bc72; --stop:#f0a197; --field:#1e282a;
   }
 
 *{box-sizing:border-box}
@@ -126,7 +126,7 @@ table.files th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.07
   text-transform:uppercase;color:var(--ink-dim);padding:0 8px 5px 0}
 table.files td{padding:5px 8px 5px 0;border-top:1px solid var(--rule);vertical-align:top}
 table.files td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-dim)}
-table.files td.why{color:var(--danger)}
+table.files td.why{color:var(--stop)}
 table.files button{font:inherit;font-size:12px;background:none;border:0;cursor:pointer;
   color:var(--ink-dim);text-decoration:underline;padding:0}
 table.files button:hover{color:var(--ink)}
@@ -157,7 +157,7 @@ table.files button:hover{color:var(--ink)}
 .sres .x{grid-column:2/4;font-size:12px;color:var(--ink-dim)}
 .sres mark{background:var(--accent-soft);color:var(--ink);border-radius:2px;padding:0 1px}
 .smsg{font-size:12.5px;color:var(--ink-dim);margin-top:9px}
-.smsg.bad{color:var(--danger)}
+.smsg.bad{color:var(--stop)}
 .sall{font-size:12.5px;margin-top:11px}
 .sall a{color:var(--ink-dim)}
 
@@ -188,7 +188,7 @@ ol.steps li.off .g{color:var(--ink-dim);text-decoration:line-through}
 .cost{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:12.5px;
   color:var(--ink-dim);font-variant-numeric:tabular-nums}
 .flag{font-size:12.5px;margin-top:8px;display:grid;grid-template-columns:13px 1fr;gap:7px}
-.flag.stop{color:var(--danger)} .flag.warn{color:var(--warn)} .flag.ok{color:var(--ink-dim)}
+.flag.stop{color:var(--stop)} .flag.warn{color:var(--warn)} .flag.ok{color:var(--ink-dim)}
 .empty{border:1px dashed var(--rule);border-radius:13px;padding:22px 16px;text-align:center;
   color:var(--ink-dim);font-size:13.5px}
 
@@ -210,7 +210,7 @@ button.send:disabled{opacity:.42;cursor:not-allowed}
 .acts{display:grid;gap:7px}
 button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--ink-dim)}
 .note{font-size:12px;color:var(--ink-dim);margin-top:8px}
-.err{color:var(--danger);font-size:12.5px;margin-top:8px}
+.err{color:var(--stop);font-size:12.5px;margin-top:8px}
 
 /* Guidance, not a gate. These four used to sit on the landing page under
    "can the foundry take your project", where four preconditions read as four
@@ -256,7 +256,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
    headings. Last in the file, and it closes: see the note on the palette. */
 @media print{
   :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--ink-dim:#333;
-        --rule:#999;--accent:#000;--accent-soft:#eee;--warn:#333;--danger:#000;
+        --rule:#999;--accent:#000;--accent-soft:#eee;--warn:#333;--stop:#000;
         --field:#fff}
   .topbar,.next,.skip,.acts,.find,.note{display:none !important}
   aside{position:static}

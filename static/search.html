@@ -18,22 +18,22 @@
                   --surface-2  5.20 /  5.76
        --accent   on --bg  4.85 /  9.65, --surface  5.22 /  8.84,
                   --surface-2  4.52 /  7.97
-       --warn     on --bg  5.51 /  8.24, --surface  5.93 /  7.55,
-                  --surface-2  5.13 /  6.80
-       --danger   on --bg  6.51 /  7.83, --surface  7.00 /  7.18,
-                  --surface-2  6.06 /  6.47
+       --warn     on --bg  5.51 / 10.24, --surface  5.92 /  9.38,
+                  --surface-2  5.12 /  8.45
+       --stop     on --bg  6.42 /  8.92, --surface  6.90 /  8.17,
+                  --surface-2  5.97 /  7.36
      Every one clears 4.5:1. The one pair that does not is --accent on
      --accent-soft, 4.20:1 in light, so --accent-soft only ever carries
      --ink (14.27 / 11.40) - which is what the kind pill and the search
      highlight do.
 
-     --warn and --danger exist because a warning and an error carry meaning
+     --warn and --stop exist because a warning and an error carry meaning
      rather than decoration. Nothing else on this page is coloured. */
   :root {
     --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
     --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
     --accent:#0b7a6e; --accent-soft:#d6ebe8;
-    --warn:#8a5a00; --danger:#a8291c; --field:#ffffff;
+    --warn:#8a5a06; --stop:#a33228; --field:#ffffff;
     color-scheme:light dark;
     --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
@@ -45,13 +45,13 @@
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
-    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+    --warn:#e5bc72; --stop:#f0a197; --field:#1e282a;
   }}
   :root[data-theme="dark"]{
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
-    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+    --warn:#e5bc72; --stop:#f0a197; --field:#1e282a;
   }
 
   /* ---- the tab bar ----------------------------------------------------
@@ -138,7 +138,7 @@
     padding:0 1px}
 
   .msg{margin:26px 0 0;font-size:14px;color:var(--ink-dim)}
-  .msg.bad{color:var(--danger)}
+  .msg.bad{color:var(--stop)}
 
   @media (max-width:620px){
     .hit{grid-template-columns:minmax(0,1fr)}
