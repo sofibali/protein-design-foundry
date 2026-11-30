@@ -1101,7 +1101,11 @@ function paint() {
         : 'Answer a few and a pipeline appears here.') + '</div>';
   basket();
 
-  const missing = ['who','pi','email','goal'].filter(k => !val(k));
+  // The reader's words, not the field ids: "Needs: who, pi, email" was
+  // telling somebody the names of the inputs rather than what to fill in.
+  const NEEDS = {who:'your name', pi:'your PI or lab', email:'your email',
+                 goal:'what you want it to do'};
+  const missing = ['who','pi','email','goal'].filter(k => !val(k)).map(k => NEEDS[k]);
   if (!t) missing.unshift('what you are bringing');
   // A pipeline proposal with no pipeline in it is an empty proposal.
   const noPipe = t === 'pipeline' && !val('steps') && !FILES.some(f => f.ok);
@@ -1213,7 +1217,7 @@ async function take(file) {
     return {name:file.name, size:file.size, ok:false,
             why:'too large at ' + (file.size/1e6).toFixed(1) + ' MB — the cap is 2 MB'};
   }
-  if (file.size === 0) return {name:file.name, size:0, ok:false, why:'is empty'};
+  if (file.size === 0) return {name:file.name, size:0, ok:false, why:'empty'};
 
   let what = null;
   try { what = sniff(await readAs(file, 'buf')); } catch (e) {}
@@ -1234,7 +1238,7 @@ async function take(file) {
   const bad = (text.match(/�/g) || []).length;
   if (text.indexOf('\u0000') >= 0 || (text.length > 40 && bad / text.length > 0.02)) {
     return {name:file.name, size:file.size, ok:false,
-            why:'is not text — export it as text, or paste the contents above'};
+            why:'not text — export it as text, or paste the contents above'};
   }
 
   let cut = false;

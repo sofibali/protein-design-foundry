@@ -140,10 +140,14 @@
   .msg{margin:26px 0 0;font-size:14px;color:var(--ink-dim)}
   .msg.bad{color:var(--stop)}
 
+  /* One column, and every cell back into source order. Resetting grid-row on
+     the first three alone is not enough: .s and .x keep their explicit rows 2
+     and 3, which the auto-placed title and meta then flow AFTER, so the title
+     rendered under the snippet. All five have to be released together. */
   @media (max-width:620px){
     .hit{grid-template-columns:minmax(0,1fr)}
-    .hit .kd,.hit .t,.hit .m{grid-row:auto}
-    .hit .s,.hit .x{grid-column:1}
+    .hit .kd,.hit .t,.hit .m,.hit .s,.hit .x{grid-row:auto;grid-column:1}
+    .hit .kd{margin-bottom:3px}
     .hit .m{white-space:normal}
   }
   @media (prefers-reduced-motion: reduce){
@@ -198,9 +202,13 @@
    file and exits on any <script src> it does not itself inline. The two are
    meant to agree; score() and tokens() are the parts that have to. */
 
-const KINDS = [['protocol','Protocols'], ['instrument','Instruments'],
-               ['capability','Capabilities'], ['project','Projects']];
-const LABEL = Object.fromEntries(KINDS);
+/* Plural for the filter chip, singular for the pill on a result. Written out
+   rather than derived: stripping a trailing s off "Capabilities" gives
+   "Capabilitie", which is what shipped the first time. */
+const KINDS = [['protocol','Protocols','Protocol'], ['instrument','Instruments','Instrument'],
+               ['capability','Capabilities','Capability'], ['project','Projects','Project']];
+const LABEL = Object.fromEntries(KINDS.map(k => [k[0], k[1]]));
+const ONE = Object.fromEntries(KINDS.map(k => [k[0], k[2]]));
 /* Four queries that each return something, checked against the index rather
    than guessed at: a plate format, an instrument, a hard limit and a thing
    the deck does not have. An example that returns nothing teaches the
@@ -277,7 +285,7 @@ function row(d, toks) {
 
   const kd = document.createElement('span');
   kd.className = 'kd';
-  kd.textContent = LABEL[d.kind] ? LABEL[d.kind].replace(/s$/, '') : d.kind;
+  kd.textContent = ONE[d.kind] || d.kind;
   el.append(kd);
 
   const a = document.createElement('a');
