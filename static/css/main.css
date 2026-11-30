@@ -10,24 +10,31 @@
    (14.3:1) - which is why the accented pill below is a tinted background
    under ordinary ink, not coloured text.
 
-   There is no second hue. The status colours this file used to carry - red
-   open, amber pending, green settled - are gone; inside one hue the
-   hierarchy is weight and tint, not colour. */
+   One hue governs the DECORATIVE palette: teal carries identity, navigation
+   and emphasis. It does not govern meaning. Warnings keep amber and stops
+   keep red, because a reader should not have to learn that teal sometimes
+   means danger. Those four tokens are the repo's own previous values, which
+   turn out to measure well against teal - amber 5.5:1 and red 6.4:1 on the
+   light ground, 10.2:1 and 8.9:1 on the dark one, and each clears 4.5:1 on
+   its own tint, which is how the pills use them. */
 :root{
   --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
   --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
   --accent:#0b7a6e; --accent-soft:#d6ebe8;
+  --warn:#8a5a06; --warn-soft:#f7ebd6; --stop:#a33228; --stop-soft:#f8e3e0;
 }
 /* Both dark blocks carry the same token names, deliberately. */
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
   --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
   --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
   --accent:#4fd0bd; --accent-soft:#163331;
+  --warn:#e5bc72; --warn-soft:#352a16; --stop:#f0a197; --stop-soft:#3a211e;
 }}
 :root[data-theme="dark"]{
   --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
   --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
   --accent:#4fd0bd; --accent-soft:#163331;
+  --warn:#e5bc72; --warn-soft:#352a16; --stop:#f0a197; --stop-soft:#3a211e;
 }
 
 *{box-sizing:border-box}
@@ -66,23 +73,35 @@ h3{font-size:1.02rem;margin:1.4rem 0 .3rem}
 a{color:var(--accent)}
 code{background:var(--surface-2);padding:.1em .35em;border-radius:3px;font-size:.88em}
 
-/* Borderless: a rule under the header row and nothing else. A table is not
-   a box, so it does not get one. */
+/* These are the instrument and capability tables, and they are a block of
+   data rather than a paragraph: a row rule and a header ground are what make
+   a wide table readable across. Keep them. The "fewer lines and boxes" pass
+   is about the landing page and the chrome, not about this. */
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.88rem}
-th,td{padding:.45rem .6rem .45rem 0;text-align:left;vertical-align:top;border:0}
-th{border-bottom:1px solid var(--rule);font-weight:600;font-size:.78rem;
-  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim)}
-td.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .55rem;text-align:left;
+  vertical-align:top}
+th{background:var(--surface-2);font-weight:600}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* Two pill treatments, one hue: a tinted ground for the affirmative states
-   and the plain surface for everything else. */
+/* A status is meaning, so it keeps its colour: teal for the affirmative
+   states, amber for the ones that are waiting on something, red for the ones
+   that are missing or blocked, and the plain surface for the rest. Each sits
+   on its own tint, which is the pair measured in the palette comment above. */
 .pill{display:inline-block;padding:.08em .5em;border-radius:999px;font-size:.76rem;
   white-space:nowrap;background:var(--surface-2);color:var(--ink-dim)}
 .pill.on{background:var(--accent-soft);color:var(--ink)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.stop{background:var(--stop-soft);color:var(--stop)}
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1.2rem 0;font-size:.9rem}
 dl.facts dt{color:var(--ink-dim)}
 dl.facts dd{margin:0}
 .muted{color:var(--ink-dim);font-size:.85rem}
+/* Still used by capabilities/index.md and _instruments/bravo.md. */
+.note{border-left:3px solid var(--accent);background:var(--surface-2);
+  padding:.7rem .9rem;margin:1.2rem 0;font-size:.9rem;border-radius:0 6px 6px 0}
+/* The open-questions list on a project or instrument sheet. The marker is
+   the one place the list says these are unresolved rather than ordinary. */
+ul.open li::marker{color:var(--stop)}
 @media(max-width:34rem){
   table{font-size:.8rem}
   th,td{padding:.35rem .35rem .35rem 0}

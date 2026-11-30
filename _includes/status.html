@@ -1,8 +1,15 @@
 {%- comment -%}
-One hue, so a status is a tinted pill or a plain one - never a second colour.
-The affirmative states take the tint; everything else is the plain surface.
+A status carries meaning, so it keeps its colour. Teal for the affirmative
+states, amber for the ones waiting on something, red for missing or blocked,
+plain for the rest. The tokens are defined in static/css/main.css.
 {%- endcomment -%}
-{%- assign on = "settled,running,complete" | split: "," -%}
+{%- assign on = "settled,running,complete,quoted" | split: "," -%}
+{%- assign warn = "pending,proposed,phase2" | split: "," -%}
+{%- assign stop = "open,blocked,gap" | split: "," -%}
 {%- assign label = include.s -%}
 {%- if label == 'phase2' %}{% assign label = 'phase 2' %}{% endif -%}
-<span class="pill{% if on contains include.s %} on{% endif %}">{{ label }}</span>
+{%- if on contains include.s %}{% assign k = ' on' %}
+{%- elsif warn contains include.s %}{% assign k = ' warn' %}
+{%- elsif stop contains include.s %}{% assign k = ' stop' %}
+{%- else %}{% assign k = '' %}{% endif -%}
+<span class="pill{{ k }}">{{ label }}</span>
