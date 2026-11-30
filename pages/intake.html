@@ -108,7 +108,12 @@ textarea{resize:vertical;min-height:72px;overflow:hidden}
    preference. */
 .kinds{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .kind{text-align:left;font:inherit;cursor:pointer;background:var(--surface);
-  border:1px solid var(--ink-dim);border-radius:11px;padding:12px 13px}
+  border:1px solid var(--ink-dim);border-radius:11px;padding:12px 13px;
+  /* A <button> with no color of its own takes the UA's buttontext, which
+     Chrome resolves to black whatever color-scheme says. In dark that put
+     the card's title at 1.25:1 on --surface - invisible, and neither
+     checker looks at a rendered page. The chips below already set it. */
+  color:var(--ink)}
 .kind b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .kind span{display:block;font-size:12.5px;color:var(--ink-dim);margin-top:3px}
 .kind:hover{border-color:var(--ink)}
