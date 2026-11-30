@@ -153,6 +153,25 @@ for p in files:
             problems.append(f"{name}: {t} is set for a forced data-theme=dark "
                             f"but not for prefers-color-scheme dark")
 
+# An unbalanced brace in a <style> block does not break the markup, so nothing
+# else here notices it, and the browser does not complain either - it silently
+# auto-closes the open rule at </style>. On 2026-11-30 a commit replaced the
+# contents of an `@media print{` block and left the opener behind on all four
+# built pages. Every rule after it, the palette and the whole layout included,
+# became print-only, and the live site served unstyled for about an hour with
+# both checkers passing. Strings and comments are stripped first so a brace
+# inside content: "{" or inside /* ... */ does not raise a false alarm.
+for p in files:
+    text = p.read_text()
+    for block in re.findall(r"<style[^>]*>(.*?)</style>", text, re.S):
+        clean = re.sub(r"/\*.*?\*/", "", block, flags=re.S)
+        clean = re.sub(r"'[^'\n]*'|\"[^\"\n]*\"", "", clean)
+        o, c = clean.count("{"), clean.count("}")
+        if o != c:
+            problems.append(
+                f"{p.relative_to(ROOT)}: <style> has {o} '{{' and {c} '}}' - an "
+                f"unclosed rule makes everything after it apply only inside it")
+
 print(f"{len(files)} templates, {len(served)} served URLs")
 for q in problems:
     print("  !", q)
