@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Protocols</title>
 <style>
-  /* --ink-dim carries most of the explanatory text on this page. At #8e8e93 on
-     white it is 3.26:1, under the 4.5:1 WCAG AA needs for body text. #6e6e73
-     is 5.07:1 and passes. It cannot be one value for both themes: #6e6e73 on
-     the dark background is only 3.63:1, so dark keeps #8e8e93, which is
-     5.64:1 there. */
+  /* --ink-dim carries most of the explanatory text on this page, so it is the
+     token to check first after any palette change. It cannot be one value for
+     both themes: #5a6568 is 5.6:1 on the light ground and would be far too
+     dark on the dark one, so dark takes #93a3a4, which is 7.0:1 there. Both
+     clear the 4.5:1 WCAG AA needs for body text. */
 
   /* A visible focus ring on everything keyboard-reachable. The cart tiles are
      SVG <g role=button>, which gets no focus ring at all in Safari, so the
