@@ -763,7 +763,7 @@ def pathbar(page):
     """The tab bar: four tabs, the current one marked and not a link."""
     out = [TABCSS,
            '<div class="topbar">',
-           '<a class="brand" href="{{SITE}}/">Protein Design Foundry'
+           '<a class="brand" href="foundry.html">Protein Design Foundry'
            '<span>An automated protein design facility at UCSF Mission Bay.</span></a>',
            '<nav class="tabs" aria-label="Sections">']
     for href, label, _ in PATH:

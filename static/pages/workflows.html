@@ -31,17 +31,6 @@
   @media print{
     :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
           --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
-    /* The five protocol phases. Five categories cannot be told apart inside
-       one hue, so they keep their own colours - but tuned to this palette
-       and to these backgrounds rather than taken off the shelf. One value
-       per phase cannot work: a colour dark enough for 4.5:1 on the light
-       background is too dark for the dark one, so each theme gets its own.
-       Measured against --bg, --surface and --surface-2: every one clears
-       4.5:1 in its own theme. Worst-case separation under simulated
-       deuteranopia and protanopia is 41 light / 46 dark, against 37 for the
-       Okabe-Ito set these replace - four of whose five fell below 3:1 on
-       one background or the other. */
-    --ph-dna:#2970A3; --ph-express:#1E7668; --ph-purify:#1F7A26; --ph-bind:#8B6523; --ph-structure:#AB31C4;
     .tabs,.next,.skip,.topbar{display:none !important}
     details{display:block !important}
     details > *{display:revert !important}
@@ -67,6 +56,17 @@
     --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
     --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
     --accent:#0b7a6e; --accent-soft:#d6ebe8;
+    /* The five protocol phases. Five categories cannot be told apart inside
+       one hue, so they keep their own colours - but tuned to this palette
+       and to these backgrounds rather than taken off the shelf. One value
+       per phase cannot work: a colour dark enough for 4.5:1 on the light
+       background is too dark for the dark one, so each theme gets its own.
+       Measured against --bg, --surface and --surface-2: every one clears
+       4.5:1 in its own theme. Worst-case separation under simulated
+       deuteranopia and protanopia is 41 light / 46 dark, against 37 for the
+       Okabe-Ito set these replace - four of whose five fell below 3:1 on
+       one background or the other. */
+    --ph-dna:#2970A3; --ph-express:#1E7668; --ph-purify:#1F7A26; --ph-bind:#8B6523; --ph-structure:#AB31C4;
     /* One hue is the decorative palette. A blocked workflow is meaning, not
        decoration, so it keeps amber: 5.5:1 on the page and 5.0:1 on its own
        tint in light, 10.2:1 and 7.9:1 in dark. */
@@ -480,7 +480,7 @@
         padding:9px 13px;font-size:13px}
 </style>
 <div class="topbar">
-<a class="brand" href="https://sofibali.github.io/protein-design-foundry/">Protein Design Foundry<span>An automated protein design facility at UCSF Mission Bay.</span></a>
+<a class="brand" href="foundry.html">Protein Design Foundry<span>An automated protein design facility at UCSF Mission Bay.</span></a>
 <nav class="tabs" aria-label="Sections">
 <a href="foundry.html">Home</a>
 <span aria-current="page">Protocols</span>
