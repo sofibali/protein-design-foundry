@@ -1187,10 +1187,14 @@ window.FOUNDRY = {
 <script>
 (() => {
   const F = window.FOUNDRY, S = F.stages;
+  // Three categories, one hue. The machine itself takes the accent, the half
+  // you build takes full ink, and what is not on the rack takes the dim. The
+  // boxes are these at --fillop and the strokes are these at full strength,
+  // so the three read apart on the stroke rather than on a second colour.
   const WHERE = {
-    compute:  {c:'#0072B2', label:'yours to build'},
-    rac:      {c:'#009E73', label:'on the Ginkgo'},
-    offrac:   {c:'#999999', label:'off the rack'}
+    compute:  {c:'var(--ink)',     label:'yours to build'},
+    rac:      {c:'var(--accent)',  label:'on the Ginkgo'},
+    offrac:   {c:'var(--ink-dim)', label:'off the rack'}
   };
   const esc = t => String(t).replace(/[&<>"]/g, m =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1321,7 +1325,7 @@ window.FOUNDRY = {
   scrollState();
 
   document.getElementById('legend').innerHTML = Object.values(WHERE).map(w =>
-    `<span><i class="sw" style="background:${w.c};border-color:${w.c};opacity:.65"></i>${w.label}</span>`).join('');
+    `<span><i class="sw" style="background:${w.c};border-color:${w.c}"></i>${w.label}</span>`).join('');
 
   const panel = document.getElementById('panel'), pc = document.getElementById('pc');
   panel.querySelector('.close').addEventListener('click', () => {
