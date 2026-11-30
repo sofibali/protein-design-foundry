@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search &middot; Protein Design Foundry</title>
+<meta name="description" content="Search the protocols, instruments, capabilities and projects of the automated protein design foundry.">
+<style>
+  /* ---- the site's one palette ----------------------------------------
+     Deep teal, one hue, the same tokens on every page. The SAME set is in
+     static/css/main.css for the Jekyll pages and inline in the four pages
+     under pages/: change them together or the halves of the site drift.
+
+     Measured here, foreground on background, light / dark:
+       --ink      on --bg 16.49 / 15.39, --surface 17.73 / 14.10,
+                  --surface-2 15.34 / 12.71
+       --ink-dim  on --bg  5.59 /  6.98, --surface  6.01 /  6.39,
+                  --surface-2  5.20 /  5.76
+       --accent   on --bg  4.85 /  9.65, --surface  5.22 /  8.84,
+                  --surface-2  4.52 /  7.97
+       --warn     on --bg  5.51 /  8.24, --surface  5.93 /  7.55,
+                  --surface-2  5.13 /  6.80
+       --danger   on --bg  6.51 /  7.83, --surface  7.00 /  7.18,
+                  --surface-2  6.06 /  6.47
+     Every one clears 4.5:1. The one pair that does not is --accent on
+     --accent-soft, 4.20:1 in light, so --accent-soft only ever carries
+     --ink (14.27 / 11.40) - which is what the kind pill and the search
+     highlight do.
+
+     --warn and --danger exist because a warning and an error carry meaning
+     rather than decoration. Nothing else on this page is coloured. */
+  :root {
+    --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
+    --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
+    --accent:#0b7a6e; --accent-soft:#d6ebe8;
+    --warn:#8a5a00; --danger:#a8291c; --field:#ffffff;
+    color-scheme:light dark;
+    --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  /* The two dark blocks must carry the SAME token names. check_templates.py
+     compares them and fails the build when one gains a token the other
+     lacks - that bug shipped once and left muted text at its light value on
+     a dark page. */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
+    --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
+    --accent:#4fd0bd; --accent-soft:#163331;
+    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
+  }
+
+  /* ---- the tab bar ----------------------------------------------------
+     DUPLICATED from pathbar()/TABCSS in scripts/build_pages.py, which emits
+     it for the four built pages, and from _layouts/default.html, which
+     carries it for the Jekyll half. This page is a standalone file and can
+     share a stylesheet with neither, so the only way it looks like one bar
+     is for someone to change all three. Search is not one of the four tabs,
+     so no tab is marked here. */
+  .topbar{max-width:1150px;margin:0 auto;padding:16px 16px 0}
+  .brand{text-decoration:none;color:inherit;display:block;font-size:16px;
+        font-weight:600;letter-spacing:-.01em}
+  .brand span{display:block;color:var(--ink-dim);font-size:12.5px;font-weight:400}
+  .tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:14px 0 0}
+  .tabs a,.tabs span{padding:10px 14px;font-size:13.5px;color:var(--ink-dim);
+        text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;
+        white-space:nowrap}
+  .tabs a:hover{color:var(--ink)}
+  .tabs [aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);
+        font-weight:600}
+  .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:3px}
+  .tabs a:first-child,.tabs span:first-child{padding-left:0}
+  .next{margin:40px 0 0;font-size:13px}
+  .next a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .next a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;z-index:50;position:fixed;background:var(--surface);
+        color:var(--ink);border:1px solid var(--accent);border-radius:7px;
+        padding:9px 13px;font-size:13px}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1150px;margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-top:26px;padding-bottom:40px}
+  h1{font-weight:400;font-size:clamp(23px,3vw,30px);margin:0 0 18px;letter-spacing:-.015em}
+
+  /* A label every assistive technology can reach, placed off-screen rather
+     than display:none, which would take it out of the accessibility tree. */
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+      clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+  /* --rule is 1.32:1 on --bg in light, which is right for a hairline between
+     rows and wrong for the boundary of a control someone has to find and
+     click. Controls take --ink-dim, 5.59 / 6.98, clearing the 3:1 that
+     WCAG 1.4.11 asks of a user-interface component. */
+  input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--ink);
+    background:var(--field);border:1px solid var(--ink-dim);border-radius:9px;
+    padding:11px 13px;-webkit-appearance:none;appearance:none}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+  .c{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);
+    cursor:pointer;border:1px solid transparent;border-radius:999px;padding:5px 13px}
+  .c:hover{border-color:var(--ink-dim)}
+  .c[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .c .n{color:var(--ink-dim);font-variant-numeric:tabular-nums;margin-left:5px}
+  .c[aria-pressed="true"] .n{color:var(--bg);opacity:.72}
+
+  .tries{margin:14px 0 0;font-size:13px;color:var(--ink-dim)}
+  .tries button{font:inherit;font-size:13px;background:none;border:0;padding:0 2px;
+    color:var(--accent);cursor:pointer;text-decoration:underline}
+
+  .count{margin:22px 0 0;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-dim);font-weight:600}
+  .hits{margin:4px 0 0}
+  .hit{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;
+    align-items:baseline;border-top:1px solid var(--rule);padding:13px 0}
+  .hit .kd{grid-row:1;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+    font-weight:600;color:var(--ink);background:var(--accent-soft);
+    border-radius:4px;padding:2px 7px;justify-self:start}
+  .hit .t{grid-row:1;font-size:15.5px;font-weight:500;color:var(--ink);
+    text-decoration:none;letter-spacing:-.01em}
+  .hit .t:hover{text-decoration:underline}
+  .hit .m{grid-row:1;font-size:12px;color:var(--ink-dim);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hit .s{grid-row:2;grid-column:2/4;font-size:13px;color:var(--ink-dim)}
+  .hit .x{grid-row:3;grid-column:2/4;font-size:12.5px;color:var(--ink-dim)}
+  .hit mark{background:var(--accent-soft);color:var(--ink);border-radius:2px;
+    padding:0 1px}
+
+  .msg{margin:26px 0 0;font-size:14px;color:var(--ink-dim)}
+  .msg.bad{color:var(--danger)}
+
+  @media (max-width:620px){
+    .hit{grid-template-columns:minmax(0,1fr)}
+    .hit .kd,.hit .t,.hit .m{grid-row:auto}
+    .hit .s,.hit .x{grid-column:1}
+    .hit .m{white-space:normal}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition-duration:.01ms !important;
+      animation-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <a class="brand" href="https://sofibali.github.io/protein-design-foundry/">Protein Design Foundry<span>An automated protein design facility at UCSF Mission Bay.</span></a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="pages/foundry.html">What the foundry is for</a>
+    <a href="pages/workflows.html">Sample protocols</a>
+    <a href="pages/blueprint.html">System blueprint</a>
+    <a href="pages/intake.html">Propose a campaign</a>
+  </nav>
+</div>
+
+<div class="wrap">
+<main id="main">
+<h1>Search</h1>
+
+<form role="search" id="form">
+  <label class="vh" for="q">Search protocols, instruments, capabilities and projects</label>
+  <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+         placeholder="A step, an instrument, a limit, a project">
+</form>
+
+<div class="chips" id="kinds"></div>
+<p class="tries" id="tries" hidden></p>
+
+<div id="out" aria-live="polite"></div>
+</main>
+
+<div class="next">
+  <a href="https://sofibali.github.io/protein-design-foundry/">&larr; Capabilities, projects and inventory</a>
+</div>
+</div>
+
+<script>
+/* The search, over static/search-index.json, which
+   scripts/build_search_index.py writes from _data/ and the page sources.
+
+   There is no backend. GitHub Pages serves static files, so the index is
+   fetched whole - 86 KB - and every match is computed in this browser.
+
+   A SMALLER COPY OF THIS MATCHER IS INLINE IN pages/intake.html, which cannot
+   load an external script: scripts/build_pages.py bundles that page into one
+   file and exits on any <script src> it does not itself inline. The two are
+   meant to agree; score() and tokens() are the parts that have to. */
+
+const KINDS = [['protocol','Protocols'], ['instrument','Instruments'],
+               ['capability','Capabilities'], ['project','Projects']];
+const LABEL = Object.fromEntries(KINDS);
+/* Four queries that each return something, checked against the index rather
+   than guessed at: a plate format, an instrument, a hard limit and a thing
+   the deck does not have. An example that returns nothing teaches the
+   opposite of what it is there for. */
+const TRIES = ['1536', 'Echo', 'frozen storage', 'size exclusion'];
+
+const $ = id => document.getElementById(id);
+let DOCS = [], kind = '', ready = false;
+
+/* Split on anything that is not part of a term. Dots and hyphens are kept
+   because half the things in this index are called 4.6, A260/A280 or HiG 3,
+   and splitting those apart loses the only word a reader has for them. */
+const tokens = s => (s || '').toLowerCase().split(/[^a-z0-9.+/-]+/).filter(Boolean);
+
+/* Substring and token matching, which is all a 41-entry corpus needs.
+   Every token must appear somewhere in the entry, so adding a word narrows.
+   Where it appears decides the rank: a title beats a summary beats the body. */
+function score(d, toks, raw) {
+  let s = 0;
+  for (const t of toks) {
+    let hit = 0;
+    if (d._t.includes(t)) hit += 8;
+    if (d._s.includes(t)) hit += 4;
+    if (d._g.includes(t)) hit += 4;
+    if (d._x.includes(t)) hit += 2;
+    if (!hit) return 0;
+    s += hit;
+  }
+  if (raw.length > 2 && d._t.includes(raw)) s += 10;
+  return s;
+}
+
+/* A snippet, built as nodes rather than as a string of HTML.
+   Everything in the index came out of this repository, so nothing here is
+   hostile - but a function that assembles markup out of content is the
+   function that is wrong later, when the content comes from somewhere else.
+   This one cannot be: the only element it ever creates is <mark>. */
+function snippet(text, toks) {
+  const low = text.toLowerCase();
+  let at = -1;
+  for (const t of toks) {
+    const i = low.indexOf(t);
+    if (i >= 0 && (at < 0 || i < at)) at = i;
+  }
+  if (at < 0) at = 0;
+  let a = Math.max(0, at - 70), b = Math.min(text.length, at + 150);
+  if (a > 0) { const sp = text.indexOf(' ', a); if (sp > 0 && sp < at) a = sp + 1; }
+  if (b < text.length) { const sp = text.lastIndexOf(' ', b); if (sp > at) b = sp; }
+
+  const frag = document.createDocumentFragment();
+  if (a > 0) frag.append('…');
+  const slice = text.slice(a, b), sliceLow = slice.toLowerCase();
+  let i = 0;
+  while (i < slice.length) {
+    let best = -1, len = 0;
+    for (const t of toks) {
+      const j = sliceLow.indexOf(t, i);
+      if (j >= 0 && (best < 0 || j < best)) { best = j; len = t.length; }
+    }
+    if (best < 0) { frag.append(slice.slice(i)); break; }
+    if (best > i) frag.append(slice.slice(i, best));
+    const m = document.createElement('mark');
+    m.textContent = slice.slice(best, best + len);
+    frag.append(m);
+    i = best + len;
+  }
+  if (b < text.length) frag.append('…');
+  return frag;
+}
+
+function row(d, toks) {
+  const el = document.createElement('div');
+  el.className = 'hit';
+
+  const kd = document.createElement('span');
+  kd.className = 'kd';
+  kd.textContent = LABEL[d.kind] ? LABEL[d.kind].replace(/s$/, '') : d.kind;
+  el.append(kd);
+
+  const a = document.createElement('a');
+  a.className = 't';
+  a.href = d.url;
+  a.textContent = d.title;
+  el.append(a);
+
+  const m = document.createElement('span');
+  m.className = 'm';
+  m.textContent = d.meta || '';
+  el.append(m);
+
+  if (d.sub) {
+    const s = document.createElement('div');
+    s.className = 's';
+    s.textContent = d.sub;
+    el.append(s);
+  }
+  const x = document.createElement('div');
+  x.className = 'x';
+  x.append(snippet(d.text, toks));
+  el.append(x);
+  return el;
+}
+
+function paintKinds() {
+  const box = $('kinds');
+  box.textContent = '';
+  const all = [['', 'Everything']].concat(KINDS);
+  for (const [k, label] of all) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'c';
+    b.setAttribute('aria-pressed', kind === k ? 'true' : 'false');
+    b.append(label);
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = k ? DOCS.filter(d => d.kind === k).length : DOCS.length;
+    b.append(n);
+    b.addEventListener('click', () => {
+      kind = kind === k ? '' : k;
+      paintKinds();
+      paint();
+    });
+    box.append(b);
+  }
+}
+
+function paint() {
+  const raw = $('q').value.trim().toLowerCase();
+  const toks = tokens(raw);
+  const out = $('out');
+  out.textContent = '';
+  $('tries').hidden = !!toks.length || !ready;
+
+  if (!ready) return;
+  if (!toks.length) return;
+
+  const pool = kind ? DOCS.filter(d => d.kind === kind) : DOCS;
+  const hits = pool.map(d => [score(d, toks, raw), d])
+                   .filter(p => p[0] > 0)
+                   .sort((p, q) => q[0] - p[0] || p[1].title.localeCompare(q[1].title));
+
+  const head = document.createElement('p');
+  head.className = 'count';
+  head.textContent = hits.length
+    ? hits.length + (hits.length === 1 ? ' result' : ' results')
+    : '';
+  if (hits.length) out.append(head);
+
+  if (!hits.length) {
+    const p = document.createElement('p');
+    p.className = 'msg';
+    p.textContent = 'Nothing matches ' + raw
+      + (kind ? ' in ' + LABEL[kind].toLowerCase() + '.' : '.');
+    out.append(p);
+    return;
+  }
+  const list = document.createElement('div');
+  list.className = 'hits';
+  for (const [, d] of hits) list.append(row(d, toks));
+  out.append(list);
+}
+
+function paintTries() {
+  const p = $('tries');
+  p.textContent = 'Try ';
+  TRIES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t;
+    b.addEventListener('click', () => { $('q').value = t; sync(); });
+    p.append(b);
+    if (i < TRIES.length - 1) p.append(' · ');
+  });
+}
+
+/* ?q= makes a search a link, which is the point of having a page for it:
+   a result set can be pasted into a mail or a proposal. */
+function sync() {
+  paint();
+  const v = $('q').value.trim();
+  try {
+    const u = new URL(location.href);
+    v ? u.searchParams.set('q', v) : u.searchParams.delete('q');
+    history.replaceState(null, '', u);
+  } catch (e) {}
+}
+
+$('form').addEventListener('submit', e => e.preventDefault());
+$('q').addEventListener('input', sync);
+
+/* Relative first, so a fork of this repository searches its own index;
+   absolute second, so a copy of this page opened from a disk or a mail
+   attachment still works. GitHub Pages serves the index with
+   Access-Control-Allow-Origin: *, which is what makes the second one
+   possible at all. */
+const SOURCES = ['search-index.json',
+                 'https://sofibali.github.io/protein-design-foundry/static/search-index.json'];
+
+(async function load() {
+  for (const src of SOURCES) {
+    try {
+      const r = await fetch(src);
+      if (!r.ok) continue;
+      const data = await r.json();
+      DOCS = (data.docs || []).map(d => Object.assign({}, d, {
+        _t: (d.title || '').toLowerCase(),
+        _s: (d.sub || '').toLowerCase(),
+        _g: (d.tags || []).join(' ').toLowerCase(),
+        _x: (d.text || '').toLowerCase()
+      }));
+      ready = true;
+      paintKinds();
+      paintTries();
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) $('q').value = q;
+      paint();
+      $('q').focus();
+      return;
+    } catch (e) {}
+  }
+  const p = document.createElement('p');
+  p.className = 'msg bad';
+  p.textContent = 'The search index did not load, so there is nothing to search.';
+  $('out').append(p);
+})();
+</script>
+</body>
+</html>

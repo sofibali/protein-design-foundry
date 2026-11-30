@@ -5,61 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Propose a Campaign</title>
 <style>
-  /* --ink-dim carries most of the explanatory text on this page, so it is the
-     token to check first after any palette change. It cannot be one value for
-     both themes: #5a6568 is 5.6:1 on the light ground and would be far too
-     dark on the dark one, so dark takes #93a3a4, which is 7.0:1 there. Both
-     clear the 4.5:1 WCAG AA needs for body text. */
-
-  /* A visible focus ring on everything keyboard-reachable. The cart tiles are
-     SVG <g role=button>, which gets no focus ring at all in Safari, so the
-     fifteen of them were invisible to a keyboard user. */
-  a:focus-visible, button:focus-visible, summary:focus-visible,
-  [tabindex]:focus-visible, input:focus-visible, textarea:focus-visible{
-    outline:2px solid var(--ink); outline-offset:2px; border-radius:3px}
-  .tile:focus{outline:none}
-  .tile:focus-visible rect.box{stroke:#fff;stroke-width:3}
-  .tile:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{transition-duration:.01ms !important;
-      animation-duration:.01ms !important;scroll-behavior:auto !important}
-  }
-
-  /* These pages get printed for meetings, and <details> prints collapsed by
-     default - which on the blueprint means fifteen headings and no specs. */
-  @media print{
-    :root{--bg:#fff;--ink:#000;--ink-dim:#333;--rule:#999;
-          --surface:#fff;--surface-2:#fff;--accent:#000;--accent-soft:#fff}
-    .tabs,.next,.skip,.topbar{display:none !important}
-    details{display:block !important}
-    details > *{display:revert !important}
-    details .ddb,details .why,details .gitems{display:block !important}
-    details > summary{list-style:none}
-    .guide summary::before{display:none}
-    .sheet,.elev{background:#fff !important}
-    a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
-    section,article,.lev,.gi,.wf{break-inside:avoid}
-  }
-/* A label every assistive technology can reach, placed off-screen rather than
-   display:none, which would remove it from the accessibility tree too. */
-  .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-      clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   /* ---- the site's one palette ----------------------------------------
-     Deep teal, one hue, the same eight tokens on every page. The SAME set is
-     in static/css/main.css for the Jekyll pages: change both together or the
-     two halves of the site drift apart.
+     Deep teal, one hue, the same tokens on every page. The SAME set is in
+     static/css/main.css for the Jekyll pages, in the other three pages under
+     pages/, and in static/search.html: change them together or the halves of
+     the site drift apart.
 
-     Measured (light / dark), text on --bg: --ink 16.5 / 15.4, --ink-dim
-     5.6 / 7.0, --accent 4.9 / 9.7. Every body pair clears 4.5:1 on --bg,
-     --surface and --surface-2. The one pair that does not is --accent on
-     --accent-soft, 4.2:1 in light, so --accent-soft only ever carries
-     --ink (14.3:1). */
+     Measured here, foreground on background, light / dark:
+       --ink      on --bg 16.49 / 15.39, --surface 17.73 / 14.10,
+                  --surface-2 15.34 / 12.71
+       --ink-dim  on --bg  5.59 /  6.98, --surface  6.01 /  6.39,
+                  --surface-2  5.20 /  5.76
+       --accent   on --bg  4.85 /  9.65, --surface  5.22 /  8.84,
+                  --surface-2  4.52 /  7.97
+       --warn     on --bg  5.51 /  8.24, --surface  5.93 /  7.55,
+                  --surface-2  5.13 /  6.80
+       --danger   on --bg  6.51 /  7.83, --surface  7.00 /  7.18,
+                  --surface-2  6.06 /  6.47
+     Every one clears 4.5:1, and --ink-dim on --bg is the pair to re-measure
+     first after any palette change - it is what most of this page is set in
+     and it has gone under twice. The one pair that does not clear is
+     --accent on --accent-soft, 4.20:1 in light, so --accent-soft only ever
+     carries --ink (14.27 / 11.40).
+
+     --warn and --danger are here because a warning and an error carry
+     meaning rather than decoration. Nothing else on the page is coloured.
+
+     DO NOT put this block inside @media print. It was, between 8ca7c7f and
+     this commit, which left the whole stylesheet print-only and the page
+     unstyled on screen. The print rules are at the foot, where they close. */
   :root {
     --bg:#f5f7f7; --surface:#ffffff; --surface-2:#eceff0;
     --ink:#14191b; --ink-dim:#5a6568; --rule:#d4dadb;
     --accent:#0b7a6e; --accent-soft:#d6ebe8;
-    --field:#ffffff; color-scheme:light dark;
+    --warn:#8a5a00; --danger:#a8291c; --field:#ffffff;
+    color-scheme:light dark;
     --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   /* The two dark blocks must carry the SAME token names. check_templates.py
@@ -70,20 +50,35 @@
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
+    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
   }}
   :root[data-theme="dark"]{
     --bg:#101617; --surface:#171f21; --surface-2:#1e282a;
     --ink:#e6edec; --ink-dim:#93a3a4; --rule:#2c393b;
     --accent:#4fd0bd; --accent-soft:#163331;
+    --warn:#e0a33c; --danger:#f0907f; --field:#1e282a;
   }
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;
   line-height:1.5;-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:26px}
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:26px}
 .wrap{max-width:1120px;margin:0 auto}
-h1{font-weight:400;font-size:clamp(23px,3vw,30px);margin:0 0 20px;letter-spacing:-.015em}
+h1{font-weight:400;font-size:clamp(23px,3vw,30px);margin:22px 0 20px;letter-spacing:-.015em}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:26px;align-items:start}
+
+/* A label every assistive technology can reach, placed off-screen rather than
+   display:none, which would remove it from the accessibility tree too. This
+   class went missing with the old print rules in 8ca7c7f while six labels on
+   this page still carried it, so they would have rendered as visible text. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* A visible focus ring on everything keyboard-reachable. */
+a:focus-visible, button:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
 
 /* a step */
 .s{border-top:1px solid var(--rule);padding:16px 0 4px;opacity:0;transform:translateY(5px);
@@ -94,18 +89,77 @@ h1{font-weight:400;font-size:clamp(23px,3vw,30px);margin:0 0 20px;letter-spacing
 .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-dim);
    font-weight:600;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.c{font:inherit;font-size:14px;color:var(--ink);background:var(--field);cursor:pointer;
-   border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.c{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);cursor:pointer;
+   border:1px solid transparent;border-radius:999px;padding:6px 14px}
 .c:hover{border-color:var(--ink-dim)}
 .c[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.c.bad[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.c.mid[aria-pressed="true"]{background:var(--ink-dim);border-color:var(--ink-dim);color:var(--bg)}
+
+/* --rule is 1.32:1 on --bg in light, which is right for a hairline between
+   rows and wrong for the boundary of a control someone has to find and fill
+   in. Fields and buttons take --ink-dim, 5.59 / 6.98, clearing the 3:1 that
+   WCAG 1.4.11 asks of a user-interface component. */
 input,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--field);
-  border:1px solid var(--rule);border-radius:9px;padding:9px 11px}
+  border:1px solid var(--ink-dim);border-radius:9px;padding:9px 11px}
 textarea{resize:vertical;min-height:72px;overflow:hidden}
 .three{display:grid;gap:9px;grid-template-columns:1fr 1fr 1fr}
-.c:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{
-  outline:2px solid var(--accent);outline-offset:1px}
+
+/* the three kinds of thing someone arrives with. One row of cards, because
+   the choice decides every question that follows and should not look like a
+   preference. */
+.kinds{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kind{text-align:left;font:inherit;cursor:pointer;background:var(--surface);
+  border:1px solid var(--ink-dim);border-radius:11px;padding:12px 13px}
+.kind b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.kind span{display:block;font-size:12.5px;color:var(--ink-dim);margin-top:3px}
+.kind:hover{border-color:var(--ink)}
+.kind[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent)}
+.kind[aria-pressed="true"] span{color:var(--ink)}
+
+/* file input */
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.drop input[type=file]{width:auto;flex:1 1 220px;border:1px dashed var(--ink-dim);
+  background:transparent;font-size:13.5px;padding:8px 10px;cursor:pointer}
+.fsay{font-size:12.5px;color:var(--ink-dim);margin-top:8px}
+table.files{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+table.files th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-dim);padding:0 8px 5px 0}
+table.files td{padding:5px 8px 5px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.files td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-dim)}
+table.files td.why{color:var(--danger)}
+table.files button{font:inherit;font-size:12px;background:none;border:0;cursor:pointer;
+  color:var(--ink-dim);text-decoration:underline;padding:0}
+table.files button:hover{color:var(--ink)}
+
+/* the search, embedded. Its full-page twin is static/search.html. */
+.find{margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+.find > summary{font-size:13px;font-weight:600;letter-spacing:.03em;cursor:pointer;
+  color:var(--ink-dim);list-style:none;padding-left:19px;position:relative}
+.find > summary::-webkit-details-marker{display:none}
+.find > summary::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:6px;
+  border-right:1.6px solid var(--ink-dim);border-bottom:1.6px solid var(--ink-dim);
+  transform:translateY(-70%) rotate(-45deg);transition:transform .15s ease}
+.find[open] > summary::before{transform:translateY(-30%) rotate(45deg)}
+.find[open] > summary{color:var(--ink)}
+.find .fbody{margin-top:12px}
+.sres{margin-top:10px}
+.sres .hit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 11px;
+  align-items:baseline;border-top:1px solid var(--rule);padding:9px 0}
+.sres .hit:first-child{border-top:0}
+.sres .kd{font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+  color:var(--ink);background:var(--accent-soft);border-radius:4px;padding:2px 6px}
+.sres .t{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.sres .t:hover{text-decoration:underline}
+.sres .cite{font:inherit;font-size:12px;background:none;border:1px solid var(--ink-dim);
+  border-radius:999px;padding:2px 10px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.sres .cite:hover{background:var(--surface-2)}
+.sres .cite[disabled]{opacity:.45;cursor:default}
+.sres .x{grid-column:2/4;font-size:12px;color:var(--ink-dim)}
+.sres mark{background:var(--accent-soft);color:var(--ink);border-radius:2px;padding:0 1px}
+.smsg{font-size:12.5px;color:var(--ink-dim);margin-top:9px}
+.smsg.bad{color:var(--danger)}
+.sall{font-size:12.5px;margin-top:11px}
+.sall a{color:var(--ink-dim)}
 
 /* the pipeline */
 aside{position:sticky;top:14px}
@@ -134,19 +188,29 @@ ol.steps li.off .g{color:var(--ink-dim);text-decoration:line-through}
 .cost{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:12.5px;
   color:var(--ink-dim);font-variant-numeric:tabular-nums}
 .flag{font-size:12.5px;margin-top:8px;display:grid;grid-template-columns:13px 1fr;gap:7px}
-.flag.stop{color:var(--ink)} .flag.warn{color:var(--ink-dim)} .flag.ok{color:var(--ink-dim)}
+.flag.stop{color:var(--danger)} .flag.warn{color:var(--warn)} .flag.ok{color:var(--ink-dim)}
 .empty{border:1px dashed var(--rule);border-radius:13px;padding:22px 16px;text-align:center;
   color:var(--ink-dim);font-size:13.5px}
-button.send{width:100%;margin-top:4px;border:0;border-radius:10px;background:var(--ink);
-  color:var(--bg);font:inherit;font-weight:500;font-size:15px;padding:11px;cursor:pointer}
-button.send:disabled{opacity:.3;cursor:not-allowed}
-.acts{display:grid;gap:7px}
-button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-.note{font-size:12px;color:var(--ink-dim);margin-top:8px}
 
-.nav{font-size:12.5px;color:var(--ink-dim);margin:-12px 0 22px}
-.nav a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid transparent}
-.nav a:hover{color:var(--ink);border-bottom-color:var(--rule)}
+/* what the proposal is carrying, where someone can see it and take it out */
+.basket{border:1px solid var(--rule);border-radius:13px;padding:13px 15px;margin-bottom:11px}
+.basket .k{margin-bottom:6px}
+.basket table{width:100%;border-collapse:collapse;font-size:12.5px}
+.basket td{padding:4px 8px 4px 0;border-top:1px solid var(--rule);vertical-align:top}
+.basket tr:first-child td{border-top:0}
+.basket td.id{font-family:ui-monospace,Menlo,monospace;color:var(--ink-dim);white-space:nowrap}
+.basket button{font:inherit;font-size:12px;background:none;border:0;cursor:pointer;
+  color:var(--ink-dim);text-decoration:underline;padding:0}
+.basket button:hover{color:var(--ink)}
+
+button.send{width:100%;margin-top:4px;border:1px solid var(--ink);border-radius:10px;
+  background:var(--ink);color:var(--bg);font:inherit;font-weight:500;font-size:15px;
+  padding:11px;cursor:pointer}
+button.send:disabled{opacity:.42;cursor:not-allowed}
+.acts{display:grid;gap:7px}
+button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--ink-dim)}
+.note{font-size:12px;color:var(--ink-dim);margin-top:8px}
+.err{color:var(--danger);font-size:12.5px;margin-top:8px}
 
 /* Guidance, not a gate. These four used to sit on the landing page under
    "can the foundry take your project", where four preconditions read as four
@@ -161,8 +225,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
   border-bottom:1.6px solid var(--ink-dim);
   transform:translateY(-70%) rotate(-45deg);transition:transform .15s ease}
 .guide details[open] summary::before{transform:translateY(-30%) rotate(45deg)}
-.guide summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.guide summary::before{transition:none}}
+.guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .guide .scope{font-size:11px;text-transform:uppercase;letter-spacing:.08em;
   color:var(--ink-dim);margin-top:9px;line-height:1.5;max-width:70ch}
 .guide .g-note{font-size:13px;color:var(--ink-dim);line-height:1.55;
@@ -174,11 +237,36 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
 .gi .do{font-size:12.5px;color:var(--ink-dim);line-height:1.55;margin-top:9px;
   padding-top:9px;border-top:1px solid var(--rule);max-width:72ch}
 .gi .do b{color:var(--ink);font-weight:500}
-.sent{border:1px solid var(--accent);border-radius:11px;padding:13px 15px;margin-bottom:18px;font-size:14px}
-.sent b{font-family:ui-monospace,Menlo,monospace}
-.err{color:var(--ink);font-size:12.5px;margin-top:8px}
+.sent{border:1px solid var(--accent);border-radius:11px;padding:13px 15px;
+  margin-bottom:18px;font-size:14px}
+
 @media (max-width:900px){.cols{grid-template-columns:1fr}aside{position:static}}
-@media (max-width:560px){.three{grid-template-columns:1fr}}
+@media (max-width:620px){.kinds{grid-template-columns:1fr}}
+@media (max-width:560px){.three{grid-template-columns:1fr}
+  .sres .hit{grid-template-columns:minmax(0,1fr)}
+  .sres .x{grid-column:1}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;
+    animation-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* These pages get printed for meetings, and <details> prints collapsed by
+   default - which here means the guidance and the search print as two
+   headings. Last in the file, and it closes: see the note on the palette. */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--ink-dim:#333;
+        --rule:#999;--accent:#000;--accent-soft:#eee;--warn:#333;--danger:#000;
+        --field:#fff}
+  .topbar,.next,.skip,.acts,.find,.note{display:none !important}
+  aside{position:static}
+  details{display:block !important}
+  details > *{display:revert !important}
+  details > summary{list-style:none}
+  .guide summary::before{display:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
+  section,article,.gi,.bp,.basket{break-inside:avoid}
+}
 </style>
 
 </head>
@@ -194,7 +282,19 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
 <div class="cols">
   <form id="f" novalidate>
 
-    <div class="s" data-s="0">
+    <div class="s" data-s="type" data-for="idea pipeline caps" data-need="type">
+      <div class="k">What are you bringing?</div>
+      <div class="kinds" data-g="type">
+        <button type="button" class="kind" data-v="idea">
+          <b>A project idea</b><span>One paragraph. Nothing worked out yet.</span></button>
+        <button type="button" class="kind" data-v="pipeline">
+          <b>An experimental pipeline</b><span>A protocol, or a series of them.</span></button>
+        <button type="button" class="kind" data-v="caps">
+          <b>A capabilities question</b><span>What a project would need, in detail.</span></button>
+      </div>
+    </div>
+
+    <div class="s" data-s="you" data-for="idea pipeline caps" data-need="who,pi,email">
       <div class="k">You</div>
       <div class="three">
         <label class="vh" for="who">Your name</label><input id="who" placeholder="Name" autocomplete="name">
@@ -203,12 +303,23 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
       </div>
     </div>
 
-    <div class="s" data-s="1" hidden>
-      <div class="k">What do you want to be able to do?</div>
-      <label class="vh" for="goal">What do you want to be able to do?</label><textarea id="goal" placeholder="The problem, not the reagent."></textarea>
+    <div class="s" data-s="goal" data-for="idea pipeline caps" data-need="goal">
+      <div class="k" id="goal-k">What do you want to be able to do?</div>
+      <label class="vh" for="goal" id="goal-l">What do you want to be able to do?</label>
+      <textarea id="goal" placeholder="The problem, not the reagent."></textarea>
     </div>
 
-    <div class="s" data-s="2" hidden>
+    <div class="s" data-s="files" data-for="idea pipeline caps">
+      <div class="k" id="files-k">Attach it instead</div>
+      <div class="drop">
+        <label class="vh" for="file">Attach a file</label>
+        <input id="file" type="file" multiple>
+      </div>
+      <div class="fsay" id="fsay"></div>
+      <div id="flist"></div>
+    </div>
+
+    <div class="s" data-s="shape" data-for="idea caps" data-need="shape">
       <div class="k">What should it be?</div>
       <div class="chips" data-g="shape">
         <button type="button" class="c" data-v="inhibitor">Inhibitor</button>
@@ -220,7 +331,25 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
       </div>
     </div>
 
-    <div class="s" data-s="3" hidden>
+    <div class="s" data-s="steps" data-for="pipeline">
+      <div class="k">The steps, as you run them now</div>
+      <label class="vh" for="steps">The steps, as you run them now</label>
+      <textarea id="steps" placeholder="One step a line. Or attach the protocol above."></textarea>
+    </div>
+
+    <div class="s" data-s="scale" data-for="pipeline caps" data-need="scale">
+      <div class="k">How many samples in a round</div>
+      <div class="chips" data-g="scale">
+        <button type="button" class="c" data-v="lt96">Under 96</button>
+        <button type="button" class="c" data-v="96">96</button>
+        <button type="button" class="c" data-v="384">384</button>
+        <button type="button" class="c" data-v="1152">About 1,000</button>
+        <button type="button" class="c" data-v="more">More</button>
+        <button type="button" class="c" data-v="unsure">Not sure</button>
+      </div>
+    </div>
+
+    <div class="s" data-s="supply" data-for="pipeline caps" data-need="supply">
       <div class="k">Who makes the protein?</div>
       <div class="chips" data-g="supply">
         <button type="button" class="c" data-v="us">We make it</button>
@@ -228,45 +357,45 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
       </div>
     </div>
 
-    <div class="s" data-s="4" hidden>
+    <div class="s" data-s="expression" data-for="caps" data-need="expression">
       <div class="k">Has it been expressed?</div>
       <div class="chips" data-g="expression">
         <button type="button" class="c" data-v="met">We have a protocol</button>
         <button type="button" class="c" data-v="met2">Published</button>
-        <button type="button" class="c mid" data-v="part">Only a homolog</button>
-        <button type="button" class="c bad" data-v="no">Never</button>
+        <button type="button" class="c" data-v="part">Only a homolog</button>
+        <button type="button" class="c" data-v="no">Never</button>
       </div>
     </div>
 
-    <div class="s" data-s="5" hidden>
+    <div class="s" data-s="structure" data-for="caps" data-need="structure">
       <div class="k">Structure</div>
       <div class="chips" data-g="structure">
         <button type="button" class="c" data-v="met">Experimental</button>
         <button type="button" class="c" data-v="met2">Predicted, pLDDT 85+</button>
-        <button type="button" class="c mid" data-v="part">Predicted, 80&ndash;85</button>
-        <button type="button" class="c bad" data-v="no">None</button>
+        <button type="button" class="c" data-v="part">Predicted, 80&ndash;85</button>
+        <button type="button" class="c" data-v="no">None</button>
       </div>
     </div>
 
-    <div class="s" data-s="6" hidden>
+    <div class="s" data-s="hotspot" data-for="caps" data-need="hotspot">
       <div class="k">A residue you can mutate to alanine</div>
       <div class="chips" data-g="hotspot">
         <button type="button" class="c" data-v="met">Named, tolerant</button>
-        <button type="button" class="c mid" data-v="part">Named, untested</button>
-        <button type="button" class="c bad" data-v="no">None</button>
+        <button type="button" class="c" data-v="part">Named, untested</button>
+        <button type="button" class="c" data-v="no">None</button>
       </div>
     </div>
 
-    <div class="s" data-s="7" hidden>
+    <div class="s" data-s="homolog" data-for="caps" data-need="homolog">
       <div class="k">A close homolog</div>
       <div class="chips" data-g="homolog">
         <button type="button" class="c" data-v="met">Yes, expressed</button>
-        <button type="button" class="c mid" data-v="part">Yes, untested</button>
-        <button type="button" class="c bad" data-v="no">None</button>
+        <button type="button" class="c" data-v="part">Yes, untested</button>
+        <button type="button" class="c" data-v="no">None</button>
       </div>
     </div>
 
-    <div class="s" data-s="8" hidden>
+    <div class="s" data-s="assay" data-for="pipeline caps" data-need="assay">
       <div class="k">An assay that already reads it out</div>
       <div class="chips" data-g="assay">
         <button type="button" class="c" data-v="ours">Ours</button>
@@ -275,18 +404,18 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
       </div>
     </div>
 
-    <div class="s" data-s="9" hidden>
+    <div class="s" data-s="limits" data-for="pipeline caps" data-need="limits">
       <div class="k">Anything that rules out a route</div>
       <div class="chips" data-g="limits" data-multi="1">
-        <button type="button" class="c bad" data-v="toxic">Toxic in E. coli</button>
-        <button type="button" class="c bad" data-v="ss">Needs a disulfide</button>
-        <button type="button" class="c mid" data-v="fusion">Only folds as a fusion</button>
-        <button type="button" class="c bad" data-v="membrane">Membrane protein</button>
+        <button type="button" class="c" data-v="toxic">Toxic in E. coli</button>
+        <button type="button" class="c" data-v="ss">Needs a disulfide</button>
+        <button type="button" class="c" data-v="fusion">Only folds as a fusion</button>
+        <button type="button" class="c" data-v="membrane">Membrane protein</button>
         <button type="button" class="c" data-v="none">None</button>
       </div>
     </div>
 
-    <div class="s" data-s="10" hidden>
+    <div class="s" data-s="notes" data-for="idea pipeline caps">
       <div class="k">Anything else</div>
       <label class="vh" for="notes">Anything else</label><textarea id="notes" placeholder="Optional."></textarea>
     </div>
@@ -294,16 +423,30 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--r
 
   <aside>
     <div id="bp"></div>
+    <div id="basket"></div>
     <div class="acts">
       <button class="send" id="copy" disabled>Copy proposal</button>
+      <button class="send alt" id="dltxt" disabled>Download .txt</button>
       <button class="send alt" id="dl" disabled>Download .json</button>
       <button class="send alt" id="mail" disabled hidden>Email it</button>
     </div>
     <div class="note" id="note" role="status" aria-live="polite"></div>
-    <div class="note">Nothing leaves this page. It builds the proposal; you send it.</div>
+    <div class="note">Nothing leaves this page, files included. It builds the proposal; you send it.</div>
     <div class="err" id="err" role="alert"></div>
   </aside>
 </div>
+
+<details class="find" id="find">
+  <summary>Find a protocol or instrument to cite</summary>
+  <div class="fbody">
+    <label class="vh" for="sq">Search protocols, instruments, capabilities and projects</label>
+    <input id="sq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="A step, an instrument, a limit">
+    <div class="sres" id="sres" aria-live="polite"></div>
+    <div class="smsg" id="smsg"></div>
+    <div class="sall"><a href="{{SITE}}/static/search.html">Open the full search</a></div>
+  </div>
+</details>
 
 <section class="guide" id="guide" hidden>
   <details>
@@ -328,34 +471,79 @@ const P = window.PIPE || {workflows:{}, routes:{}, day:1200};
 const STEP = (window.FIGKIT || {}).STEP || {};
 const figsvg = (window.FIGKIT || {}).svg || function () { return ''; };
 const W = P.workflows, R = P.routes, DAY = P.day;
-const GROUPS = ['shape','supply','expression','structure','hotspot','homolog','assay','limits'];
-const NEED = [['who','pi','email'],['goal'],['shape'],['supply'],['expression'],
-              ['structure'],['hotspot'],['homolog'],['assay'],['limits'],[]];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- three intake types -------------------------------------------------
+   Sofia's structure, and the reason the form is built around a first
+   question rather than around a fixed list of fields: someone arriving with
+   one paragraph and someone arriving with four protocols are having two
+   different conversations, and a form that asks both of them about alanine
+   tolerance will get an answer from neither.
+
+   `asks` is the whole difference. Everything else - which steps appear, what
+   the proposal is headed, whether a route is drawn - follows from it.      */
+const TYPES = {
+  idea: {
+    label: 'Project idea',
+    head: 'PROJECT IDEA',
+    goal: 'What do you want to be able to do?',
+    goalHint: 'The problem, not the reagent.',
+    files: 'Or attach it, instead of typing it',
+    asks: ['shape'],
+    route: false
+  },
+  pipeline: {
+    label: 'Experimental pipeline',
+    head: 'EXPERIMENTAL PIPELINE',
+    goal: 'What should the pipeline produce?',
+    goalHint: 'The readout you need at the end of it.',
+    files: 'The protocols — one file each is fine',
+    asks: ['scale', 'supply', 'assay', 'limits'],
+    route: true
+  },
+  caps: {
+    label: 'Capabilities exploration',
+    head: 'CAPABILITIES EXPLORATION',
+    goal: 'What do you want to be able to do?',
+    goalHint: 'The problem, not the reagent.',
+    files: 'Anything written down already',
+    asks: ['shape', 'scale', 'supply', 'expression', 'structure',
+           'hotspot', 'homolog', 'assay', 'limits'],
+    route: true
+  }
+};
+const GROUPS = ['type','shape','scale','supply','expression','structure',
+                'hotspot','homolog','assay','limits'];
+
+const A = {limits:[]};
+const FILES = [];     // {name, size, text, ok, why} - never persisted
+const CITED = [];     // {id, kind, title, url} - picked out of the search
+const T = () => TYPES[A.type] || null;
+
+/* Where a finished proposal should be sent. Deliberately empty: this
+   repository is public, so no address is published in it. Set it and the
+   Email button appears; leave it and the page offers copy and download. */
+const CONTACT = '';
 
 // Guidance on shaping a binder question. Rendered only if the data is there,
 // so the page still works if the block is ever dropped.
 (function () {
   const G = P.guidance;
   if (!G || !(G.items || []).length) return;
-  document.getElementById('g-t').textContent = G.title;
-  document.getElementById('g-scope').textContent = G.scope;
-  document.getElementById('g-note').textContent = G.note;
-  document.getElementById('g-items').innerHTML = G.items.map(i =>
+  $('g-t').textContent = G.title;
+  $('g-scope').textContent = G.scope;
+  $('g-note').textContent = G.note;
+  $('g-items').innerHTML = G.items.map(i =>
     `<div class="gi">
        <h3>${esc(i.t)}</h3>
        <div class="v">${esc(i.v)}</div>
        <div class="do">${esc(i.do)}</div>
      </div>`).join('');
-  document.getElementById('guide').hidden = false;
+  $('guide').hidden = false;
 })();
+
 const val = id => ($(id)?.value || '').trim();
-const A = {limits:[]};
-/* Where a finished proposal should be sent. Deliberately empty: this
-   repository is public, so no address is published in it. Set it and the
-   Email button appears; leave it and the page offers copy and download. */
-const CONTACT = '';
 
 /* ---- blueprints ---------------------------------------------------------- */
 const met = k => A[k] === 'met' || A[k] === 'met2';
@@ -371,7 +559,7 @@ function d0() {
 }
 
 function plans() {
-  if (!A.supply) return [];
+  if (!A.supply || !(T() || {}).route) return [];
   const out = [];
   const noEcoli = lim('toxic') || lim('membrane');
   const needSS  = lim('ss');
@@ -429,6 +617,7 @@ function flags() {
   if (A.assay === 'none') f.push(['ok','No assay exists, so we build NanoBiT then HTRF.']);
   if (A.assay === 'ours') f.push(['ok','Your assay is the first thing we try to port at D3.']);
   if (lim('membrane')) f.push(['stop','Membrane protein, which this deck cannot do.']);
+  if (A.scale === 'more') f.push(['warn','Past about 1,000 a round the reader, not the deck, is the ceiling.']);
   return f;
 }
 
@@ -446,11 +635,15 @@ function card(p, t) {
   }).join('');
   const mins = ids.reduce((s,id)=>s+W[id].c,0);
   const pct = Math.round(mins / DAY * 1000) / 10;
+  // The D0 tag counts the four preconditions, and only the capabilities form
+  // asks about them. On a pipeline it would read 0/4 for questions that were
+  // never put, which is a worse answer than no answer.
   const d = t.verdict;
-  const tag = d === 4 ? '4/4' : d === 0 ? t.m + '/4 ×' + t.x
+  const tag = A.type !== 'caps' ? ''
+            : d === 4 ? '4/4' : d === 0 ? t.m + '/4 ×' + t.x
             : d === 3 ? t.m + '/4 ~' + t.p : t.m + '/4';
   return `<div class="bp ${p.alt?'alt':''}">
-    <div class="bph"><b>${esc(p.name)}</b><span class="d0">D0 ${tag}</span></div>
+    <div class="bph"><b>${esc(p.name)}</b><span class="d0">${tag ? 'D0 ' + tag : ''}</span></div>
     <div class="bps">${esc(p.why)}</div>
     <ol class="steps">${steps}</ol>
     <div class="cost">${mins} min a round · ${pct}% of a 20 h day</div>
@@ -459,34 +652,111 @@ function card(p, t) {
   </div>`;
 }
 
+/* ---- what the proposal is carrying ---------------------------------------
+   Built as nodes, not as a string of markup: the file names in it came off
+   someone's disk and the titles came out of a fetched file, and neither has
+   any business being parsed as HTML. */
+function basket() {
+  const box = $('basket');
+  box.textContent = '';
+  const rows = [];
+  CITED.forEach((c, i) => rows.push(['cited', c.id.split(':')[1], c.title, i]));
+  FILES.forEach((f, i) => rows.push(['file', '', f.name, i]));
+  if (!rows.length) return;
+
+  const el = document.createElement('div');
+  el.className = 'basket';
+  const k = document.createElement('div');
+  k.className = 'k';
+  k.textContent = 'In the proposal';
+  el.append(k);
+
+  const tb = document.createElement('table');
+  for (const [what, id, title, i] of rows) {
+    const tr = document.createElement('tr');
+    const a = document.createElement('td');
+    a.className = 'id';
+    a.textContent = what === 'cited' ? id : 'file';
+    const b = document.createElement('td');
+    b.textContent = title;
+    const c = document.createElement('td');
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = 'remove';
+    x.setAttribute('aria-label', 'Remove ' + title);
+    x.addEventListener('click', () => {
+      (what === 'cited' ? CITED : FILES).splice(i, 1);
+      filesPaint();
+      paint();
+      searchPaint();
+    });
+    c.append(x);
+    tr.append(a, b, c);
+    tb.append(tr);
+  }
+  el.append(tb);
+  box.append(el);
+}
+
+/* ---- the form ------------------------------------------------------------ */
+function answered(key) {
+  if (key === 'limits') return A.limits.length > 0;
+  if (GROUPS.includes(key)) return !!A[key];
+  return !!val(key);
+}
+
 function paint() {
-  // reveal one step at a time
+  const t = A.type;
+
+  // Which steps belong to this type at all, then one at a time down the list.
+  // A step with no data-need never blocks the one after it, which is how the
+  // optional ones - files, the steps textarea, notes - stay out of the way.
   let open = true;
-  document.querySelectorAll('.s').forEach((el,i) => {
-    el.hidden = !open;
-    if (open) requestAnimationFrame(()=>el.classList.add('on'));
-    const done = (NEED[i]||[]).every(k => GROUPS.includes(k)
-      ? (k==='limits' ? A.limits.length : A[k]) : val(k));
-    if (!done) open = false;
+  document.querySelectorAll('.s').forEach(el => {
+    const forTypes = (el.dataset.for || '').split(' ');
+    const mine = !t || forTypes.includes(t);
+    el.hidden = !mine || !open;
+    if (!el.hidden) requestAnimationFrame(() => el.classList.add('on'));
+    if (!mine) return;
+    const need = (el.dataset.need || '').split(',').filter(Boolean);
+    if (need.length && !need.every(answered)) open = false;
   });
 
-  const t = d0(), ps = plans();
-  $('bp').innerHTML = ps.length ? ps.map(p=>card(p,t)).join('')
-    : '<div class="empty">Answer a few and a pipeline appears here.</div>';
+  if (t) {
+    $('goal-k').textContent = TYPES[t].goal;
+    $('goal-l').textContent = TYPES[t].goal;
+    $('goal').placeholder = TYPES[t].goalHint;
+    $('files-k').textContent = TYPES[t].files;
+  }
 
-  const missing = ['who','pi','email','goal'].filter(k=>!val(k));
-  const ready = !missing.length && ps.length > 0;
-  ['copy','dl','mail'].forEach(k => { $(k).disabled = !ready; });
+  const d = d0(), ps = plans();
+  $('bp').innerHTML = ps.length ? ps.map(p => card(p, d)).join('')
+    : '<div class="empty">' + (t === 'idea'
+        ? 'An idea does not get a route yet. The proposal carries what you wrote.'
+        : 'Answer a few and a pipeline appears here.') + '</div>';
+  basket();
+
+  const missing = ['who','pi','email','goal'].filter(k => !val(k));
+  if (!t) missing.unshift('what you are bringing');
+  // A pipeline proposal with no pipeline in it is an empty proposal.
+  const noPipe = t === 'pipeline' && !val('steps') && !FILES.some(f => f.ok);
+  const ready = !missing.length && !noPipe;
+  ['copy','dl','dltxt','mail'].forEach(k => { $(k).disabled = !ready; });
   $('note').textContent = missing.length ? 'Needs: ' + missing.join(', ') + '.'
-    : !ps.length ? 'Keep going.' : 'Ready.';
+    : noPipe ? 'Needs the steps, typed or attached.' : 'Ready.';
+
+  // File contents are deliberately NOT saved. Somebody attaching an
+  // unpublished protocol should not find it in this browser's storage later.
   try { localStorage.setItem('foundry-proposal', JSON.stringify({A, who:val('who'),
-    pi:val('pi'), email:val('email'), goal:val('goal'), notes:val('notes')})); } catch(e){}
+    pi:val('pi'), email:val('email'), goal:val('goal'), steps:val('steps'),
+    notes:val('notes'), cited:CITED})); } catch(e){}
 }
 
 /* ---- wiring -------------------------------------------------------------- */
 document.addEventListener('click', e => {
-  const b = e.target.closest('.c'); if (!b) return;
-  const box = b.closest('.chips'), g = box.dataset.g;
+  const b = e.target.closest('.c,.kind'); if (!b) return;
+  const box = b.closest('[data-g]'); if (!box) return;
+  const g = box.dataset.g;
   if (box.dataset.multi) {
     const v = b.dataset.v;
     if (v === 'none') A.limits = A.limits.includes('none') ? [] : ['none'];
@@ -494,16 +764,17 @@ document.addEventListener('click', e => {
       A.limits = A.limits.filter(x => x !== 'none');
       A.limits = A.limits.includes(v) ? A.limits.filter(x=>x!==v) : A.limits.concat(v);
     }
-    box.querySelectorAll('.c').forEach(c =>
+    box.querySelectorAll('[data-v]').forEach(c =>
       c.setAttribute('aria-pressed', A.limits.includes(c.dataset.v) ? 'true' : 'false'));
   } else {
     A[g] = A[g] === b.dataset.v ? undefined : b.dataset.v;
-    box.querySelectorAll('.c').forEach(c =>
+    box.querySelectorAll('[data-v]').forEach(c =>
       c.setAttribute('aria-pressed', A[g] === c.dataset.v ? 'true' : 'false'));
   }
   paint();
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'sq') return;
   if (e.target.tagName === 'TEXTAREA') {
     e.target.style.height = 'auto';
     e.target.style.height = Math.max(e.target.scrollHeight + 2, 72) + 'px';
@@ -511,14 +782,313 @@ document.addEventListener('input', e => {
   paint();
 });
 
+function pressAll() {
+  document.querySelectorAll('[data-g]').forEach(box => {
+    const g = box.dataset.g;
+    box.querySelectorAll('[data-v]').forEach(c =>
+      c.setAttribute('aria-pressed', (box.dataset.multi
+        ? A.limits.includes(c.dataset.v) : A[g] === c.dataset.v) ? 'true' : 'false'));
+  });
+}
+
 try {
   const d = JSON.parse(localStorage.getItem('foundry-proposal') || '{}');
   if (d.A) { Object.assign(A, d.A); A.limits = d.A.limits || []; }
-  ['who','pi','email','goal','notes'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
-  document.querySelectorAll('.chips').forEach(box => box.querySelectorAll('.c').forEach(c =>
-    c.setAttribute('aria-pressed', (box.dataset.multi ? A.limits.includes(c.dataset.v)
-      : A[box.dataset.g] === c.dataset.v) ? 'true' : 'false')));
+  ['who','pi','email','goal','steps','notes'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
+  (d.cited || []).forEach(c => { if (c && c.id && c.title) CITED.push(c); });
 } catch(e){}
+pressAll();
+
+/* ---- files ---------------------------------------------------------------
+   Read in this browser with FileReader and nowhere else. There is no
+   backend: GitHub Pages serves static files, so there is no endpoint to
+   upload to and no database to put a file in. Nothing here ever reaches the
+   network, which is the thing a person attaching an unpublished protocol
+   wants to know before they attach it.
+
+   What it takes: anything whose BYTES are text. The extension list below only
+   decides the wording of a refusal; the test is the sniff and the decode, so
+   a .docx renamed .txt is still caught and a .protocol with text in it is
+   still read.
+
+   What it refuses, and says so rather than failing quietly: PDF and the
+   Office formats, which are containers and need a parsing library this page
+   is not going to carry. */
+const MAXB = 2 * 1024 * 1024;     // per file
+const MAXC = 60000;               // characters folded into the proposal
+const BINARY = [
+  [[0x25,0x50,0x44,0x46], 'PDF'],                 // %PDF
+  [[0x50,0x4b,0x03,0x04], 'a zipped document'],   // docx, xlsx, pptx, odt, zip
+  [[0x50,0x4b,0x05,0x06], 'a zipped document'],
+  [[0xd0,0xcf,0x11,0xe0], 'an old Word or Excel file'],
+  [[0x89,0x50,0x4e,0x47], 'a PNG image'],
+  [[0xff,0xd8,0xff],      'a JPEG image'],
+  [[0x47,0x49,0x46,0x38], 'a GIF image'],
+  [[0x1f,0x8b],           'a gzip archive']
+];
+
+const readAs = (file, how) => new Promise((ok, bad) => {
+  const r = new FileReader();
+  r.onload = () => ok(r.result);
+  r.onerror = () => bad(r.error || new Error('unreadable'));
+  how === 'buf' ? r.readAsArrayBuffer(file.slice(0, 8)) : r.readAsText(file);
+});
+
+function sniff(buf) {
+  const b = new Uint8Array(buf);
+  for (const [sig, what] of BINARY) {
+    if (sig.every((v, i) => b[i] === v)) return what;
+  }
+  return null;
+}
+
+async function take(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (file.size > MAXB) {
+    return {name:file.name, size:file.size, ok:false,
+            why:'too large at ' + (file.size/1e6).toFixed(1) + ' MB — the cap is 2 MB'};
+  }
+  if (file.size === 0) return {name:file.name, size:0, ok:false, why:'is empty'};
+
+  let what = null;
+  try { what = sniff(await readAs(file, 'buf')); } catch (e) {}
+  if (!what && ['pdf','doc','docx','xls','xlsx','ppt','pptx','odt','rtf'].includes(ext)) {
+    what = '.' + ext;
+  }
+  if (what) {
+    return {name:file.name, size:file.size, ok:false,
+            why:what + ' is not text — export it as text, or paste the contents above'};
+  }
+
+  let text;
+  try { text = await readAs(file, 'text'); }
+  catch (e) { return {name:file.name, size:file.size, ok:false, why:'could not be read'}; }
+
+  // A decode that produced NULs, or a page of replacement characters, was not
+  // text whatever the extension said.
+  const bad = (text.match(/�/g) || []).length;
+  if (text.indexOf('\u0000') >= 0 || (text.length > 40 && bad / text.length > 0.02)) {
+    return {name:file.name, size:file.size, ok:false,
+            why:'is not text — export it as text, or paste the contents above'};
+  }
+
+  let cut = false;
+  if (text.length > MAXC) { text = text.slice(0, MAXC); cut = true; }
+  return {name:file.name, size:file.size, ok:true, text, cut};
+}
+
+function filesPaint() {
+  const box = $('flist');
+  box.textContent = '';
+  $('fsay').textContent = FILES.length ? ''
+    : 'Text formats — .txt, .md, .csv, .tsv, .json, .yaml, .html, or anything '
+      + 'else whose contents are text. Read in this browser; never uploaded.';
+  if (!FILES.length) return;
+
+  const tb = document.createElement('table');
+  tb.className = 'files';
+  const hr = document.createElement('tr');
+  for (const h of ['File', 'Size', 'In the proposal', '']) {
+    const th = document.createElement('th');
+    th.textContent = h;
+    hr.append(th);
+  }
+  tb.append(hr);
+
+  FILES.forEach((f, i) => {
+    const tr = document.createElement('tr');
+    const a = document.createElement('td');
+    a.textContent = f.name;
+    const b = document.createElement('td');
+    b.className = 'num';
+    b.textContent = (f.size / 1024).toFixed(0) + ' KB';
+    const c = document.createElement('td');
+    if (f.ok) {
+      c.textContent = f.text.length.toLocaleString() + ' characters'
+        + (f.cut ? ', cut at ' + MAXC.toLocaleString() : '');
+    } else {
+      c.className = 'why';
+      c.textContent = f.why;
+    }
+    const d = document.createElement('td');
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = 'remove';
+    x.setAttribute('aria-label', 'Remove ' + f.name);
+    x.addEventListener('click', () => { FILES.splice(i, 1); filesPaint(); paint(); });
+    d.append(x);
+    tr.append(a, b, c, d);
+    tb.append(tr);
+  });
+  box.append(tb);
+}
+
+$('file').addEventListener('change', async e => {
+  const picked = [...(e.target.files || [])];
+  e.target.value = '';
+  for (const f of picked) {
+    if (FILES.some(x => x.name === f.name && x.size === f.size)) continue;
+    FILES.push(await take(f));
+    filesPaint();
+    paint();
+  }
+});
+filesPaint();
+
+/* ---- the search, embedded ------------------------------------------------
+   A SMALLER COPY OF THE MATCHER IN static/search.html, which is the full
+   page. It is duplicated rather than shared because this page cannot load an
+   external script: scripts/build_pages.py bundles it into one standalone
+   file and exits on any <script src> it does not itself inline. tokens() and
+   score() are the parts the two have to agree on.
+
+   The index is fetched on first use, not on load, so the cost is paid by the
+   person who opens the disclosure. */
+const SLABEL = {protocol:'Protocol', instrument:'Instrument',
+                capability:'Capability', project:'Project'};
+const SOURCES = ['../search-index.json',
+                 '{{SITE}}/static/search-index.json'];
+let SDOCS = null, sloading = false;
+
+const tokens = s => (s || '').toLowerCase().split(/[^a-z0-9.+/-]+/).filter(Boolean);
+
+function score(d, toks, raw) {
+  let s = 0;
+  for (const t of toks) {
+    let hit = 0;
+    if (d._t.includes(t)) hit += 8;
+    if (d._s.includes(t)) hit += 4;
+    if (d._g.includes(t)) hit += 4;
+    if (d._x.includes(t)) hit += 2;
+    if (!hit) return 0;
+    s += hit;
+  }
+  if (raw.length > 2 && d._t.includes(raw)) s += 10;
+  return s;
+}
+
+/* Nodes, never markup. The index is this repository's own data, but a
+   function that builds HTML out of content is the one that is wrong later. */
+function snippet(text, toks) {
+  const low = text.toLowerCase();
+  let at = -1;
+  for (const t of toks) {
+    const i = low.indexOf(t);
+    if (i >= 0 && (at < 0 || i < at)) at = i;
+  }
+  if (at < 0) at = 0;
+  let a = Math.max(0, at - 50), b = Math.min(text.length, at + 110);
+  if (a > 0) { const sp = text.indexOf(' ', a); if (sp > 0 && sp < at) a = sp + 1; }
+  if (b < text.length) { const sp = text.lastIndexOf(' ', b); if (sp > at) b = sp; }
+  const frag = document.createDocumentFragment();
+  if (a > 0) frag.append('…');
+  const slice = text.slice(a, b), sliceLow = slice.toLowerCase();
+  let i = 0;
+  while (i < slice.length) {
+    let best = -1, len = 0;
+    for (const t of toks) {
+      const j = sliceLow.indexOf(t, i);
+      if (j >= 0 && (best < 0 || j < best)) { best = j; len = t.length; }
+    }
+    if (best < 0) { frag.append(slice.slice(i)); break; }
+    if (best > i) frag.append(slice.slice(i, best));
+    const m = document.createElement('mark');
+    m.textContent = slice.slice(best, best + len);
+    frag.append(m);
+    i = best + len;
+  }
+  if (b < text.length) frag.append('…');
+  return frag;
+}
+
+function searchPaint() {
+  const out = $('sres'), msg = $('smsg');
+  out.textContent = '';
+  msg.className = 'smsg';
+  const raw = $('sq').value.trim().toLowerCase();
+  const toks = tokens(raw);
+  if (!SDOCS) { msg.textContent = sloading ? 'Loading the index…' : ''; return; }
+  if (!toks.length) {
+    msg.textContent = SDOCS.length + ' protocols, instruments, capability pages and projects.';
+    return;
+  }
+  const hits = SDOCS.map(d => [score(d, toks, raw), d])
+                    .filter(p => p[0] > 0)
+                    .sort((p, q) => q[0] - p[0] || p[1].title.localeCompare(q[1].title));
+  if (!hits.length) { msg.textContent = 'Nothing matches ' + raw + '.'; return; }
+  msg.textContent = hits.length > 8 ? hits.length + ' results, the first 8 shown.' : '';
+
+  for (const [, d] of hits.slice(0, 8)) {
+    const el = document.createElement('div');
+    el.className = 'hit';
+
+    const kd = document.createElement('span');
+    kd.className = 'kd';
+    kd.textContent = SLABEL[d.kind] || d.kind;
+    el.append(kd);
+
+    const a = document.createElement('a');
+    a.className = 't';
+    a.href = d.url;
+    // A new tab on purpose: a half-filled form with files attached is not
+    // worth losing to a link, and the file contents are not in storage.
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = d.title;
+    el.append(a);
+
+    const cite = document.createElement('button');
+    cite.type = 'button';
+    cite.className = 'cite';
+    const already = CITED.some(c => c.id === d.id);
+    cite.textContent = already ? 'Cited' : 'Cite';
+    cite.disabled = already;
+    cite.setAttribute('aria-label', (already ? 'Already citing ' : 'Cite ') + d.title);
+    cite.addEventListener('click', () => {
+      if (CITED.some(c => c.id === d.id)) return;
+      CITED.push({id:d.id, kind:d.kind, title:d.title, url:d.url});
+      paint();
+      searchPaint();
+    });
+    el.append(cite);
+
+    const x = document.createElement('div');
+    x.className = 'x';
+    x.append(snippet(d.text, toks));
+    el.append(x);
+    out.append(el);
+  }
+}
+
+async function searchLoad() {
+  if (SDOCS || sloading) return;
+  sloading = true;
+  searchPaint();
+  for (const src of SOURCES) {
+    try {
+      const r = await fetch(src);
+      if (!r.ok) continue;
+      const data = await r.json();
+      SDOCS = (data.docs || []).map(d => Object.assign({}, d, {
+        _t: (d.title || '').toLowerCase(),
+        _s: (d.sub || '').toLowerCase(),
+        _g: (d.tags || []).join(' ').toLowerCase(),
+        _x: (d.text || '').toLowerCase()
+      }));
+      sloading = false;
+      searchPaint();
+      return;
+    } catch (e) {}
+  }
+  sloading = false;
+  const msg = $('smsg');
+  msg.className = 'smsg bad';
+  msg.textContent = 'The search index did not load. Open the full search instead.';
+}
+
+$('find').addEventListener('toggle', () => { if ($('find').open) searchLoad(); });
+$('sq').addEventListener('input', searchPaint);
+
 paint();
 
 /* ---- what comes out ------------------------------------------------------
@@ -526,42 +1096,101 @@ paint();
    proposal and hand it over; sending it is yours.                         */
 
 function record() {
-  const t = d0(), ps = plans();
-  return {...A, limits: A.limits.join(' '), who: val('who'), pi: val('pi'),
-    email: val('email'), goal: val('goal'), notes: val('notes'),
-    d0_met: t.m, d0_part: t.p, d0_no: t.x, d0_verdict: t.verdict,
-    route: ps[0] ? ps[0].name : '', steps: ps[0] ? ps[0].ids.join(' ') : '',
+  const t = d0(), ps = plans(), ty = T();
+  const out = {type: A.type || '', type_label: ty ? ty.label : '',
+    who: val('who'), pi: val('pi'), email: val('email'), goal: val('goal'),
+    notes: val('notes'),
+    cited: CITED.map(c => ({id:c.id, title:c.title, url:c.url})),
+    files: FILES.map(f => ({name:f.name, bytes:f.size, read:!!f.ok,
+      characters: f.ok ? f.text.length : 0, truncated: !!f.cut,
+      refused: f.ok ? '' : f.why})),
     prepared: new Date().toISOString()};
+  (ty ? ty.asks : []).forEach(k => {
+    out[k] = k === 'limits' ? A.limits.join(' ') : (A[k] || '');
+  });
+  if (A.type === 'pipeline') out.steps = val('steps');
+  if (A.type === 'caps') {
+    out.d0_met = t.m; out.d0_part = t.p; out.d0_no = t.x; out.d0_verdict = t.verdict;
+  }
+  if (ps.length) { out.route = ps[0].name; out.route_steps = ps[0].ids.join(' '); }
+  return out;
 }
 
 // The chip labels are the question's own words. Read them back off the DOM
-// rather than keeping a second copy here that can drift out of step.
+// rather than keeping a second copy here that can drift out of step. Only
+// the steps this type actually shows are read, so a proposal never reports
+// an answer to a question nobody was asked.
 function answers() {
-  return [...document.querySelectorAll('.chips[data-g]')].map(box => {
-    const q = box.closest('.s')?.querySelector('.k')?.textContent.trim()
-              || box.dataset.g;
-    const picked = [...box.querySelectorAll('.c[aria-pressed="true"]')]
-      .map(c => c.textContent.trim());
+  return [...document.querySelectorAll('.s')].filter(s => {
+    const forTypes = (s.dataset.for || '').split(' ');
+    const box = s.querySelector('[data-g]');
+    return A.type && forTypes.includes(A.type) && box && box.dataset.g !== 'type';
+  }).map(s => {
+    const box = s.querySelector('[data-g]');
+    const q = s.querySelector('.k')?.textContent.trim() || box.dataset.g;
+    const picked = [...box.querySelectorAll('[data-v][aria-pressed="true"]')]
+      .map(c => (c.querySelector('b') || c).textContent.trim());
     return picked.length ? [q, picked.join(', ')] : null;
   }).filter(Boolean);
 }
 
 function asText() {
-  const r = record(), pad = s => (s + ' '.repeat(28)).slice(0, 28);
-  const L = ['FOUNDRY PROPOSAL', 'Prepared ' + r.prepared.slice(0, 10), '',
+  const r = record(), ty = T(), pad = s => (s + ' '.repeat(28)).slice(0, 28);
+  const L = ['FOUNDRY PROPOSAL — ' + (ty ? ty.head : ''),
+    'Prepared ' + r.prepared.slice(0, 10), '',
     pad('From') + r.who + (r.pi ? ', ' + r.pi : ''),
-    pad('Email') + r.email, '', 'GOAL', '  ' + r.goal, '', 'ANSWERS'];
-  answers().forEach(([q, a]) => L.push('  ' + pad(q.slice(0, 26)) + a));
-  L.push('', 'D0 PRECONDITIONS',
-    '  ' + pad('Met') + r.d0_met + ' of 4'
-      + (r.d0_part ? ', ' + r.d0_part + ' partial' : '')
-      + (r.d0_no ? ', ' + r.d0_no + ' missing' : ''),
-    '  ' + pad('Verdict') + (r.d0_verdict === null ? 'incomplete'
-      : r.d0_verdict === 0 ? 'declines, a precondition is missing'
-      : r.d0_verdict === 4 ? 'all four met' : 'feasibility'),
-    '', 'PROPOSED ROUTE', '  ' + (r.route || '-'));
-  if (r.steps) L.push('  ' + r.steps);
+    pad('Email') + r.email, '',
+    (A.type === 'pipeline' ? 'WHAT IT SHOULD PRODUCE' : 'GOAL'), '  ' + r.goal];
+
+  if (A.type === 'pipeline' && r.steps) {
+    L.push('', 'THE PIPELINE TODAY');
+    r.steps.split('\n').map(s => s.trim()).filter(Boolean)
+      .forEach((s, i) => L.push('  ' + String(i + 1).padStart(2) + '. ' + s));
+  }
+
+  const ans = answers();
+  if (ans.length) {
+    L.push('', 'ANSWERS');
+    ans.forEach(([q, a]) => L.push('  ' + pad(q.slice(0, 26)) + a));
+  }
+
+  if (A.type === 'caps') {
+    L.push('', 'D0 PRECONDITIONS',
+      '  ' + pad('Met') + r.d0_met + ' of 4'
+        + (r.d0_part ? ', ' + r.d0_part + ' partial' : '')
+        + (r.d0_no ? ', ' + r.d0_no + ' missing' : ''),
+      '  ' + pad('Verdict') + (r.d0_verdict === null ? 'incomplete'
+        : r.d0_verdict === 0 ? 'declines, a precondition is missing'
+        : r.d0_verdict === 4 ? 'all four met' : 'feasibility'));
+  }
+
+  if (r.route) {
+    L.push('', 'PROPOSED ROUTE', '  ' + r.route);
+    if (r.route_steps) L.push('  ' + r.route_steps);
+  }
+
+  if (r.cited.length) {
+    L.push('', 'CITED FROM THE FOUNDRY');
+    r.cited.forEach(c => {
+      L.push('  ' + pad(c.id.split(':')[1].slice(0, 26)) + c.title);
+      L.push('  ' + pad('') + c.url);
+    });
+  }
+
   if (r.notes) L.push('', 'NOTES', '  ' + r.notes);
+
+  // The attachments last, in full, because this is the thing the proposal is
+  // actually about when somebody brought a protocol rather than a paragraph.
+  const taken = FILES.filter(f => f.ok), refused = FILES.filter(f => !f.ok);
+  if (refused.length) {
+    L.push('', 'NOT ATTACHED');
+    refused.forEach(f => L.push('  ' + f.name + ' — ' + f.why));
+  }
+  taken.forEach(f => {
+    L.push('', '─'.repeat(60), 'ATTACHED: ' + f.name
+      + (f.cut ? '  (first ' + MAXC.toLocaleString() + ' characters)' : ''),
+      '─'.repeat(60), '', f.text.replace(/\s+$/, ''));
+  });
   return L.join('\n') + '\n';
 }
 
@@ -582,34 +1211,49 @@ async function toClipboard(text) {
 
 const say = m => { $('sent-box').innerHTML = '<div class="sent">' + esc(m) + '</div>'; };
 
+function stem() {
+  const r = (val('who') || 'anon').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return (r || 'anon') + '-' + new Date().toISOString().slice(0, 10);
+}
+
+function save(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  say('Downloaded ' + name + '.');
+}
+
 $('copy').addEventListener('click', async () => {
   say(await toClipboard(asText())
     ? 'Copied. Paste it into an email to the foundry.'
     : 'Could not reach the clipboard. Use Download instead.');
 });
 
+$('dltxt').addEventListener('click', () => {
+  save(new Blob([asText()], {type: 'text/plain'}),
+       'foundry-proposal-' + stem() + '.txt');
+});
+
 $('dl').addEventListener('click', () => {
-  const r = record();
-  const stem = (r.who || 'anon').toLowerCase().replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'anon';
-  const name = 'foundry-proposal-' + stem + '-' + r.prepared.slice(0, 10) + '.json';
-  const url = URL.createObjectURL(new Blob([JSON.stringify(r, null, 2)],
-    {type: 'application/json'}));
-  const a = document.createElement('a');
-  a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  say('Downloaded ' + name + '.');
+  // The JSON carries what was answered and what each file was, not the file
+  // contents: the readable proposal is where those belong, and a reader
+  // should not have to un-escape a protocol out of a JSON string.
+  save(new Blob([JSON.stringify(record(), null, 2)], {type: 'application/json'}),
+       'foundry-proposal-' + stem() + '.json');
 });
 
 $('mail').addEventListener('click', async () => {
   const r = record(), copied = await toClipboard(asText());
-  const subject = 'Foundry proposal - ' + (r.who || '')
+  const subject = 'Foundry proposal - ' + (r.type_label || '') + ' - ' + (r.who || '')
     + (r.pi ? ' (' + r.pi + ')' : '');
   // A mailto body long enough to hold the whole proposal gets truncated by
   // some mail clients, so it carries the summary and the clipboard carries
   // the rest.
   const body = 'Proposal prepared ' + r.prepared.slice(0, 10) + '.\n'
-    + 'D0: ' + r.d0_met + ' of 4 met. Route: ' + (r.route || '-') + '.\n\n'
+    + (r.type_label ? r.type_label + '.\n' : '')
+    + (r.route ? 'Route: ' + r.route + '.\n' : '') + '\n'
     + (copied ? 'Full proposal on my clipboard, pasted below.\n\n'
               : 'Full proposal attached.\n\n');
   location.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject)
@@ -619,7 +1263,6 @@ $('mail').addEventListener('click', async () => {
 });
 
 if (CONTACT) $('mail').hidden = false;
-paint();
 </script>
 </body>
 </html>
