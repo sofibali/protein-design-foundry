@@ -138,12 +138,14 @@ def join(*bits):
 def protocols(base, protos, labels):
     """The 15 workflows, with the words their steps are written in.
 
-    No anchor on the url: static/pages/workflows.html renders every protocol
-    from JS and reads location.hash as a ROUTE id, not a protocol id, so a
-    #4.6 would silently select the default route instead. A hit links to the
-    page. If that page ever grows per-protocol anchors, this is the one line
-    that changes.
+    The url carries a per-protocol anchor. workflows.html renders every
+    protocol from JS and reads location.hash as a ROUTE id, so #4.6 used to
+    select the default route instead; it now also understands a wf- anchor,
+    scrolls to that card and opens it. The slug is built the same way in both
+    places - non-word runs become a dash - so 4.6 is wf-4-6 and CF2H is
+    wf-CF2H. Change the slug here and in pages/workflows.html together.
     """
+    import re as _re
     docs = []
     for w in protos["workflows"]:
         binds = [labels.get(i, i) for i in (w.get("deck") or [])]
@@ -162,7 +164,8 @@ def protocols(base, protos, labels):
             # first. It is in the text either way, but so is "74.6 cm deep" on
             # the Echo sheet, and a substring match cannot tell those apart.
             "tags": [w["id"]] + binds + holds + gates,
-            "url": f"{base}/static/pages/workflows.html",
+            "url": f"{base}/static/pages/workflows.html"
+                   f"#wf-{_re.sub(r'[^\w]+', '-', w['id'])}",
             "text": join(w["id"], w["name"], w.get("short"), w.get("sub"),
                          w.get("gives"), w.get("input"), w.get("output"),
                          w.get("phase"), w.get("status"), w.get("scale"),

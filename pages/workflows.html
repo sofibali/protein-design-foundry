@@ -1195,7 +1195,11 @@
     const fmts = (w.formats || []).map(f =>
       `<li><b>${esc(f.name)}</b> &mdash; ${esc(f.note)}</li>`).join('');
     const bid = 'bd-' + w.id.replace(/[^\w]/g, '');
-    return `<article class="wf" style="border-left-color:${ph.c}" data-id="${esc(w.id)}">
+    // A stable anchor per protocol, so the site search can link to 4.6 itself
+    // rather than to the top of this page. Dots become dashes: 4.6 -> wf-4-6,
+    // CF2H -> wf-CF2H. build_search_index.py builds the same slug; change both.
+    const aid = 'wf-' + w.id.replace(/[^\w]+/g, '-');
+    return `<article class="wf" id="${aid}" style="border-left-color:${ph.c}" data-id="${esc(w.id)}">
       <div class="hdrow">
         <button class="hd" type="button" aria-expanded="false" aria-controls="${bid}">
           <span class="id">${esc(w.id)}</span>
@@ -1437,13 +1441,27 @@
     const el = document.querySelector('.plan');
     if (el && el.scrollIntoView) el.scrollIntoView({behavior: 'smooth', block: 'start'});
   };
+  // Two kinds of hash arrive here. A route id comes from a project style on
+  // the landing page. A wf- anchor comes from the site search, which links to
+  // one protocol; before this existed such a hash matched no route and the
+  // page silently showed the default one instead.
+  const toProtocol = h => {
+    if (!h.startsWith('wf-')) return false;
+    const el = document.getElementById(h);
+    if (!el) return false;
+    const b = el.querySelector('.hd');
+    if (b && b.getAttribute('aria-expanded') !== 'true') b.click();
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    return true;
+  };
   const fromHash = decodeURIComponent((location.hash || '').slice(1));
   const known = P.routes.some(r => r.id === fromHash);
   setRoute(known ? fromHash : P.routes[0].id);
-  if (known) toPlan();
+  if (known) toPlan(); else toProtocol(fromHash);
   window.addEventListener('hashchange', () => {
     const h = decodeURIComponent((location.hash || '').slice(1));
     if (P.routes.some(r => r.id === h)) { setRoute(h); toPlan(); }
+    else toProtocol(h);
   });
 
   // one small drawing per kind of step (pages/figkit.js)
