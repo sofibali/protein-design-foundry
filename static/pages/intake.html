@@ -28,7 +28,10 @@
 
   /* These pages get printed for meetings, and <details> prints collapsed by
      default - which on the blueprint means fifteen headings and no specs. */
-  @media print{
+/* A label every assistive technology can reach, placed off-screen rather than
+   display:none, which would remove it from the accessibility tree too. */
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+      clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   /* ---- the site's one palette ----------------------------------------
      Deep teal, one hue, the same eight tokens on every page. The SAME set is
      in static/css/main.css for the Jekyll pages: change both together or the
