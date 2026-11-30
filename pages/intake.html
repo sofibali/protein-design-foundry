@@ -776,7 +776,11 @@ document.addEventListener('click', e => {
     box.querySelectorAll('[data-v]').forEach(c =>
       c.setAttribute('aria-pressed', A.limits.includes(c.dataset.v) ? 'true' : 'false'));
   } else {
-    A[g] = A[g] === b.dataset.v ? undefined : b.dataset.v;
+    // Every other group toggles off on a second click, which is right for an
+    // answer someone may want to take back. The type is not an answer, it is
+    // which form you are filling in: clearing it hides every step below and
+    // looks like the page threw the work away. It only ever changes.
+    A[g] = (g === 'type' || A[g] !== b.dataset.v) ? b.dataset.v : undefined;
     box.querySelectorAll('[data-v]').forEach(c =>
       c.setAttribute('aria-pressed', A[g] === c.dataset.v ? 'true' : 'false'));
   }
