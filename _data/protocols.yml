@@ -83,6 +83,30 @@ rates:
     deck sequence. Treat a cost as the right order of magnitude and the ratio
     between two workflows as the thing worth trusting.
 
+  # How many plates of each kind the system can hold AT ONCE, which is a
+  # different question from how fast it moves them and is the one a proposal
+  # actually runs into first. A campaign is sized in plates before it is
+  # sized in minutes, so the intake page checks against these.
+  #
+  # Source: the Cytomat 2 C-LiN spec rows further down this file - two
+  # stackers at 11 standard or 7 deep-well positions each. It is the only
+  # shaking position on the system, so it alone bounds anything that grows.
+  # The 384 figure is the same 22 standard positions: a 384 culture plate is
+  # a standard-footprint plate and occupies one.
+  #
+  # `growth` is what can culture overnight. Static storage is far larger
+  # (SteriStore D at 288 standard) and is not the same thing: nothing grows
+  # in it without shaking.
+  capacity:
+    - {format: dw96,  label: 96 deep-well,  wells: 96,   growth: 14,
+       say: "1 mL cultures. The only format the Cytomat holds 14 of."}
+    - {format: std96, label: 96 standard,   wells: 96,   growth: 22,
+       say: "200-300 uL cultures, and 22 of them, because a standard plate is thinner."}
+    - {format: p384,  label: '384',         wells: 384,  growth: 22,
+       say: "60-80 uL cultures. Same 22 positions, four times the wells in each."}
+    - {format: p1536, label: '1536',        wells: 1536, growth: 0,
+       say: "Assay only. Nothing cultures at 1536."}
+
 # ---------------------------------------------------------------------------
 # The device set. 19 instruments across 15 RACs, confirmed
 # 2026-11-04. Nine of these were missing from this file until 2026-11-17.

@@ -168,6 +168,78 @@ table.files button:hover{color:var(--ink)}
 .sall{font-size:12.5px;margin-top:11px}
 .sall a{color:var(--ink-dim)}
 
+/* ---- the step table -----------------------------------------------------
+   A campaign is sized in PLATES before it is sized in minutes, and a plate
+   count needs two numbers a prose protocol almost never states together:
+   how many objects there are at a step, and what format they are in. A
+   paragraph carries both, scattered; a list of steps carries neither. So
+   the paste box keeps the prose and this table pulls those two columns out
+   of it, which is the whole reason it exists.
+
+   Narrow columns on purpose: this is a worksheet, not a document. The
+   count and the plate figure are tabular-nums so a column of them reads
+   down. */
+.tnote{font-size:12.5px;color:var(--ink-dim);line-height:1.5;margin:11px 0 9px}
+.stwrap{overflow-x:auto}
+table.st{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+table.st th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ink-dim);font-weight:500;text-align:left;padding:0 7px 5px 0;
+  border-bottom:1px solid var(--rule)}
+table.st td{padding:4px 7px 4px 0;vertical-align:middle;border-bottom:1px solid var(--rule)}
+table.st tr:last-child td{border-bottom:0}
+table.st input,table.st select{font-size:13.5px;padding:6px 8px;border-radius:7px}
+table.st td.n input{text-align:right;font-variant-numeric:tabular-nums}
+table.st .pl{font-size:11.5px;color:var(--ink-dim);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+table.st .rx{font:inherit;font-size:12px;background:none;border:0;color:var(--ink-dim);
+  cursor:pointer;padding:4px 6px;min-height:24px;border-radius:6px}
+table.st .rx:hover{color:var(--stop);background:var(--surface-2)}
+.addrow{font:inherit;font-size:13px;margin-top:10px;background:none;color:var(--ink);
+  border:1px solid var(--rule);border-radius:8px;padding:7px 13px;cursor:pointer}
+.addrow:hover{border-color:var(--ink)}
+@media (max-width:620px){
+  /* A form is not a spreadsheet at this width. The row becomes a block, the
+     header row goes (every cell names itself instead), and nothing is wider
+     than the column - which is also what stops the page scrolling sideways. */
+  table.st{min-width:0;display:block}
+  table.st thead{position:absolute;left:-9999px}
+  table.st tbody,table.st tr,table.st td{display:block;width:100%}
+  table.st tr{border-bottom:1px solid var(--rule);padding:9px 0 11px}
+  table.st tr:last-child{border-bottom:0}
+  table.st td{border-bottom:0;padding:0 0 7px}
+  table.st td::before{content:attr(data-l);display:block;font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);margin-bottom:3px}
+  table.st td.n input{text-align:left}
+  table.st td.rm{padding-bottom:0}
+  table.st td.rm::before{content:none}
+  table.st .rx{padding-left:0}
+}
+
+/* ---- what the deck says about it ----
+   The flags are the page's whole value to somebody who has already written
+   their protocol: not that it is a good idea, but where it meets a machine
+   that is not there. So an alternative is never offered without the cheap
+   experiment that would settle whether it works - an alternative with no
+   test attached is advice, and advice is what this page is trying not to
+   be. */
+.deck{border:1px solid var(--rule);border-radius:13px;background:var(--surface);
+  padding:15px 16px 16px;margin-bottom:11px}
+.deck > .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ink-dim);margin-bottom:10px}
+.dk{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.dk:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.dk .hd{display:grid;grid-template-columns:13px 1fr;gap:7px;font-size:13.5px;
+  line-height:1.45;font-weight:500}
+.dk.stop .hd{color:var(--stop)} .dk.warn .hd{color:var(--warn)}
+.dk .alt{font-size:12.5px;line-height:1.5;color:var(--ink-dim);margin-top:8px;
+  padding-left:20px;position:relative}
+.dk .alt::before{content:"";position:absolute;left:5px;top:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--ink-dim)}
+.dk .alt b{color:var(--ink);font-weight:500}
+.dk .test{display:block;margin-top:3px;color:var(--ink);
+  border-left:2px solid var(--accent);padding-left:9px}
+.dk .test i{font-style:normal;color:var(--accent);font-weight:500}
+
 /* the pipeline */
 aside{position:sticky;top:14px}
 .bp{border:1px solid var(--rule);border-radius:13px;background:var(--surface);
@@ -247,7 +319,11 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
 .sent{border:1px solid var(--accent);border-radius:11px;padding:13px 15px;
   margin-bottom:18px;font-size:14px}
 
-@media (max-width:900px){.cols{grid-template-columns:1fr}aside{position:static}}
+/* minmax(0,1fr), not 1fr: a plain 1fr is minmax(AUTO,1fr) and will not
+   shrink below its content, so the step table's 520px minimum pushed the
+   whole page sideways at phone width instead of scrolling inside its own
+   box. The desktop rule above already had this; the narrow one did not. */
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media (max-width:620px){.kinds{grid-template-columns:1fr}}
 @media (max-width:560px){.three{grid-template-columns:1fr}
   .sres .hit{grid-template-columns:minmax(0,1fr)}
@@ -376,10 +452,15 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="steps" data-for="pipeline">
-      <div class="k">The steps, as you run them now</div>
-      <label class="vh" for="steps">The steps, as you run them now</label>
-      <textarea id="steps" placeholder="One step a line. Or attach the protocol above."></textarea>
+    <div class="s" data-s="steps" data-for="pipeline caps">
+      <div class="k">The pipeline, as you run it now</div>
+      <label class="vh" for="steps">The pipeline, as you run it now</label>
+      <textarea id="steps" placeholder="Paste it however it is already written &mdash; a methods paragraph is fine. Or attach it above."></textarea>
+      <div class="tnote">Then break it into steps. Two columns decide whether a
+        campaign fits: how many things there are at each step, and what they are
+        in. Everything else is detail that can follow later.</div>
+      <div class="stwrap"><table class="st" id="sttab"></table></div>
+      <button type="button" class="addrow" id="addrow">Add a step</button>
     </div>
 
     <div class="s" data-s="scale" data-for="pipeline caps" data-need="scale">
@@ -467,6 +548,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
   </form>
 
   <aside>
+    <div id="deck"></div>
     <div id="bp"></div>
     <div id="basket"></div>
     <div class="acts">
@@ -811,6 +893,58 @@ window.PIPE = {
    "4.9"
   ]
  },
+ "capacity": [
+  {
+   "format": "dw96",
+   "label": "96 deep-well",
+   "wells": 96,
+   "growth": 14,
+   "say": "1 mL cultures. The only format the Cytomat holds 14 of."
+  },
+  {
+   "format": "std96",
+   "label": "96 standard",
+   "wells": 96,
+   "growth": 22,
+   "say": "200-300 uL cultures, and 22 of them, because a standard plate is thinner."
+  },
+  {
+   "format": "p384",
+   "label": "384",
+   "wells": 384,
+   "growth": 22,
+   "say": "60-80 uL cultures. Same 22 positions, four times the wells in each."
+  },
+  {
+   "format": "p1536",
+   "label": "1536",
+   "wells": 1536,
+   "growth": 0,
+   "say": "Assay only. Nothing cultures at 1536."
+  }
+ ],
+ "ceilings": [
+  {
+   "what": "Bravo",
+   "limit": 75,
+   "per": "two-plate protocols per 20 h day"
+  },
+  {
+   "what": "PHERAstar",
+   "limit": 150,
+   "per": "384-well TR-FRET plates per 20 h day"
+  },
+  {
+   "what": "Echo",
+   "limit": 400,
+   "per": "384-well plates per 20 h day"
+  },
+  {
+   "what": "Cytomat",
+   "limit": 7,
+   "per": "concurrent protocols that culture \u2014 14 deep-well positions"
+  }
+ ],
  "guidance": {
   "title": "Shaping a binder question so it can be screened here",
   "scope": "Binder design campaigns. The other loops ask different things, and a structure or family-screening project should ignore this.",
@@ -975,6 +1109,201 @@ function linksPaint() {
   }
   el.classList.toggle('bad', bad > 0);
 }
+
+/* ---- the step table, and what the deck says about it ---------------------
+   Why a table and not the list of steps this used to be. A protocol written
+   as prose carries, scattered through it, the two numbers a campaign is
+   actually sized by: how many objects exist at a step, and what format they
+   are in. A list of steps carries neither, so the page could tell somebody
+   their pipeline looked fine right up to the point where it needed a machine
+   that is not here. The paste box above keeps their prose intact; this pulls
+   those two columns out of it.
+
+   Every capacity below comes out of _data/protocols.yml through the build,
+   so the page cannot quote the system a capability it was not quoted. What
+   is written here is only the ADVICE attached to each collision, which is
+   editorial and belongs on the page.
+
+   The rule the fixes follow: an alternative is never offered without the
+   cheap experiment that would settle whether it works. An alternative with
+   no test attached is an opinion, and the one thing this page should not do
+   is hand somebody an opinion about their own protocol.                   */
+
+const CAP = P.capacity || [];
+const READ = (P.ceilings || []).find(c => c.what === 'PHERAstar');
+
+// Growth formats first, because a growing step is the one that runs into a
+// wall; then the same plates as assay or handling, where only the reader
+// bounds them. agar/tube/off are places rather than plates.
+const FMT = [];
+CAP.filter(c => c.growth > 0).forEach(c => FMT.push(
+  {v: 'grow:' + c.format, lab: c.label + ', growing', short: c.label,
+   tl: c.label + ' (grow)', wells: c.wells,
+   hold: c.growth, grow: true, fmt: c.format, say: c.say}));
+CAP.forEach(c => FMT.push(
+  {v: 'assay:' + c.format, lab: c.label + ', assay or handling',
+   short: c.label, tl: c.label, wells: c.wells}));
+// `tl` is the short form the plain-text proposal prints. The select needs the
+// long one, because out of context "384" does not say whether it is growing.
+FMT.push({v: 'agar', lab: 'Colonies on agar', tl: 'agar', wells: 0});
+FMT.push({v: 'tube', lab: 'Tubes, or one reaction', tl: 'tubes', wells: 0});
+FMT.push({v: 'off',  lab: 'Off the deck, or by hand', tl: 'off the deck', wells: 0});
+const FM = {}; FMT.forEach(f => { FM[f.v] = f; });
+
+const STEPS = [];   // {step, n, fmt, decides}
+const nfm = n => Number(n).toLocaleString('en-GB');
+
+// The test attached to each scale-down, keyed by what you would move TO.
+// Both are one plate and one night, which is the point: the question is
+// cheaper to answer than to argue about.
+const GROWTEST = {
+  std96: 'A standard plate at 250 µL yields less lysate than a deep well at 1 mL. '
+       + 'Grow one plate of a known expresser both ways overnight and measure the '
+       + 'clarified volume against what your assay needs per well. One plate.',
+  p384:  'Aeration and evaporation are the two risks at 384 and one plate settles both: '
+       + 'a known expresser at three fill volumes under a breathable seal, overnight, '
+       + 'read against your deep-well reference for final density and signal.'
+};
+
+function growFix(n, plates, f, where) {
+  const nights = Math.ceil(plates / f.hold);
+  const alts = [];
+  CAP.filter(c => c.growth > 0 && c.format !== f.fmt).forEach(c => {
+    const pl = Math.ceil(n / c.wells);
+    if (pl > c.growth) return;
+    alts.push({
+      do: '<b>' + esc(c.label) + '.</b> ' + nfm(n) + ' wells is ' + pl + ' plate'
+        + (pl === 1 ? '' : 's') + ', inside the ' + c.growth
+        + ' the system holds, so it is one night. ' + esc(c.say),
+      test: GROWTEST[c.format] || ''
+    });
+  });
+  alts.push({do: '<b>Run it over ' + nights + ' nights.</b> Nothing is wrong with this, '
+    + 'but the only shaking positions on the system are committed to one campaign '
+    + 'while it happens.'});
+  return {lvl: 'warn', say: where + ': ' + plates + ' plates of ' + esc(f.short)
+    + ' growth against the ' + f.hold + ' positions the system has — ' + nights
+    + ' nights, with the only shaker on the deck given to this campaign alone.',
+    alts: alts};
+}
+
+function pickFix(n, where) {
+  return {lvl: 'stop',
+    say: where + ': ' + nfm(n) + ' colonies on agar. Nothing on this system picks a '
+      + 'colony, so this step cannot run here as written.',
+    alts: [
+      {do: '<b>Array it instead.</b> Ordering the designs as fragments builds a template '
+         + 'plate in about an hour and deletes the pool, the picking and the pool '
+         + 'sequencing together. It spends DNA rather than deck time.'},
+      {do: '<b>Keep the pool and screen it in mini-pools.</b> Outgrow as a pool, dilute '
+         + 'to a known mean occupancy, read every well as a small pool, then re-dilute '
+         + 'the positive wells to clonal for a second pass. At ten clones a well, '
+         + nfm(n) + ' wells sample ' + nfm(n * 10) + ' clones rather than ' + nfm(n) + '.',
+       test: 'Spike one known-good clone into a background of non-responders at 1:5, '
+           + '1:10, 1:30 and 1:100 and read the plate. The dilution the signal survives '
+           + 'is how deep the pools can go, and it is the number the whole approach '
+           + 'rests on. One plate.'},
+      {do: '<b>Pick it off the system and come back.</b> The deck takes over at the '
+         + 'growth step. This is the only option that keeps the plan exactly as '
+         + 'written, and it costs a day of somebody’s time or a core’s.'}
+    ]};
+}
+
+function deckSay() {
+  const out = [];
+  STEPS.forEach((s, i) => {
+    const f = FM[s.fmt], n = Math.max(0, Math.round(Number(s.n) || 0));
+    if (!f || !n) return;
+    const where = 'Step ' + (i + 1) + (s.step ? ', ' + esc(s.step.slice(0, 40)) : '');
+    if (s.fmt === 'agar') { out.push(pickFix(n, where)); return; }
+    if (s.fmt === 'off') {
+      out.push({lvl: 'warn', say: where + ' is off the deck. Say who does it and how '
+        + 'long it takes — a hand step in the middle of a run is what decides '
+        + 'whether the rest can be left unattended overnight.', alts: []});
+      return;
+    }
+    if (!f.wells) return;
+    const plates = Math.ceil(n / f.wells);
+    if (f.grow && plates > f.hold) { out.push(growFix(n, plates, f, where)); return; }
+    if (!f.grow && READ && plates > READ.limit) {
+      out.push({lvl: 'warn', say: where + ': ' + plates + ' plates to read, against '
+        + READ.limit + ' a day. The reader, not the protocol, is the ceiling here.',
+        alts: [{do: '<b>Read fewer, or read faster.</b> A luminescent format is 3 minutes '
+          + 'a plate where TR-FRET is 8, which is most of the difference.'}]});
+    }
+  });
+  return out;
+}
+
+function deckPaint() {
+  const box = $('deck');
+  const rows = deckSay();
+  if (!rows.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="deck"><div class="k">What the deck says</div>'
+    + rows.map(r => '<div class="dk ' + r.lvl + '">'
+        + '<div class="hd"><span>' + (r.lvl === 'stop' ? '×' : '~') + '</span><span>'
+        + r.say + '</span></div>'
+        + (r.alts || []).map(a => '<div class="alt">' + a.do
+            + (a.test ? '<span class="test"><i>Test it:</i> ' + esc(a.test) + '</span>' : '')
+            + '</div>').join('')
+      + '</div>').join('') + '</div>';
+}
+
+function stRender() {
+  while (STEPS.length < 3) STEPS.push({});
+  const opt = v => '<option value="">Format…</option>' + FMT.map(f =>
+    '<option value="' + esc(f.v) + '"' + (f.v === v ? ' selected' : '') + '>'
+    + esc(f.lab) + '</option>').join('');
+  $('sttab').innerHTML =
+    '<thead><tr><th>Step</th><th>How many</th><th>In what</th><th>What decides</th>'
+    + '<th><span class="vh">Remove</span></th></tr></thead><tbody>'
+    + STEPS.map((s, i) => {
+        const r = i + 1;
+        return '<tr data-i="' + i + '">'
+          + '<td data-l="Step"><input data-f="step" value="' + esc(s.step || '') + '"'
+            + ' aria-label="Step ' + r + '" placeholder="What happens"></td>'
+          + '<td class="n" data-l="How many"><input data-f="n" inputmode="numeric" value="'
+            + esc(s.n || '') + '" aria-label="How many at step ' + r + '" placeholder="0"></td>'
+          + '<td data-l="In what"><select data-f="fmt" aria-label="Format at step ' + r + '">' + opt(s.fmt)
+            + '</select><span class="pl"></span></td>'
+          + '<td data-l="What decides"><input data-f="decides" value="' + esc(s.decides || '') + '"'
+            + ' aria-label="What decides at step ' + r + '" placeholder="The threshold"></td>'
+          + '<td class="rm"><button type="button" class="rx" aria-label="Remove step ' + r
+            + '">remove</button></td></tr>';
+      }).join('') + '</tbody>';
+  stPlates();
+}
+
+// Only the derived cells, so typing never rebuilds the table under the cursor.
+function stPlates() {
+  $('sttab').querySelectorAll('tr[data-i]').forEach(tr => {
+    const s = STEPS[+tr.dataset.i] || {}, f = FM[s.fmt], n = Number(s.n) || 0;
+    const el = tr.querySelector('.pl');
+    if (!el) return;
+    el.textContent = (f && f.wells && n)
+      ? Math.ceil(n / f.wells) + ' plate' + (Math.ceil(n / f.wells) === 1 ? '' : 's') : '';
+  });
+}
+
+function stSync() {
+  $('sttab').querySelectorAll('tr[data-i]').forEach(tr => {
+    const i = +tr.dataset.i;
+    STEPS[i] = STEPS[i] || {};
+    tr.querySelectorAll('[data-f]').forEach(el => { STEPS[i][el.dataset.f] = el.value; });
+  });
+  stPlates();
+}
+
+const stFilled = () => STEPS.filter(s => (s.step || '').trim() || s.fmt || Number(s.n));
+
+$('sttab').addEventListener('input', () => { stSync(); paint(); });
+$('sttab').addEventListener('click', e => {
+  const b = e.target.closest('.rx'); if (!b) return;
+  stSync();
+  STEPS.splice(+b.closest('tr').dataset.i, 1);
+  stRender(); paint();
+});
+$('addrow').addEventListener('click', () => { stSync(); STEPS.push({}); stRender(); paint(); });
 
 /* ---- blueprints ---------------------------------------------------------- */
 const met = k => A[k] === 'met' || A[k] === 'met2';
@@ -1170,6 +1499,7 @@ function paint() {
 
   const d = d0(), ps = plans();
   linksPaint();
+  deckPaint();
   $('bp').innerHTML = ps.length ? ps.map(p => card(p, d)).join('')
     : '<div class="empty">' + (t === 'idea'
         ? 'An idea does not get a route yet. The proposal carries what you wrote.'
@@ -1184,8 +1514,8 @@ function paint() {
   if (!t) missing.unshift('what you are bringing');
   // A pipeline proposal with no pipeline in it is an empty proposal. Typed,
   // attached or linked all count as having brought one.
-  const noPipe = t === 'pipeline' && !val('steps') && !FILES.some(f => f.ok)
-                 && !parseLinks().some(l => l.ok);
+  const noPipe = t === 'pipeline' && !val('steps') && !stFilled().length
+                 && !FILES.some(f => f.ok) && !parseLinks().some(l => l.ok);
   const ready = !missing.length && !noPipe;
   ['copy','dl','dltxt','mail'].forEach(k => { $(k).disabled = !ready; });
   $('note').textContent = missing.length ? 'Needs: ' + missing.join(', ') + '.'
@@ -1195,7 +1525,7 @@ function paint() {
   // unpublished protocol should not find it in this browser's storage later.
   try { localStorage.setItem('foundry-proposal', JSON.stringify({A, who:val('who'),
     pi:val('pi'), email:val('email'), goal:val('goal'), steps:val('steps'),
-    notes:val('notes'), links:val('links'), cited:CITED})); } catch(e){}
+    notes:val('notes'), links:val('links'), cited:CITED, table:STEPS})); } catch(e){}
 }
 
 /* ---- wiring -------------------------------------------------------------- */
@@ -1246,8 +1576,10 @@ try {
   if (d.A) { Object.assign(A, d.A); A.limits = d.A.limits || []; }
   ['who','pi','email','goal','steps','notes','links'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
   (d.cited || []).forEach(c => { if (c && c.id && c.title) CITED.push(c); });
+  (d.table || []).forEach(s => { if (s && typeof s === 'object') STEPS.push(s); });
 } catch(e){}
 pressAll();
+stRender();
 
 /* ---- files ---------------------------------------------------------------
    Read in this browser with FileReader and nowhere else. There is no
@@ -1545,6 +1877,13 @@ paint();
    No server, no database. The page's job is to produce a complete, readable
    proposal and hand it over; sending it is yours.                         */
 
+// The findings are written once, with the emphasis the panel needs. The text
+// and JSON forms take the same strings with the tags taken back out, rather
+// than being a second copy that can drift away from what the page displayed.
+const strip = s => String(s).replace(/<[^>]+>/g, '')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&rsquo;|&#8217;/g, '\u2019');
+
 function record() {
   const t = d0(), ps = plans(), ty = T();
   const out = {type: A.type || '', type_label: ty ? ty.label : '',
@@ -1559,7 +1898,24 @@ function record() {
   (ty ? ty.asks : []).forEach(k => {
     out[k] = k === 'limits' ? A.limits.join(' ') : (A[k] || '');
   });
-  if (A.type === 'pipeline') out.steps = val('steps');
+  if (A.type === 'pipeline' || A.type === 'caps') {
+    out.steps = val('steps');
+    // The table and the findings travel WITH the proposal. Whoever reads it
+    // should see the same collisions the proposer saw, rather than having to
+    // re-derive them from a paragraph - that re-derivation is the step this
+    // page exists to remove.
+    out.step_table = stFilled().map((s, i) => ({
+      n: i + 1, step: s.step || '', count: Number(s.n) || 0,
+      format: s.fmt || '', format_label: (FM[s.fmt] || {}).lab || '',
+      format_short: (FM[s.fmt] || {}).tl || '',
+      plates: (FM[s.fmt] || {}).wells && Number(s.n)
+        ? Math.ceil(Number(s.n) / FM[s.fmt].wells) : null,
+      decides: s.decides || ''}));
+    out.deck_findings = deckSay().map(f => ({
+      level: f.lvl, finding: strip(f.say),
+      alternatives: (f.alts || []).map(a => ({
+        option: strip(a.do), test: a.test || ''}))}));
+  }
   if (A.type === 'caps') {
     out.d0_met = t.m; out.d0_part = t.p; out.d0_no = t.x; out.d0_verdict = t.verdict;
   }
@@ -1593,10 +1949,36 @@ function asText() {
     pad('Email') + r.email, '',
     (A.type === 'pipeline' ? 'WHAT IT SHOULD PRODUCE' : 'GOAL'), '  ' + r.goal];
 
-  if (A.type === 'pipeline' && r.steps) {
+  if (r.steps) {
     L.push('', 'THE PIPELINE TODAY');
     r.steps.split('\n').map(s => s.trim()).filter(Boolean)
-      .forEach((s, i) => L.push('  ' + String(i + 1).padStart(2) + '. ' + s));
+      .forEach(s => L.push('  ' + s));
+  }
+
+  if ((r.step_table || []).length) {
+    L.push('', 'STEP BY STEP',
+      '  ' + 'No.'.padEnd(4) + 'Step'.padEnd(28) + 'Count'.padStart(7) + '  '
+        + 'Plates'.padStart(6) + '  ' + 'Format'.padEnd(22) + 'Decides');
+    r.step_table.forEach(s => L.push('  '
+      + String(s.n).padEnd(4)
+      + (s.step || '-').slice(0, 27).padEnd(28)
+      + (s.count ? s.count.toLocaleString('en-GB') : '-').padStart(7) + '  '
+      + (s.plates ? String(s.plates) : '-').padStart(6) + '  '
+      + (s.format_short || '-').slice(0, 21).padEnd(22)
+      + (s.decides || '-')));
+  }
+
+  if ((r.deck_findings || []).length) {
+    L.push('', 'WHAT THE DECK SAYS',
+      '  Generated by the proposal page from the table above and the quoted',
+      '  device set. Each alternative carries the experiment that settles it.');
+    r.deck_findings.forEach(f => {
+      L.push('', '  ' + (f.level === 'stop' ? '[CANNOT RUN] ' : '[WATCH] ') + f.finding);
+      f.alternatives.forEach(a => {
+        L.push('    - ' + a.option);
+        if (a.test) L.push('      Test it: ' + a.test);
+      });
+    });
   }
 
   const ans = answers();

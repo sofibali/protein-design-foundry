@@ -583,6 +583,13 @@ def pipeline(protos):
                                 "p": ph[w["phase"]]}
                       for w in protos["workflows"]},
         "routes": {r["id"]: r["steps"] for r in protos["routes"]},
+        # What the deck can HOLD, as against how fast it moves things. A
+        # proposal hits a plate count long before it hits a minute count, so
+        # the intake page checks a proposed step against these before it
+        # costs anything. Both come straight off _data/protocols.yml, so the
+        # page cannot quote a capacity the device set does not have.
+        "capacity": protos["rates"].get("capacity", []),
+        "ceilings": protos["rates"].get("ceilings", []),
     }
 
 
