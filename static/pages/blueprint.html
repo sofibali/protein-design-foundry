@@ -196,6 +196,32 @@
            font-variant-numeric:tabular-nums;letter-spacing:.02em}
   .dd .sv{color:var(--ink-dim);font-size:12px}
   .ddb{padding:2px 0 14px}
+
+  /* The instrument index. It was a filter bar on the protocols page until
+     2026-12-01, where clicking a machine dimmed the protocols that did not
+     use it. Here the question is "which cart is that machine in", so a chip
+     selects the cart above instead, and the number on it is the cart. */
+  .idx{margin-top:18px}
+  .igroups{display:grid;gap:11px}
+  .ig{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+  .ig > h4{font-size:11.5px;font-weight:500;color:var(--ink);margin:3px 0 0}
+  .ig > h4 .gn{display:block;color:var(--ink-dim);font-size:11px;font-weight:400;
+               line-height:1.35;margin-top:1px}
+  /* sealing, peeling and spinning serve the plate rather than the assay, so
+     the group is here but reads quieter than the ones that do the science. */
+  .ig.minor{opacity:.72;border-top:1px solid var(--rule);padding-top:9px}
+  .insts{display:flex;flex-wrap:wrap;gap:7px}
+  /* min-height 24px is WCAG 2.5.8: a chip is a standalone target, not a link
+     inside a sentence, so the exception does not apply to it. */
+  .ichip{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface-2);
+         border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;
+         display:inline-flex;align-items:center;gap:7px;min-height:24px;
+         transition:background .12s,border-color .12s}
+  .ichip:hover{border-color:var(--rule)}
+  .ichip .n{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .ichip[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}
+  .ichip[aria-pressed=true] .n{color:var(--ink)}
+  @media (max-width:620px){ .ig{grid-template-columns:1fr;gap:2px} }
   .prose{font-size:12.5px;color:var(--ink-dim);line-height:1.5;margin:11px 0 0;max-width:76ch}
   .more{display:inline-block;margin-top:11px;font-size:12px;color:var(--accent);
         text-decoration:none;border-bottom:1px solid transparent}
@@ -278,7 +304,7 @@
 <nav class="tabs" aria-label="Sections">
 <a href="foundry.html">Home</a>
 <a href="workflows.html">Protocols</a>
-<span aria-current="page">Blueprint</span>
+<span aria-current="page">Instruments</span>
 <a href="intake.html">Contribute</a>
 </nav></div>
 <main id="main">
@@ -291,6 +317,14 @@
   <div class="sheet"><div id="sheet"></div></div>
   <div class="bar" id="legend"></div>
   <div class="detail" id="detail"></div>
+
+  <details class="dd idx" id="instidx">
+    <summary><span>Every instrument</span><span class="cnt" id="instn"></span></summary>
+    <div class="ddb">
+      <p class="prose" style="margin-top:0">Click one to open the cart it rides in.</p>
+      <div class="igroups" id="insts"></div>
+    </div>
+  </details>
 
   <section class="p2sec" id="p2sec" hidden>
     <h2 id="p2h"></h2>
@@ -1996,6 +2030,39 @@ window.BLUEPRINT = {
   }
   document.getElementById('sheet').addEventListener('click', e => {
     const t = e.target.closest('.tile'); if (t) pick(t.dataset.r);
+  });
+
+  // ---- every instrument, under the group its cart sits in ----
+  // So that "which cart is the PHERAstar in" is one look rather than a scan
+  // of fifteen tiles. `offline` is a place in a protocol rather than a
+  // machine, and anything a cart does not place is not here either: on this
+  // page a chip's whole job is to open a cart, so one with no cart to open
+  // would be a dead control. The phase 2 machines are in their own section.
+  const CART_OF = {};
+  RACS.forEach(r => (r.instruments || []).forEach(i => { CART_OF[i] = r; }));
+  const HW = B.instruments.filter(i => i.id !== 'offline' && CART_OF[i.id]);
+  const ichip = i => {
+    const r = CART_OF[i.id];
+    return `<button class="ichip" type="button" aria-pressed="false"
+      data-r="${esc(r.id)}">${esc(i.label)}<span class="n">cart ${r.n}</span></button>`;
+  };
+  document.getElementById('insts').innerHTML = (B.groups || []).map(g => {
+    const mine = HW.filter(i => CART_OF[i.id].group === g.id);
+    if (!mine.length) return '';
+    return `<div class="ig${g.minor ? ' minor' : ''}">
+      <h4>${esc(g.label)}<span class="gn">${esc(g.note)}</span></h4>
+      <div class="insts">${mine.map(ichip).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('instn').textContent = HW.length + ' machines';
+
+  // Selecting, never toggling: two chips can name the same cart, so a toggle
+  // would close the cart a reader had just asked a second machine about.
+  document.getElementById('insts').addEventListener('click', e => {
+    const b = e.target.closest('.ichip'); if (!b) return;
+    if (sel !== b.dataset.r) pick(b.dataset.r);
+    document.querySelectorAll('.ichip').forEach(c =>
+      c.setAttribute('aria-pressed', String(c.dataset.r === sel)));
+    detail.scrollIntoView({behavior: 'smooth', block: 'start'});
   });
 
   // ---- phase 2, in its own section. Nothing phase 2 is bundled into the

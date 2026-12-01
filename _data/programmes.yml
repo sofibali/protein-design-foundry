@@ -14,9 +14,14 @@
 # comma inside a flow mapping truncates the value and turns the rest into a
 # null-valued key; the build fails on it now, but it is easier not to write.
 
+# One line, under the title. Two sentences lived here until 2026-12-01 and
+# read as a paragraph in the one place on the site a reader has not committed
+# to reading anything. What they were saying - a verdict per design, failures
+# kept - is on every campaign card below, where it is attached to a campaign
+# rather than asserted about the place.
 lede: >-
-  The foundry runs campaigns, not samples. You bring a target and a question;
-  back comes a verdict per design at every gate it passed, failures kept.
+  Computational protein design, paired with an automated lab that makes,
+  screens and validates what it proposes.
 
 # The three outcomes are a list rather than a sentence, so the page can set
 # them side by side instead of asking a reader to count them out of a clause.
@@ -32,13 +37,12 @@ programmes:
 
   - id: binders
     name: Binder campaigns
-    sub: the spine of the machine
+    sub: tools against any disease target
     status: running
     problem: >-
-      A protein with a face worth blocking and no reagent that binds it. The
-      design models will propose thousands of candidates against that face;
-      the question is which of them actually bind it, and whether the ones
-      that bind landed where they were designed to land.
+      A face worth blocking, and no reagent that binds it. The models propose
+      thousands of candidates; the question is which of them bind, and
+      whether they landed where they were designed to.
     areas: [Parkinson's, the avoidome, autism genes, HIV, neurosurgery, hearing]
     strategy: >-
       RFdiffusion, ProteinMPNN and BindCraft propose; the deck expresses,
@@ -54,14 +58,13 @@ programmes:
       an epitope verdict. Every measured negative comes back too.
 
   - id: structure
-    name: Structural biology and construct workflow
-    sub: which construct crystallises
+    name: Structural biology
+    sub: where a binder actually sits
     status: phase 2
     problem: >-
-      A construct that expresses is not a construct that diffracts, and the
-      distance between the two is usually paid for in months of hand work. The
-      screen is cheap per drop and expensive per hour, which is exactly the
-      shape of problem automation is for.
+      A construct that expresses is not one that diffracts, and the gap is
+      usually paid in months of hand work. The screen is cheap per drop and
+      expensive per hour, which is the shape of problem automation is for.
     areas: [crystallisation screening, co-crystallisation against soaking, construct series]
     strategy: >-
       Acoustic drop setting from an Echo source plate, trays held in ambient
@@ -78,15 +81,20 @@ programmes:
       Whether the binder sits where the model said it did. This is the only
       loop that tests the models about place rather than about strength.
 
+  # Broadened from "Enzyme design" on 2026-12-01: a designed reporter and a
+  # designed enzyme are the same campaign with a different readout, and the
+  # G4FP sensor project had no arm to sit under while this one was named for
+  # turnover. The id stays `enzymes` because _projects/ and the route table
+  # point at it.
   - id: enzymes
-    name: Enzyme design
-    sub: active or inactive, at plate scale
+    name: Biological tool design
+    sub: generating functional proteins de novo
     status: taking proposals
     problem: >-
-      A designed or redesigned enzyme is a binding problem with a turnover
-      readout bolted on. The deck's limit is not the chemistry, it is whether
-      the assay fits in a well and reads on the PHERAstar.
-    areas: [designed actives, redesigned specificity, substrate scope]
+      A designed enzyme, sensor or reporter is a binding problem with a
+      readout bolted on. The deck's limit is not the chemistry; it is whether
+      the assay fits a well and reads on the PHERAstar.
+    areas: [designed actives, sensors and reporters, redesigned specificity, substrate scope]
     strategy: >-
       The same express-purify-QC spine as a binder campaign, with the binding
       block replaced by a kinetic endpoint. Dose response gives the
@@ -99,12 +107,12 @@ programmes:
 
   - id: family
     name: Cell-free family screening
-    sub: a UniProt family, expressed and sorted
+    sub: characterising whole protein families
     status: taking proposals
     problem: >-
-      For most protein families, which members are active is unknown because
-      nobody has expressed them all. Cell-free makes the whole family a
-      pipetting problem rather than a cloning programme.
+      For most families, which members are active is unknown because nobody
+      has expressed them all. Cell-free makes the family a pipetting problem
+      rather than a cloning programme.
     areas: [UniProt family members, active against inactive, orthologue panels]
     strategy: >-
       In-vitro assembly so the plasmid never sees a cell, cell-free expression
@@ -119,15 +127,16 @@ programmes:
       conditions that got there.
 
   - id: ptm
-    name: Linkage-specific PTM reagents
-    sub: starting with ADP-ribosylation
+    name: Assay tools and reagents
+    sub: developing reagents and optimising screens
     status: taking proposals
     problem: >-
-      Reagents against modified proteins mostly read the modification or the
-      sequence, not both, and almost none read the linkage. A reagent that
-      distinguishes linkage by geometry is a binder design problem with an
-      unusually well-defined face.
-    areas: [ADP-ribosylation first, sequence-context specificity, linkage geometry]
+      Reagents against modified proteins read the modification or the
+      sequence, rarely both, and almost none read the linkage. Telling
+      linkages apart by geometry is a binder problem with an unusually
+      well-defined face.
+    areas: [ADP-ribosylation, substrate generation, sequence-context specificity,
+            linkage geometry]
     strategy: >-
       A binder campaign where the counter-target is the same peptide carrying a
       different linkage, so selectivity is measured on the plate rather than

@@ -1780,17 +1780,29 @@ workflows:
 # The loops. Section 5 of capabilities.md.
 # where: compute (yours to build) · rac (on the Ginkgo) · offrac (not there yet)
 # Same three colours as the stage page, so a loop that leaves the rack shows it.
-
+#
+# `t:` is the time the step takes, drawn on the arrow that leaves it. Added
+# 2026-12-01, replacing one "closes in <unit>" label under the whole loop:
+# a reader planning a campaign wants to know which step is the long one, and
+# a single figure for the round cannot say.
+#
+# Source: MODELLED, and coarse on purpose. Nothing on this list has run - the
+# system is not installed - so these are planning estimates and the page says
+# so under the figure. They are kept in the same units as `closes:` and they
+# sum to it. The one place this site carries MEASURED time is the deck cost
+# model further up this file, which is minutes of one machine for one
+# protocol, and which cannot be added up into a round because the waiting
+# between protocols is most of a round.
 loops:
 
   - id: expression
     name: Expression loop
     closes: days
     steps:
-      - {label: factorial screen, where: rac, draw: assay}
-      - {label: effect sizes, where: compute, draw: plot}
-      - {label: optimise, where: compute, draw: tune}
-      - {label: fix condition, where: rac, draw: plate}
+      - {label: factorial screen, where: rac, draw: assay, t: 1 day}
+      - {label: effect sizes, where: compute, draw: plot, t: hours}
+      - {label: optimise, where: compute, draw: tune, t: hours}
+      - {label: fix condition, where: rac, draw: plate, t: 1 day}
     returns: >
       An expression route assigned to each new target. That model is Aim 1's
       real product — not the condition for any one protein.
@@ -1799,12 +1811,12 @@ loops:
     name: Binder loop
     closes: weeks
     steps:
-      - {label: design, where: compute, draw: model}
-      - {label: express, where: rac, draw: plate}
-      - {label: screen, where: rac, draw: assay}
-      - {label: confirm, where: rac, draw: curve}
-      - {label: counter-screen, where: rac, draw: counter}
-      - {label: retrain, where: compute, draw: tune}
+      - {label: design, where: compute, draw: model, t: days}
+      - {label: express, where: rac, draw: plate, t: 2 days}
+      - {label: screen, where: rac, draw: assay, t: 1 day}
+      - {label: confirm, where: rac, draw: curve, t: 1 day}
+      - {label: counter-screen, where: rac, draw: counter, t: 1 day}
+      - {label: retrain, where: compute, draw: tune, t: days}
     returns: >
       Every measured design, failures included. A design that did not express
       is not a non-binder — keep three outcomes, True / False / Unknown, the
@@ -1814,10 +1826,10 @@ loops:
     name: Affinity-maturation loop
     closes: weeks
     steps:
-      - {label: NNK design, where: compute, draw: model}
-      - {label: build library, where: rac, draw: plate}
-      - {label: screen, where: rac, draw: assay}
-      - {label: rank, where: compute, draw: plot}
+      - {label: NNK design, where: compute, draw: model, t: days}
+      - {label: build library, where: rac, draw: plate, t: days}
+      - {label: screen, where: rac, draw: assay, t: 1 day}
+      - {label: rank, where: compute, draw: plot, t: hours}
     returns: >
       Ranked variants around a confirmed hit. This is the loop that genuinely
       wants pooled handling, and the strongest argument for settling NGS.
@@ -1826,11 +1838,11 @@ loops:
     name: Structure loop
     closes: months
     steps:
-      - {label: pick hits, where: compute, draw: pick}
-      - {label: scale up, where: offrac, draw: flask}
-      - {label: crystallise, where: rac, draw: drop}
-      - {label: diffract, where: offrac, draw: xray}
-      - {label: compare to model, where: compute, draw: overlay}
+      - {label: pick hits, where: compute, draw: pick, t: days}
+      - {label: scale up, where: offrac, draw: flask, t: weeks}
+      - {label: crystallise, where: rac, draw: drop, t: days}
+      - {label: diffract, where: offrac, draw: xray, t: weeks}
+      - {label: compare to model, where: compute, draw: overlay, t: days}
     returns: >
       Filters promoted or demoted on evidence. The only loop that tells you
       whether the models were right about where a binder sits, not only about how tightly.
@@ -1839,11 +1851,11 @@ loops:
     name: Compound loop
     closes: months
     steps:
-      - {label: fragment screen, where: rac, draw: assay}
-      - {label: hits, where: compute, draw: plot}
-      - {label: co-crystallise, where: rac, draw: drop}
-      - {label: diffract, where: offrac, draw: xray}
-      - {label: chemistry, where: offrac, draw: chem}
+      - {label: fragment screen, where: rac, draw: assay, t: days}
+      - {label: hits, where: compute, draw: plot, t: days}
+      - {label: co-crystallise, where: rac, draw: drop, t: days}
+      - {label: diffract, where: offrac, draw: xray, t: weeks}
+      - {label: chemistry, where: offrac, draw: chem, t: months}
     returns: >
       Not your programme. It is what makes this a service rather than a
       project, and it runs on the same Echo-plus-PHERAstar spine.

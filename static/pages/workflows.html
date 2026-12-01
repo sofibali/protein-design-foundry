@@ -128,30 +128,6 @@
      off: one border around another reads as two boxes, not one section. */
   .sect .plan,.sect .loops{border:0;padding:0;margin:0}
 
-  /* instrument bar */
-  .bar{padding:0;margin:0}
-  .barnote{color:var(--ink-dim);font-size:12.5px;line-height:1.5;margin:-4px 0 12px}
-  .barnote a{color:var(--ink)}
-  .igroups{display:grid;gap:11px}
-  .ig{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:baseline}
-  .ig > h4{font-size:11.5px;font-weight:500;color:var(--ink);margin:3px 0 0}
-  .ig > h4 .gn{display:block;color:var(--ink-dim);font-size:11px;font-weight:400;
-                line-height:1.35;margin-top:1px}
-  /* sealing, peeling and spinning serve the plate rather than the assay, so
-     the group is here but reads quieter than the four that do the science. */
-  .ig.minor{opacity:.72;border-top:1px solid var(--rule);padding-top:9px}
-  .insts{display:flex;flex-wrap:wrap;gap:7px}
-  .ichip{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface-2);
-         border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;
-         display:inline-flex;align-items:center;gap:7px;transition:background .12s,border-color .12s}
-  .ichip:hover{border-color:var(--rule)}
-  .ichip .n{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
-  .ichip[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}
-  .ichip[aria-pressed=true] .n{color:var(--ink)}
-  .role{color:var(--ink-dim);font-size:12.5px;margin-top:12px;min-height:1.3em;line-height:1.5}
-  .role b{color:var(--ink);font-weight:500}
-  .role a{color:var(--ink-dim)}
-  @media (max-width:620px){ .ig{grid-template-columns:1fr;gap:2px} }
   /* --- plan a day --- */
   .plan{border:1px solid var(--rule);border-radius:12px;padding:14px 16px 16px;margin:34px 0 4px}
   .plan h2{font-size:16px;font-weight:500;margin:0 0 3px}
@@ -267,8 +243,7 @@
      once is the busiest this page ever got, so the shut row is the default
      and everything below it is one click away. */
   .wf{border:1px solid var(--rule);border-left-width:3px;border-radius:10px;
-      display:block;transition:opacity .15s}
-  .wf.dim{opacity:.26}
+      display:block}
   .hdrow{display:flex;align-items:center;gap:8px;padding:8px 12px}
   /* minmax(0,...) and not 1fr: a bare 1fr takes an AUTO minimum, so the
      nowrap time below cannot shrink and pushes the row wider than the card.
@@ -308,9 +283,7 @@
   .sname{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
   .sname > b{font-weight:500}
   .son{font-size:11.5px;border:1px solid var(--rule);border-radius:6px;padding:1px 7px;
-       color:var(--ink-dim);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
-  .son.on{border-color:var(--ink);background:var(--surface-2);color:var(--ink);font-weight:500}
-  .son.off{border-style:dashed;opacity:.55}
+       color:var(--ink-dim);white-space:nowrap}
   .st{font-size:11.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
   .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:5px;
        background:var(--rule);border:1px solid var(--rule);border-radius:7px;overflow:hidden}
@@ -326,9 +299,7 @@
 
   .chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:1px 0 9px}
   .step{font-size:12.5px;border:1px solid var(--rule);border-radius:7px;padding:3px 9px;
-         white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
-  .step.on{border-color:var(--ink);background:var(--surface-2);font-weight:500}
-  .step.off{border-style:dashed;color:var(--ink-dim)}
+         white-space:nowrap}
   .arr{color:var(--ink-dim);font-size:12px;flex:none}
 
   .meta{font-size:12.5px;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:2px 14px}
@@ -337,9 +308,7 @@
          flex-wrap:wrap;align-items:center;gap:5px}
   .holds .lbl{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
   .hchip{font-size:12px;border:1px dashed var(--rule);border-radius:7px;padding:2px 8px;
-         white-space:nowrap;transition:border-color .12s,color .12s,background .12s}
-  .hchip.on{border-style:solid;border-color:var(--ink);background:var(--surface-2);color:var(--ink)}
-  .hchip.off{color:var(--ink-dim);opacity:.5}
+         white-space:nowrap}
   .cost{font-size:12px;margin-top:8px;padding:6px 10px;border-radius:7px;
         background:var(--surface-2);line-height:1.5;color:var(--ink-dim)}
   .cost b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
@@ -484,7 +453,7 @@
 <nav class="tabs" aria-label="Sections">
 <a href="foundry.html">Home</a>
 <span aria-current="page">Protocols</span>
-<a href="blueprint.html">Blueprint</a>
+<a href="blueprint.html">Instruments</a>
 <a href="intake.html">Contribute</a>
 </nav></div>
 <main id="main">
@@ -495,16 +464,6 @@
     <div class="nav">Every figure here is drawn, not measured: it shows the
       <i>shape</i> a readout comes back in, never a result.</div>
   </header>
-
-  <details class="sect" id="instdet">
-    <summary>Instruments<span class="count" id="instn"></span></summary>
-    <div class="bar">
-      <p class="barnote">Click one to dim the protocols that do not use it. The
-        <a href="blueprint.html">blueprint</a> has what each machine is.</p>
-      <div class="igroups" id="insts"></div>
-      <div class="role" id="role"></div>
-    </div>
-  </details>
 
   <details class="sect" id="loopdet">
     <summary>Loops<span class="count" id="loopn"></span></summary>
@@ -2780,22 +2739,26 @@ window.PROTOCOLS = {
     {
      "label": "factorial screen",
      "where": "rac",
-     "draw": "assay"
+     "draw": "assay",
+     "t": "1 day"
     },
     {
      "label": "effect sizes",
      "where": "compute",
-     "draw": "plot"
+     "draw": "plot",
+     "t": "hours"
     },
     {
      "label": "optimise",
      "where": "compute",
-     "draw": "tune"
+     "draw": "tune",
+     "t": "hours"
     },
     {
      "label": "fix condition",
      "where": "rac",
-     "draw": "plate"
+     "draw": "plate",
+     "t": "1 day"
     }
    ],
    "returns": "An expression route assigned to each new target. That model is Aim 1's real product \u2014 not the condition for any one protein.\n"
@@ -2808,32 +2771,38 @@ window.PROTOCOLS = {
     {
      "label": "design",
      "where": "compute",
-     "draw": "model"
+     "draw": "model",
+     "t": "days"
     },
     {
      "label": "express",
      "where": "rac",
-     "draw": "plate"
+     "draw": "plate",
+     "t": "2 days"
     },
     {
      "label": "screen",
      "where": "rac",
-     "draw": "assay"
+     "draw": "assay",
+     "t": "1 day"
     },
     {
      "label": "confirm",
      "where": "rac",
-     "draw": "curve"
+     "draw": "curve",
+     "t": "1 day"
     },
     {
      "label": "counter-screen",
      "where": "rac",
-     "draw": "counter"
+     "draw": "counter",
+     "t": "1 day"
     },
     {
      "label": "retrain",
      "where": "compute",
-     "draw": "tune"
+     "draw": "tune",
+     "t": "days"
     }
    ],
    "returns": "Every measured design, failures included. A design that did not express is not a non-binder \u2014 keep three outcomes, True / False / Unknown, the way Adaptyv does.\n"
@@ -2846,22 +2815,26 @@ window.PROTOCOLS = {
     {
      "label": "NNK design",
      "where": "compute",
-     "draw": "model"
+     "draw": "model",
+     "t": "days"
     },
     {
      "label": "build library",
      "where": "rac",
-     "draw": "plate"
+     "draw": "plate",
+     "t": "days"
     },
     {
      "label": "screen",
      "where": "rac",
-     "draw": "assay"
+     "draw": "assay",
+     "t": "1 day"
     },
     {
      "label": "rank",
      "where": "compute",
-     "draw": "plot"
+     "draw": "plot",
+     "t": "hours"
     }
    ],
    "returns": "Ranked variants around a confirmed hit. This is the loop that genuinely wants pooled handling, and the strongest argument for settling NGS.\n"
@@ -2874,27 +2847,32 @@ window.PROTOCOLS = {
     {
      "label": "pick hits",
      "where": "compute",
-     "draw": "pick"
+     "draw": "pick",
+     "t": "days"
     },
     {
      "label": "scale up",
      "where": "offrac",
-     "draw": "flask"
+     "draw": "flask",
+     "t": "weeks"
     },
     {
      "label": "crystallise",
      "where": "rac",
-     "draw": "drop"
+     "draw": "drop",
+     "t": "days"
     },
     {
      "label": "diffract",
      "where": "offrac",
-     "draw": "xray"
+     "draw": "xray",
+     "t": "weeks"
     },
     {
      "label": "compare to model",
      "where": "compute",
-     "draw": "overlay"
+     "draw": "overlay",
+     "t": "days"
     }
    ],
    "returns": "Filters promoted or demoted on evidence. The only loop that tells you whether the models were right about where a binder sits, not only about how tightly.\n"
@@ -2907,27 +2885,32 @@ window.PROTOCOLS = {
     {
      "label": "fragment screen",
      "where": "rac",
-     "draw": "assay"
+     "draw": "assay",
+     "t": "days"
     },
     {
      "label": "hits",
      "where": "compute",
-     "draw": "plot"
+     "draw": "plot",
+     "t": "days"
     },
     {
      "label": "co-crystallise",
      "where": "rac",
-     "draw": "drop"
+     "draw": "drop",
+     "t": "days"
     },
     {
      "label": "diffract",
      "where": "offrac",
-     "draw": "xray"
+     "draw": "xray",
+     "t": "weeks"
     },
     {
      "label": "chemistry",
      "where": "offrac",
-     "draw": "chem"
+     "draw": "chem",
+     "t": "months"
     }
    ],
    "returns": "Not your programme. It is what makes this a service rather than a project, and it runs on the same Echo-plus-PHERAstar spine.\n"
@@ -3667,35 +3650,12 @@ window.PROTOCOLS = {
   document.getElementById('s').textContent = P.subtitle;
   document.getElementById('n').textContent = P.note;
 
-  // how many workflows need each instrument — on the deck, or holding a plate
-  const uses = (w, id) => w.deck.includes(id) || (w.holds || []).includes(id);
-  const count = id => WF.filter(w => uses(w, id)).length;
-
-  // Instrument -> cart -> group. Both this page and the blueprint read the
-  // same cart_groups list, so the categories cannot drift between them.
-  const GRP = {};
-  P.racs.forEach(r => (r.instruments || []).forEach(id => { GRP[id] = r.group; }));
-
-  const chip = i =>
-    `<button class="ichip" type="button" aria-pressed="false"
-       data-i="${esc(i.id)}">${esc(i.label)}<span class="n">${count(i.id)}</span></button>`;
-
-  // `offline` is a place in a protocol, not a machine, so it is not on a cart
-  // and does not belong in a bar of hardware. Anything else the carts do not
-  // place gets a heading of its own rather than being dropped silently.
-  const HW = P.instruments.filter(i => i.id !== 'offline');
-  const placed = new Set(P.cart_groups.map(g => g.id));
-  const loose = HW.filter(i => !placed.has(GRP[i.id]));
-  document.getElementById('insts').innerHTML = P.cart_groups.map(g => {
-    const mine = HW.filter(i => GRP[i.id] === g.id);
-    if (!mine.length) return '';
-    return `<div class="ig${g.id === 'handle' ? ' minor' : ''}">
-      <h4>${esc(g.label)}<span class="gn">${esc(g.note)}</span></h4>
-      <div class="insts">${mine.map(chip).join('')}</div></div>`;
-  }).join('') + (loose.length
-    ? `<div class="ig"><h4>On no cart<span class="gn">These are not placed by the
-         blueprint.</span></h4><div class="insts">${loose.map(chip).join('')}</div></div>`
-    : '');
+  // The instrument index left this page on 2026-12-01 and is on the blueprint.
+  // Here it was a bar of chips that dimmed the protocols not using a machine;
+  // there it is a way into the carts, which is where "what is this machine"
+  // is actually answered. The per-protocol counts and the dimming did not
+  // come with it - they were the half of it that belonged to this page, and a
+  // reader who wants them has the deck row inside every open protocol.
 
   // The ceiling. Four numbers on their own told a reader nothing, so each one
   // now names the protocol that reaches it first - read off the cost model,
@@ -3737,7 +3697,6 @@ window.PROTOCOLS = {
     '&mdash; four offset quadrant transfers with a 96-channel head. That 4&times; is why so ' +
     `much of this page runs through the Echo. ${esc(R.note)}</div></details>`;
 
-  document.getElementById('instn').textContent = HW.length + ' machines, grouped by what they do';
   document.getElementById('loopn').textContent = (P.loops || []).length;
 
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, v]) =>
@@ -4182,28 +4141,6 @@ window.PROTOCOLS = {
     b.setAttribute('aria-expanded', String(!open));
     art.classList.toggle('open', !open);
     body.hidden = open;
-  });
-
-  // click an instrument: dim every workflow that does not use it
-  let sel = null;
-  const role = document.getElementById('role');
-  document.getElementById('insts').addEventListener('click', e => {
-    const b = e.target.closest('.ichip'); if (!b) return;
-    sel = (sel === b.dataset.i) ? null : b.dataset.i;
-    document.querySelectorAll('.ichip').forEach(c =>
-      c.setAttribute('aria-pressed', String(c.dataset.i === sel)));
-    role.innerHTML = sel
-      ? `<b>${esc(INST[sel].label)}</b> &mdash; ${esc(INST[sel].role)}. ` +
-        `<a href="blueprint.html">Full spec on the blueprint &rarr;</a>`
-      : '';
-    document.querySelectorAll('.wf').forEach(c => {
-      const w = WF.find(x => x.id === c.dataset.id);
-      c.classList.toggle('dim', !!sel && !uses(w, sel));
-    });
-    document.querySelectorAll('.step, .hchip, .son').forEach(s => {
-      s.classList.toggle('on', !!sel && s.dataset.i === sel);
-      s.classList.toggle('off', !!sel && s.dataset.i !== sel);
-    });
   });
 })();
 </script>

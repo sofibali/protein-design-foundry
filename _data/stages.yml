@@ -70,36 +70,48 @@ what:
 # summary from there, so nothing in this block is a new claim. If a project
 # changes, change it in _projects/ first; this is the landing page's index of
 # that list, not a second copy of it.
+# `also: true` puts an item behind a shut disclosure under the grid instead
+# of in it. Crystallography is there because it is the one project here that
+# the installed machine cannot run: it waits on the phase 2 carts, and a row
+# of four that mixes it with three that can run says the opposite.
 proof:
-  title: Four projects that test it
+  title: Example projects
+  also: Also on the list
   lede: >-
-    The first projects are here to prove a capability rather than to be the
-    science. Each one is a claim the build has to survive.
+    One project per campaign style, each one a claim the build has to
+    survive.
   items:
     - id: parp14-binders
-      name: Designed binders against PARP14 MD1
+      name: Binders against the macrodomain active site
       status: running
       say: >-
-        Library design through assay readout as one unbroken run, on both
-        expression routes.
+        One active site first, then the same campaign across every human
+        macrodomain.
     - id: md1-thermal
-      name: Thermal survival of MD1 under heat lysis
+      name: Thermal stability across the macrodomain family
       status: running
       say: >-
-        Whether the target survives the only lysis route the system can
-        actually deliver.
+        Which members hold together under the conditions the deck can
+        actually deliver, measured rather than assumed.
+    - id: maryl-substrates
+      name: Enzyme skeletons for MARylated substrates
+      status: proposed
+      say: >-
+        PARP10 and PARP14 ART domains optimised into reagents that modify one
+        site, so a selectivity number means what it says.
     - id: g4fp
       name: G4FP sensors
       status: proposed
       say: >-
-        A second, independent readout, to keep the system from being tuned to
-        one assay format.
+        A designed reporter: a protein that answers with light instead of
+        with a binding curve.
     - id: crystallography
+      also: true
       name: Automated crystallography and fragment soaking
       status: proposed
       say: >-
-        The workflow that drives the most hardware decisions and is the least
-        automated of them.
+        The workflow that drives the most hardware decisions. It waits on the
+        phase 2 carts.
 
 stages:
 
@@ -205,7 +217,14 @@ stages:
       - Imagers and automated crystal scoring are not on the system yet, so
         trays are set here and scored by hand.
 
-# Section 1's figure table. Settled 2026-11-23: a number on this page gets a
+# NOT ON THE LANDING PAGE since 2026-12-01. This table was the What/Count
+# block under the two blueprint paragraphs; the counts it carried are on the
+# blueprint and protocols pages, beside the carts, instruments and decisions
+# they count, which is where someone checking one would go. The block stays
+# because `counts:` is still computed by the build and the rows are the only
+# written record of what each count is of.
+#
+# Settled 2026-11-23: a number on this page gets a
 # table, a grid or a graphic, never a sentence - a digit inside a paragraph is
 # the hardest thing on a page to find and to compare against anything. So the
 # prose in halves: above carries no figures at all and they are all here.

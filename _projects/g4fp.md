@@ -1,6 +1,6 @@
 ---
 title: G4FP sensors
-summary: A second, independent readout modality, to keep the system from being tuned to one assay format.
+summary: "A designed reporter: a protein that answers with light instead of with a binding curve."
 status: proposed
 lead: Sofia Bali
 exercises: [pherastar, bravo, echo]

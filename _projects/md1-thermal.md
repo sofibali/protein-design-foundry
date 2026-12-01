@@ -1,6 +1,6 @@
 ---
-title: Thermal survival of MD1 under heat-lysis conditions
-summary: Whether the target survives the only lysis route the system can actually deliver.
+title: Thermal stability across the macrodomain family
+summary: Which members hold together under the conditions the deck can actually deliver.
 status: running
 lead: Sofia Bali
 scale: Temperature ladder plus a time course, with a lysate-matrix arm
@@ -29,3 +29,11 @@ blinded by what the lysis left behind.
 
 A clean result here sets the lysis conditions for every subsequent campaign, so
 it is a protocol that earns its cost once and then stops.
+
+## One domain, then the family
+
+MD1 is where it starts because it is the target already in hand. The question
+generalises immediately: the human macrodomains share a fold and differ in
+stability, and cell-free expression makes "which of them survive this" a
+plate of family members rather than a cloning programme per member. The
+temperature ladder is the same assay either way.

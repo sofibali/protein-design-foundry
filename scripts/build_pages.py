@@ -716,7 +716,11 @@ PATH = [
     ("foundry.html",   "Home",
      "the goals, the machine, and the kinds of project it takes"),
     ("workflows.html", "Protocols",  "what it runs, and what each step decides"),
-    ("blueprint.html", "Blueprint",  "the machine the protocols run on"),
+    # The file keeps its name: renaming it breaks every link into it and
+    # the permalink check. The tab is what a reader sees, and what they
+    # are looking for on it is a machine, which is also now where the
+    # instrument index lives.
+    ("blueprint.html", "Instruments", "every machine, and the cart it rides in"),
     ("intake.html",    "Contribute", "send us a target"),
 ]
 # The tab bar, and its twin.

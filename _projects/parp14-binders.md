@@ -1,6 +1,6 @@
 ---
-title: Designed binders against the PARP14 MD1 macrodomain
-summary: Library design through assay readout as one unbroken run, on both expression routes.
+title: Designed binders against the macrodomain active site
+summary: One active site first, then the same campaign across every human macrodomain.
 status: running
 lead: Sofia Bali
 scale: 1,152 designs, one backbone
@@ -17,6 +17,11 @@ open:
 The macrodomain is small, well behaved and has a known ligand, so a binder that
 works can be confirmed independently. That makes it a good first load: if the
 pipeline is wrong, the biology will not hide it.
+
+PARP14 MD1 is the first one, not the point of it. The human macrodomains are a
+family with one conserved active site and a shared fold, so a campaign that
+works against this site is a campaign that can be pointed at the rest of them
+without being redesigned — which is the claim this project is really testing.
 
 ## What the run costs
 
