@@ -440,19 +440,12 @@
   </header>
 
   <h2 class="libhead">Protocols</h2>
-  <p class="libnote">Fifteen worked examples, not a menu and not a catalogue. Each one
-    sets the bench method beside what it becomes on the rack, and each is a starting
-    point rather than a fixed recipe: a campaign adapts one, swaps a step out, or
-    chains several together. If what you need is not here, it is probably a change to
-    one of these rather than a new thing. Open one for the detail.</p>
-  <p class="libnote">Every figure is drawn, not measured: it shows the <i>shape</i> a
-    readout comes back in, never a result.</p>
-  <!-- The four labels below used to appear as a bare row of coloured dots
-       under the standfirst, with nothing saying what they labelled. They are
-       per-protocol statuses; one line saying so is the whole fix. -->
-  <p class="libnote">Each one carries a label for how far it runs on the system as
-    quoted today:</p>
-  <div class="legend" id="legend"></div>
+  <!-- One line. This section had four paragraphs at one point - what the
+       examples are, that the figures are drawn rather than measured, what
+       the status labels mean, and a row of coloured dots to go with them.
+       None of it was what somebody came to the page to read. The status is
+       still on each protocol, in a word, where it means something. -->
+  <p class="libnote">Examples of how a bench protocol gets translated onto the RACs.</p>
   <div id="phases"></div>
 
   <!-- Loops and campaigns both sit UNDER the protocols now, because both are
@@ -1086,9 +1079,6 @@
   // nobody has defined yet. The count stays; it now says what the thing is.
   document.getElementById('loopn').textContent = (P.loops || []).length
     + ' \u00b7 the rounds a campaign runs in, and what has to close each one';
-
-  document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, v]) =>
-    `<span><i class="dot" style="background:${v.c}"></i>${esc(k)} &mdash; ${esc(v.label)}</span>`).join('');
 
   const chain = w => w.deck.map((d, i) => {
     const label = INST[d] ? INST[d].label : d;
