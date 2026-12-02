@@ -135,9 +135,16 @@ textarea{resize:vertical;min-height:72px;overflow:hidden}
 .fsay{font-size:12.5px;color:var(--ink-dim);margin-top:8px}
 .fsay.bad{color:var(--stop)}
 .aims{display:grid;gap:4px}
-.aims label{font-size:13px;color:var(--ink);margin-top:11px;font-weight:500}
+.aims label{font-size:13px;color:var(--ink);margin-top:14px;font-weight:500}
 .aims label:first-child{margin-top:4px}
+/* The prompt belongs under its own question, not in the placeholder: a
+   placeholder disappears the moment somebody starts typing, which is exactly
+   when they are still working out what the question wants. */
+.ahint{font-size:12px;color:var(--ink-dim);line-height:1.45;margin:2px 0 5px;max-width:68ch}
+.ahint:empty{display:none}
 .aims textarea{margin:0}
+.aims .acount{font-size:11.5px;color:var(--ink-dim);margin-top:4px;
+  font-variant-numeric:tabular-nums}
 .links{margin-top:15px;padding-top:14px;border-top:1px solid var(--rule)}
 table.files{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
 table.files th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.07em;
@@ -372,21 +379,31 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       <div class="tnote">Read together these are an aims paragraph. A sentence or
         two each is plenty &mdash; this is not a grant.</div>
       <div class="aims">
-        <label for="a_what">What do you want to be able to do?</label>
-        <textarea id="a_what" placeholder="The capability, not the reagent."></textarea>
-        <label for="a_why">Why does it matter if it works?</label>
-        <textarea id="a_why" placeholder="What becomes possible, or what stops being guesswork."></textarea>
+        <label for="a_what">Project overview</label>
+        <div class="ahint">What you are working on: the question, the rationale, and the
+          gap in the field it would close. A mini proposal rather than a grant.</div>
+        <textarea id="a_what" placeholder="The question, why it is open, and what closes it."></textarea>
+        <div class="acount" id="a_what_n"></div>
+
         <label for="a_how">How would you get there?</label>
-        <textarea id="a_how" placeholder="The approach, however rough. &ldquo;No idea yet&rdquo; is an answer."></textarea>
-        <label for="a_auto">Where does automation become necessary?</label>
-        <textarea id="a_auto" placeholder="The step where the numbers stop being doable by hand."></textarea>
-        <label for="a_bench">What is benchtop-limiting?</label>
-        <textarea id="a_bench" placeholder="What you cannot run often enough, at enough scale, or reproducibly enough today."></textarea>
+        <div class="ahint">The approach, however rough. &ldquo;No idea yet&rdquo; is an answer.</div>
+        <textarea id="a_how" placeholder="Design, selection, assay &mdash; whatever shape it takes."></textarea>
+
+        <label for="a_auto">What automation do you need?</label>
+        <div class="ahint">Which screening or handling steps would benefit most from
+          being automated.</div>
+        <textarea id="a_auto" placeholder="The steps, and roughly how many samples go through each."></textarea>
+
+        <label for="a_bench">What is your proposed unautomated plan?</label>
+        <div class="ahint">Do you have benchtop protocols you have already tested and
+          want to scale? Say which, and how far they have got.</div>
+        <textarea id="a_bench" placeholder="What runs by hand today, and what it currently costs you."></textarea>
       </div>
     </div>
 
     <div class="s" data-s="goal" data-for="pipeline caps" data-need="goal">
       <div class="k" id="goal-k">What do you want to be able to do?</div>
+      <div class="ahint" id="goal-h"></div>
       <label class="vh" for="goal" id="goal-l">What do you want to be able to do?</label>
       <textarea id="goal" placeholder="The problem, not the reagent."></textarea>
     </div>
@@ -419,9 +436,12 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
     </div>
 
     <div class="s" data-s="steps" data-for="pipeline caps">
-      <div class="k">Paste the protocol, or the methods section</div>
-      <label class="vh" for="steps">Paste the protocol, or the methods section</label>
-      <textarea id="steps" placeholder="However it is already written &mdash; a methods paragraph, a protocol, a numbered list. Or attach it above."></textarea>
+      <div class="k">Share your experimental workflow</div>
+      <div class="ahint">Add the protocol or experimental workflow you would want to
+        onboard onto the RACs. However it is already written is fine &mdash; a methods
+        paragraph, a protocol, a numbered list.</div>
+      <label class="vh" for="steps">Share your experimental workflow</label>
+      <textarea id="steps" placeholder="Paste it here, or attach it above."></textarea>
       <!-- The table is behind a disclosure rather than in the way of the
            paste. It is the thing that lets the panel on the right say a step
            cannot run, so it is worth filling in, but asking for it before
@@ -597,6 +617,7 @@ const TYPES = {
     head: 'PROJECT IDEA',
     goal: 'What do you want to be able to do?',
     goalHint: 'The problem, not the reagent.',
+    goalNote: '',
     files: 'Or attach it, instead of typing it',
     asks: ['shape'],
     route: false
@@ -606,6 +627,7 @@ const TYPES = {
     head: 'EXPERIMENTAL PIPELINE',
     goal: 'What should the pipeline produce?',
     goalHint: 'The readout you need at the end of it.',
+    goalNote: 'What you want to be holding when the workflow below has run.',
     files: 'The protocols — one file each is fine',
     asks: ['scale', 'supply', 'assay', 'limits'],
     route: true
@@ -613,8 +635,10 @@ const TYPES = {
   caps: {
     label: 'Capabilities exploration',
     head: 'CAPABILITIES EXPLORATION',
-    goal: 'What do you want to be able to do?',
-    goalHint: 'The problem, not the reagent.',
+    goal: 'What capabilities do you need?',
+    goalHint: 'The plate formats, the volumes, the steps \u2014 whatever the question is.',
+    goalNote: 'Are there specific needs, from plate types to experimental approaches, '
+            + 'that you want to discuss whether the RACs can do?',
     files: 'Anything written down already',
     asks: ['shape', 'scale', 'supply', 'expression', 'structure',
            'hotspot', 'homolog', 'assay', 'limits'],
@@ -630,12 +654,29 @@ const GROUPS = ['type','shape','scale','supply','expression','structure',
    robot's problem at all. Keyed here once so the form, the storage, the JSON
    and the text proposal cannot drift apart. */
 const AIMS = [
-  {k: 'a_what',  q: 'What do you want to be able to do?'},
-  {k: 'a_why',   q: 'Why does it matter if it works?'},
+  {k: 'a_what',  q: 'Project overview', aim: [150, 250]},
   {k: 'a_how',   q: 'How would you get there?'},
-  {k: 'a_auto',  q: 'Where does automation become necessary?'},
-  {k: 'a_bench', q: 'What is benchtop-limiting?'}
+  {k: 'a_auto',  q: 'What automation do you need?'},
+  {k: 'a_bench', q: 'What is your proposed unautomated plan?'}
 ];
+
+/* A length to aim at, said out loud and counted as you go. Without a number
+   a box this size reads as "write until you are tired": the two failure
+   modes are three words and three pages, and both make a proposal harder to
+   answer. It is a suggestion and nothing enforces it - over or under, the
+   count just says so and the proposal still sends. */
+function aimCount() {
+  for (const a of AIMS) {
+    if (!a.aim || !$(a.k + '_n')) continue;
+    const n = val(a.k).split(/\s+/).filter(Boolean).length;
+    const [lo, hi] = a.aim;
+    $(a.k + '_n').textContent = !n ? 'Aim for ' + lo + '\u2013' + hi + ' words.'
+      : n + (n === 1 ? ' word' : ' words')
+        + (n < lo ? ' \u00b7 aiming for ' + lo + '\u2013' + hi
+         : n > hi ? ' \u00b7 longer than the ' + lo + '\u2013' + hi + ' suggested, which is fine'
+         : ' \u00b7 about right');
+  }
+}
 
 const A = {limits:[]};
 const FILES = [];     // {name, size, text, ok, why} - never persisted
@@ -672,7 +713,7 @@ const CONTACT = '';
    Content-Type is text/plain on purpose. application/json makes the browser
    send a CORS preflight, and an Apps Script web app does not answer one, so
    the request fails before it is ever made. The body is still JSON. */
-const DRIVE = '';
+const DRIVE = 'https://script.google.com/macros/s/AKfycbxnKcTNSeyFjZyv0epV_OadeDmiizewM3rgfxI2Xc32y2jtmHmoJD4V3M8QUiNJMM9m/exec';
 
 const val = id => ($(id)?.value || '').trim();
 
@@ -1100,10 +1141,12 @@ function paint() {
   if (t) {
     $('goal-k').textContent = TYPES[t].goal;
     $('goal-l').textContent = TYPES[t].goal;
+    $('goal-h').textContent = TYPES[t].goalNote || '';
     $('goal').placeholder = TYPES[t].goalHint;
     $('files-k').textContent = TYPES[t].files;
   }
 
+  aimCount();
   const d = d0(), ps = plans();
   linksPaint();
   deckPaint();
@@ -1117,7 +1160,7 @@ function paint() {
   // telling somebody the names of the inputs rather than what to fill in.
   const NEEDS = {who:'your name', pi:'your PI or lab', email:'your email',
                  goal:'what you want it to do',
-                 a_what:'what you want to be able to do'};
+                 a_what:'a project overview'};
   // An idea answers the five questions instead of the one goal box, so the
   // first of those is what stands in for it. The other four are not blocking:
   // someone who genuinely has no answer for "how" should still be able to send.
