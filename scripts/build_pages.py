@@ -728,7 +728,10 @@ PATH = [
     # are looking for on it is a machine, which is also now where the
     # instrument index lives.
     ("blueprint.html", "Instruments", "every machine, and the cart it rides in"),
-    ("intake.html",    "Contribute", "send us a target"),
+    # "Contribute" was a verb with no object: it reads as a donate button
+    # and says nothing about what is being asked for. The tab, the h1 and
+    # the _config.yml nav entry all say "Propose a project" now.
+    ("intake.html",    "Propose a project", "put a project to the foundry"),
 ]
 # The tab bar, and its twin.
 #

@@ -42,7 +42,7 @@ nav:
   - {title: "Home",       url: "/static/pages/foundry.html"}
   - {title: "Protocols",  url: "/static/pages/workflows.html"}
   - {title: "Instruments", url: "/static/pages/blueprint.html"}
-  - {title: "Contribute", url: "/static/pages/intake.html"}
+  - {title: "Propose a project", url: "/static/pages/intake.html"}
 
 
 exclude:
