@@ -100,11 +100,6 @@
   .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
   header{text-align:center;margin-bottom:22px}
   h1{font-weight:400;font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:-.01em}
-  .sub{font-size:clamp(15px,2vw,19px);margin-top:3px}
-  .note{color:var(--ink-dim);font-size:13px;margin-top:6px}
-  .nav{text-align:center;font-size:13px;margin-top:10px}
-  .nav a{color:var(--ink-dim)}
-  .nav a:hover{color:var(--ink)}
 
   /* A whole section behind its own title, drawn the way the instrument sheets
      draw theirs: <details> rather than hover, because hover has no equivalent
@@ -205,10 +200,17 @@
   .libhead{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;
            margin:40px 0 0;padding-bottom:6px;border-bottom:2px solid var(--rule)}
   .libnote{color:var(--ink-dim);font-size:12.5px;margin:9px 0 0}
-  .limits{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-  .limits li{color:var(--ink-dim);font-size:13.5px;padding-left:19px;position:relative;
-             line-height:1.45}
-  .limits li::before{content:"\00d7";position:absolute;left:3px;top:-1px;color:#D55E00;font-size:15px}
+  /* The three ways out of the planner. A chain somebody built here is worth
+     something to them only if it leaves the page, and none of the three
+     sends anything to us - that is the point of saying so on the row. */
+  .takeaway{margin:18px 0 0;padding-top:13px;border-top:1px solid var(--rule);
+            display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tkl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);
+       margin-right:3px}
+  .tkb{font:inherit;font-size:12.5px;padding:7px 12px;min-height:32px;cursor:pointer;
+       border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink)}
+  .tkb:hover{border-color:var(--accent);color:var(--accent)}
+  .tkn{font-size:12px;color:var(--ink-dim)}
   @media (max-width:560px){ .barrow{grid-template-columns:62px minmax(0,1fr) 80px;gap:8px} }
   /* the ceiling. Four numbers on their own say nothing, so each one names
      the protocol that will reach it first, and they sit under the bars that
@@ -424,14 +426,26 @@
 <div class="wrap">
 {{PATH}}
 <main id="main">
+  <!-- One header. It was four lines - title, subtitle, note, caveat - in
+       four sizes, three colours and two alignments, which reads as four
+       competing headings rather than one. The caveat about the figures moved
+       to the note under Protocols, where the figures are; the other two said
+       what the page below says for itself. -->
   <header>
     <h1 id="t"></h1>
-    <div class="sub" id="s"></div>
-    <div class="note" id="n"></div>
-    <div class="nav">Every figure here is drawn, not measured: it shows the
-      <i>shape</i> a readout comes back in, never a result.</div>
   </header>
 
+  <h2 class="libhead">Protocols</h2>
+  <p class="libnote">Fifteen examples of what the deck can run, each setting the bench method
+    beside what it becomes on the rack. Open one for the detail. Every figure is drawn,
+    not measured: it shows the <i>shape</i> a readout comes back in, never a result.</p>
+  <div class="legend" id="legend"></div>
+  <div id="phases"></div>
+
+  <!-- Loops and campaigns both sit UNDER the protocols now, because both are
+       made of them: a reader who has not seen a protocol has nothing to hang
+       either on. Each summary carries a line saying what it is, so the shut
+       state is not one word. -->
   <details class="sect" id="loopdet">
     <summary>Loops<span class="count" id="loopn"></span></summary>
     <section class="loops">
@@ -441,14 +455,9 @@
     </section>
   </details>
 
-  <h2 class="libhead">Protocols</h2>
-  <p class="libnote">Fifteen examples of what the deck can run, each setting the bench method
-    beside what it becomes on the rack. Open one for the detail.</p>
-  <div class="legend" id="legend"></div>
-  <div id="phases"></div>
-
   <details class="sect" id="plandet">
-    <summary>Plan a campaign<span class="count">cost a chain of protocols against a 20 h day</span></summary>
+    <summary>Sample campaigns<span class="count">chain protocols together and cost the
+      chain &mdash; a sandbox, nothing is submitted</span></summary>
     <section class="plan">
       <div class="lede" id="plan-lede"></div>
       <div class="routes" id="routes"></div>
@@ -459,14 +468,13 @@
         <div class="verdict" id="verdict"></div>
         <div class="ceil" id="ceil"></div>
       </details>
-    </section>
-  </details>
-
-  <details class="sect" id="cannotdet">
-    <summary id="lm-t"></summary>
-    <section class="loops" id="cannot">
-      <div class="intro" id="lm-note"></div>
-      <ul class="limits" id="lm"></ul>
+      <div class="takeaway">
+        <span class="tkl">Take it with you</span>
+        <button type="button" class="tkb" id="ex-copy">Copy</button>
+        <button type="button" class="tkb" id="ex-txt">Download .txt</button>
+        <button type="button" class="tkb" id="ex-pdf">Save as PDF</button>
+        <span class="tkn" id="ex-note"></span>
+      </div>
     </section>
   </details>
   {{NEXT}}
@@ -1006,8 +1014,6 @@
   // FIGURES END
 
   document.getElementById('t').textContent = P.title;
-  document.getElementById('s').textContent = P.subtitle;
-  document.getElementById('n').textContent = P.note;
 
   // The instrument index left this page on 2026-12-01 and is on the blueprint.
   // Here it was a bar of chips that dimmed the protocols not using a machine;
@@ -1056,7 +1062,10 @@
     '&mdash; four offset quadrant transfers with a 96-channel head. That 4&times; is why so ' +
     `much of this page runs through the Echo. ${esc(R.note)}</div></details>`;
 
-  document.getElementById('loopn').textContent = (P.loops || []).length;
+  // The shut state used to read "Loops  5", which says how many of a thing
+  // nobody has defined yet. The count stays; it now says what the thing is.
+  document.getElementById('loopn').textContent = (P.loops || []).length
+    + ' \u00b7 the rounds a campaign runs in, and what has to close each one';
 
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, v]) =>
     `<span><i class="dot" style="background:${v.c}"></i>${esc(k)} &mdash; ${esc(v.label)}</span>`).join('');
@@ -1215,8 +1224,11 @@
   let plan = [];   // [{id, n}]
 
   document.getElementById('plan-lede').innerHTML =
-    'Protocols end to end. Each one ends in a gate, and the gate decides what carries forward. '
-    + 'Pick a route, or build your own chain.'
+    '<b>A sandbox for the system, not a submission.</b> Pick one of the sample '
+    + 'campaigns, or build your own chain out of the protocols above, and see what it '
+    + 'costs against a 20 h day. Nothing here is sent to us and nothing is saved: it is '
+    + 'here so you can find out what the deck does to a plan before writing one. '
+    + 'Each protocol ends in a gate, and the gate decides what carries forward.'
     + '<details class="pnote"><summary>Reading the cascade</summary><div>'
     + 'A gate is decided once, at the last protocol in the chain that feeds it \u2014 the steps '
     + 'before it say where the decision lands. A step that decides nothing passes its whole plate '
@@ -1227,8 +1239,11 @@
     P.routes.map(r => `<button class="rt" data-r="${esc(r.id)}" title="${esc(r.sub)}">${esc(r.name)}</button>`).join('')
     + `<button class="rt clr" data-r="">clear</button>`;
 
+  let routeId = null;
+
   function setRoute(id) {
     const r = P.routes.find(x => x.id === id);
+    routeId = r ? r.id : null;
     plan = r ? r.steps.map(s => ({ id: s, n: 1 })) : [];
     document.querySelectorAll('.rt').forEach(b => b.classList.toggle('on', b.dataset.r === id && !!id));
     draw();
@@ -1363,6 +1378,147 @@
           + esc(culture[0].cost.binds) + ' \u2014 a concurrency cap, not a minutes one.' : '');
   }
 
+  // ---- the chain, as plain text ----
+  // A planner you cannot take anything out of is a toy. This is the same
+  // chain the cascade draws, written out: the protocols in order, what each
+  // one decides, and the deck cost. Plain text rather than a PDF library,
+  // because it pastes into a grant, an email and an issue unchanged, and the
+  // PDF button prints that same text. Nothing leaves the browser.
+  const PADR = (t, n) => (String(t) + ' '.repeat(n)).slice(0, n);
+
+  function planText() {
+    const today = new Date().toISOString().slice(0, 10);
+    const r = P.routes.find(x => x.id === routeId);
+    const L = [];
+    L.push('SAMPLE CAMPAIGN \u00b7 Protein Design Foundry');
+    L.push('Built on the sample protocols page, ' + today + '.');
+    L.push('A sandbox estimate against the planned device set \u2014 not a submission,');
+    L.push('not a quote, and not a schedule.');
+    L.push('');
+
+    if (!plan.length) { L.push('No chain built yet.'); return L.join('\n'); }
+
+    const decidedAt = {};
+    plan.forEach((s0, i) => (BY[s0.id].gates || []).forEach(g => { decidedAt[g] = i; }));
+    const gids = Object.keys(decidedAt);
+    const human = gids.filter(g => GATES[g] && /human/.test(GATES[g].by)).length;
+
+    L.push('Chain: ' + (r ? r.name + ' \u2014 ' + r.sub : 'built by hand'));
+    L.push(plan.length + ' protocols \u00b7 ' + gids.length
+      + (gids.length === 1 ? ' decision' : ' decisions')
+      + (gids.length ? ' (' + gids.join(', ') + ')' : '')
+      + (human ? ' \u00b7 ' + human + ' needs a human' : ''));
+    L.push('');
+    L.push('CHAIN');
+
+    plan.forEach((s0, i) => {
+      const w = BY[s0.id];
+      L.push('  ' + PADR(i + 1 + '.', 4) + PADR(w.id, 6) + w.name
+        + (s0.n > 1 ? '  \u00d7' + s0.n + ' plates' : ''));
+      L.push('        ' + w.gives + ' \u00b7 ' + w.scale + ' \u00b7 ' + w.time);
+      const mine = (w.gates || []).map(g => GATES[g])
+        .filter(g => g && decidedAt[g.id] === i);
+      const later = (w.gates || []).map(g => GATES[g])
+        .filter(g => g && decidedAt[g.id] > i);
+      if (!mine.length && !later.length) {
+        L.push('        decides nothing \u2014 this step makes the material');
+      }
+      mine.forEach(g => {
+        L.push('        ' + g.id + ' ' + g.name);
+        OUT.forEach(([k, label]) => {
+          const act = (g.then && g.then[k]) ? ' \u2192 ' + g.then[k] : '';
+          L.push('          ' + PADR(label, 8) + g[k] + act);
+        });
+        L.push('          measured by ' + g.measure);
+      });
+      later.forEach(g => {
+        L.push('        ' + g.id + ' is fed here, decided after '
+          + BY[plan[decidedAt[g.id]].id].id);
+      });
+    });
+
+    const tot = { bravo: 0, echo: 0, reader: 0 };
+    plan.forEach(s0 => COST.forEach(([k]) => { tot[k] += (BY[s0.id].cost?.[k] || 0) * s0.n; }));
+    const worst = Math.max(...COST.map(([k]) => tot[k]), 0);
+    const binder = COST.find(([k]) => tot[k] === worst);
+    const rounds = worst > 0 ? Math.floor(R.day_min / worst) : null;
+
+    L.push('');
+    L.push('DECK COST \u00b7 one pass, against a ' + (R.day_min / 60) + ' h day');
+    COST.forEach(([k, label]) => {
+      L.push('  ' + PADR(label, 12) + PADR(tot[k] + ' min', 9)
+        + (tot[k] / R.day_min * 100).toFixed(0) + '%');
+    });
+    L.push('  Costs ' + binder[1] + ' most, at ' + worst + ' min a pass'
+      + (rounds ? ': room for ' + rounds + '\u00d7 in the day.' : '.')
+      + ' A ceiling, not a schedule.');
+    const culture = plan.map(s0 => BY[s0.id]).filter(w => /Cytomat/i.test(w.cost?.binds || ''));
+    if (culture.length) {
+      L.push('  ' + culture[0].id + ' cultures. ' + culture[0].cost.binds
+        + ' \u2014 a concurrency cap, not a minutes one.');
+    }
+
+    L.push('');
+    L.push('WHAT THIS IS NOT');
+    L.push('  Scheduling the day is Catalyst\u2019s job. What is planned here is the');
+    L.push('  order of the science and the selection between steps.');
+    L.push('  Nothing on this page was sent to the foundry. To put a project to us,');
+    L.push('  use the Propose a project page.');
+    return L.join('\n');
+  }
+
+  const exNote = document.getElementById('ex-note');
+  let noteT = null;
+  const says = m => {
+    exNote.textContent = m;
+    clearTimeout(noteT);
+    noteT = setTimeout(() => { exNote.textContent = ''; }, 4000);
+  };
+  const fileName = () => 'foundry-campaign-' + (routeId || 'custom') + '-'
+    + new Date().toISOString().slice(0, 10) + '.txt';
+
+  document.getElementById('ex-copy').addEventListener('click', () => {
+    const t = planText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(() => says('Copied.'),
+        () => says('Could not copy \u2014 use Download instead.'));
+    } else {
+      says('Copying is not available here \u2014 use Download instead.');
+    }
+  });
+
+  document.getElementById('ex-txt').addEventListener('click', () => {
+    const b = new Blob([planText()], {type: 'text/plain;charset=utf-8'});
+    const u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = fileName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    says('Downloaded ' + fileName());
+  });
+
+  // Print the text, not the page: the page is a planner with controls in it
+  // and a printed copy of those is nobody's document. A new window with the
+  // same plain text in a <pre> prints to PDF from any browser's own dialog,
+  // and needs no library.
+  document.getElementById('ex-pdf').addEventListener('click', () => {
+    const w = window.open('', '_blank');
+    if (!w) { says('The browser blocked the print window \u2014 use Download instead.'); return; }
+    const esc2 = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // Styled with attributes rather than a stylesheet on purpose: a literal
+    // style element inside this script reads as a real one to
+    // scripts/check_templates.py, which then counts its braces and fails the
+    // build on a rule that is a string.
+    w.document.write('<!doctype html><meta charset="utf-8"><title>'
+      + esc2(fileName().replace(/\.txt$/, '')) + '</title>'
+      + '<body style="margin:16mm;color:#111">'
+      + '<pre style="margin:0;white-space:pre-wrap;word-break:break-word;'
+      + 'font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">'
+      + esc2(planText()) + '</pre>');
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 120);
+  });
+
   document.getElementById('routes').addEventListener('click', e => {
     const b = e.target.closest('[data-r]'); if (b) setRoute(b.dataset.r);
   });
@@ -1371,6 +1527,7 @@
     if (b.dataset.rm !== undefined) plan.splice(+b.dataset.rm, 1);
     else if (b.dataset.u !== undefined) plan[+b.dataset.u].n++;
     else if (b.dataset.d !== undefined && plan[+b.dataset.d].n > 1) plan[+b.dataset.d].n--;
+    routeId = null;
     document.querySelectorAll('.rt').forEach(x => x.classList.remove('on'));
     draw();
   });
@@ -1378,6 +1535,7 @@
     const a = e.target.closest('[data-add]'); if (!a) return;
     const hit = plan.find(s => s.id === a.dataset.add);
     hit ? hit.n++ : plan.push({ id: a.dataset.add, n: 1 });
+    routeId = null;
     document.querySelectorAll('.rt').forEach(x => x.classList.remove('on'));
     draw();
     // The planner is shut by default, so Add has to open the thing it feeds -
@@ -1481,16 +1639,6 @@
 
   document.getElementById('wlegend').innerHTML = Object.values(WHERE).map(w =>
     `<span><i class="dot" style="background:${w.c}"></i>${esc(w.label)}</span>`).join('');
-
-  // ---- what the deck does not do. It moved here from the landing page:
-  // a reader on this page is already looking at capability, and a limit is
-  // only useful next to the thing it limits.
-  const LM = P.limits;
-  document.getElementById('lm-t').innerHTML =
-    esc(LM.title) + `<span class="count">${LM.items.length}</span>`;
-  document.getElementById('lm-note').textContent = LM.note || '';
-  document.getElementById('lm').innerHTML =
-    LM.items.map(x => `<li>${esc(x)}</li>`).join('');
 
   // a protocol opens on click and nothing else is on the page until it does
   document.getElementById('phases').addEventListener('click', e => {

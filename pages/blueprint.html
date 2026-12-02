@@ -31,7 +31,7 @@
     details{display:block !important}
     details > *{display:revert !important}
     details .ddb,details .why,details .gitems{display:block !important}
-    .sheet,.elev{background:#fff !important}
+    .sheet{background:#fff !important}
     a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
     section,article,.lev,.gi,.wf{break-inside:avoid}
   }
@@ -163,11 +163,6 @@
        color:var(--ink-dim);margin-top:16px;font-weight:500}
   .split{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;margin-top:7px;
          align-items:start}
-  .elev{background:var(--paper);border-radius:9px;padding:5px}
-  .elev svg{display:block;width:100%;height:auto;font-family:var(--font)}
-  .el-l{font-size:9px;fill:var(--dim);letter-spacing:.03em}
-  .el-i{font-size:10px;fill:var(--line)}
-  .el-d{font-size:8.5px;fill:var(--dim);font-variant-numeric:tabular-nums}
   .spec{font-size:12.5px;color:var(--ink-dim);line-height:1.5;margin-top:8px}
   .spec:first-child{margin-top:0}
   .spec b{color:var(--ink);font-weight:500}
@@ -522,9 +517,11 @@
   };
   // CART FIGURES END
 
-  // what the cart does to a plate, drawn. The elevation under "How it is
-  // built" is the cart as hardware; this is the cart as a unit operation, in
-  // the same hand as the protocol panels on the sample protocols page.
+  // what the cart does to a plate, drawn: the cart as a unit operation, in
+  // the same hand as the protocol panels on the sample protocols page. It
+  // used to sit beside a schematic side elevation of the cart under "How it
+  // is built"; that came off 2026-12-01 - two drawings of one cart, and the
+  // one a reader came for is this one.
   // What is in the cart, by name. This is what a cart is called on the sheet
   // now: someone working out whether their assay runs here is looking for a
   // PHERAstar, not for "plate reading".
@@ -631,64 +628,6 @@
   document.getElementById('legend').innerHTML =
     `<span><b>hand I/O</b> &mdash; material enters or leaves the system here by hand</span>`;
 
-  // ---- the cart elevation, drawn in the style of the Ginkgo layout sheets ----
-  // The one dimension on it is real: 1800 mm overall height, from the
-  // preliminary RAC layout. Width is schematic and carries no dimension,
-  // because the per-cart width is not in the sheet we have.
-  function elevation(r) {
-    const W = 250, HT = 220, X = 52, Y = 14, CW = 118, CH = 176;
-    const deckY = Y + 56, baseY = Y + CH - 26;
-    const names = r.instruments.map(i => INST[i] ? INST[i].label : i);
-    const slots = Math.max(1, names.length);
-    const sh = (baseY - deckY - 10) / slots;
-    const boxes = names.map((nm, k) => {
-      const by = deckY + 6 + k * sh;
-      return `<rect x="${X + 11}" y="${by}" width="${CW - 22}" height="${sh - 7}" rx="3"
-          fill="#163734" stroke="var(--dim)" stroke-width="0.8"/>` +
-        `<text x="${X + CW / 2}" y="${by + (sh - 7) / 2 + 3.5}" text-anchor="middle"
-          class="el-i">${esc(nm.length > 17 ? nm.slice(0, 16) + '…' : nm)}</text>`;
-    }).join('');
-    return `<svg viewBox="0 0 ${W} ${HT}" role="img"
-       aria-label="Schematic elevation of cart ${r.n}">
-      <defs><pattern id="gr2" width="13" height="13" patternUnits="userSpaceOnUse">
-        <path d="M13 0H0V13" fill="none" stroke="var(--grid)" stroke-width="0.5"
-          opacity="0.5"/></pattern></defs>
-      <rect width="${W}" height="${HT}" fill="var(--paper)"/>
-      <rect width="${W}" height="${HT}" fill="url(#gr2)"/>
-      <!-- enclosure -->
-      <rect x="${X}" y="${Y}" width="${CW}" height="${CH}" rx="6" fill="none"
-        stroke="var(--line)" stroke-width="1.4"/>
-      <!-- top service band -->
-      <line x1="${X}" y1="${Y + 26}" x2="${X + CW}" y2="${Y + 26}" stroke="var(--dim)"
-        stroke-width="1"/>
-      <text x="${X + CW / 2}" y="${Y + 17}" text-anchor="middle" class="el-l">SERVICE</text>
-      <!-- deck -->
-      <line x1="${X}" y1="${deckY}" x2="${X + CW}" y2="${deckY}" stroke="var(--line)"
-        stroke-width="1.6"/>
-      <text x="${X + CW + 7}" y="${deckY + 3}" class="el-l">DECK</text>
-      ${boxes}
-      <!-- track pass-through -->
-      <line x1="${X - 20}" y1="${baseY}" x2="${X + CW + 20}" y2="${baseY}" stroke="var(--accent-p)"
-        stroke-width="2"/>
-      <text x="${X + CW + 7}" y="${baseY - 5}" class="el-l">TRACK</text>
-      <!-- base -->
-      <line x1="${X}" y1="${Y + CH}" x2="${X + CW}" y2="${Y + CH}" stroke="var(--line)"
-        stroke-width="1.4"/>
-      <circle cx="${X + 16}" cy="${Y + CH + 5}" r="4.5" fill="none" stroke="var(--dim)"/>
-      <circle cx="${X + CW - 16}" cy="${Y + CH + 5}" r="4.5" fill="none" stroke="var(--dim)"/>
-      <!-- the one real dimension -->
-      <line x1="${X - 26}" y1="${Y}" x2="${X - 26}" y2="${Y + CH}" stroke="var(--dim)"
-        stroke-width="0.9"/>
-      <line x1="${X - 30}" y1="${Y}" x2="${X - 22}" y2="${Y}" stroke="var(--dim)" stroke-width="0.9"/>
-      <line x1="${X - 30}" y1="${Y + CH}" x2="${X - 22}" y2="${Y + CH}" stroke="var(--dim)"
-        stroke-width="0.9"/>
-      <text x="${X - 32}" y="${Y + CH / 2}" text-anchor="middle" class="el-d"
-        transform="rotate(-90 ${X - 32} ${Y + CH / 2})">1800 mm</text>
-      <text x="${X + CW / 2}" y="${HT - 4}" text-anchor="middle" class="el-l"
-        >SCHEMATIC ELEVATION &middot; RAC ${r.n}</text>
-    </svg>`;
-  }
-
   const detail = document.getElementById('detail');
   function show(id) {
     const r = RACS.find(x => x.id === id);
@@ -766,10 +705,6 @@
           <div class="ddb"><table class="ptab">
             <tr><th class="id">No.</th><th>Protocol</th><th class="ph">Phase</th></tr>
             ${protos}</table></div></details>` : ''}
-        <details class="dd"><summary><span>How it is built</span>
-          <span class="cnt">elevation</span></summary>
-          <div class="ddb"><div class="elev" style="max-width:300px">${elevation(r)}</div></div>
-        </details>
       </div>`;
   }
   show(null);
@@ -865,8 +800,7 @@
          <p class="prose">Every figure on this page is generated from one file, so a number
            changes in one place. Each cart also carries the unit operation Ginkgo names it by
            in its published Application Blueprints; where they have a term for something we
-           have, the term is theirs. The elevation under each cart is schematic — the height
-           is the system figure, the width is drawn to fit the page.</p>
+           have, the term is theirs.</p>
        </div></details>`;
 })();
 </script>
