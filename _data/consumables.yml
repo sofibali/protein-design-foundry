@@ -1,0 +1,2963 @@
+# Consumables and reagents for the fifteen sample protocols.
+#
+# Schema and the reasoning behind it: reference/consumables-schema.md
+# Per-category ordering rules:        reference/consumables-ordering-rules.md
+# The unpriced prose union this structures: reference/protocols/99-inventory.md
+#
+# NO PRICES. This repository is public and git history is permanent - see the
+# confidentiality section of README.md. A catalogue number and a pack size are
+# enough to get a price from the vendor; the price itself belongs in
+# protein-design-foundry-internal.
+#
+# Every `cat:` was read off the vendor's own page on the date in `checked:`.
+# A row with no `cat:` has `status: unverified`, `gap` or `to_build` and that
+# is deliberate: a guessed catalogue number is worse than a blank, because it
+# looks checked.
+#
+# QUOTE EVERY VALUE WITH A COMMA IN IT. An unquoted comma inside a flow
+# mapping truncates the value and turns the rest into a null-valued key. The
+# records below are block mappings rather than flow mappings for that reason.
+#
+# `per_use` with "(modelled)" is arithmetic off a protocol's stated scale, not
+# a measurement. Nothing here has run: the system installs April 2027.
+
+meta:
+  compiled: 2026-12-01
+  covers: fifteen workflows in _data/protocols.yml
+  record: one orderable line - one vendor part number, or one named slot that
+    does not have one yet
+  statuses:
+    confirmed: vendor and catalogue number read off the vendor's own page
+    unverified: vendor determined by the method, part number not checked or
+      sources disagree. No catalogue number is written
+    gap: the protocol does not name the consumable at all
+    to_build: does not exist yet and must be made or sourced first
+
+# Recount with:
+#   python3 -c "import yaml,collections;d=yaml.safe_load(open('_data/consumables.yml'));\
+#   i=[x for k,v in d.items() if k not in ('meta','counts') for x in v];\
+#   print(len(i), collections.Counter(x['status'] for x in i))"
+counts:
+  items: 94
+  categories: 13, plus a one-entry `tool` appendix that is not a consumable
+  confirmed: 19
+  unverified: 10
+  gap: 62
+  to_build: 3
+
+
+# ---------------------------------------------------------------------------
+# 1. labware
+# ---------------------------------------------------------------------------
+# Source: Beckman Echo Qualified supplies page and the 2023 Echo consumables
+# brochure, both checked 2026-12-01. Deck constraints (Cytomat 22 standard /
+# 14 deep-well, ATC block volumes, AmbiStore 216 positions) are from
+# _data/protocols.yml racs: and the instrument sheets in _instruments/.
+
+labware:
+
+  - id: echo-source-384pp
+    name: Echo-qualified 384-well polypropylene source microplate
+    category: labware
+    used_by:
+      - {protocol: '4.1', per_use: 1, unit: plate, basis: per run, note: "stated"}
+      - {protocol: '4.2', per_use: 1, unit: plate, basis: per library, note: "inferred - acoustic build at 384"}
+      - {protocol: '4.3', per_use: 1, unit: plate, basis: per run, note: "stated - the DOE salt stocks"}
+      - {protocol: '4.7', per_use: 1, unit: plate, basis: per run, note: "inferred"}
+      - {protocol: '4.8', per_use: 1, unit: plate, basis: per run, note: "stated - controls and titrant"}
+      - {protocol: '4.9', per_use: 1, unit: plate, basis: per run, note: "stated - one titrant source plate"}
+      - {protocol: '4.10', per_use: 1, unit: plate, basis: per run, note: "inferred - 4.7 built once"}
+      - {protocol: '4.11', per_use: 1, unit: plate, basis: per run, note: "inferred - screens as source plates"}
+      - {protocol: '4.12', per_use: 1, unit: plate, basis: per run, note: "inferred - compound source plate"}
+      - {protocol: '4.13', per_use: 1, unit: plate, basis: per run, note: "inferred"}
+      - {protocol: '4.14', per_use: 1, unit: plate, basis: per run, note: "inferred"}
+      - {protocol: CF2H, per_use: 1, unit: plate, basis: per run, note: "inferred - DNA components dispensed acoustically"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: polypropylene
+    optics: clear
+    surface: non-sterile
+    instrument_qualified: [echo]
+    lidded: false
+    slots: 1
+    vendor: Beckman Coulter
+    cat: 001-14555
+    pack: 100
+    pack_unit: plates per case (10 per sleeve, 10 sleeves)
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.beckman.com/supplies/echo-qualified-supplies/acoustic-liquid-handler-microplates/001-14555
+    checked: 2026-12-01
+    note: >-
+      Eleven of fifteen protocols need this and only three say so - the single
+      most under-counted item in the inventory. Beckman states it is highly
+      resistant to solvents including DMSO, which is what makes it the source
+      plate for 4.11 and 4.12 as well. Sterile is 001-14615, barcoded is
+      001-14618, sterile amine-coated is 001-14622.
+
+  - id: destination-384-template
+    name: 384-well destination / template plate
+    category: labware
+    used_by:
+      - {protocol: '4.1', per_use: 1, unit: plate, basis: per run, note: "the stated output of 4.1"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: unspecified
+    optics: unspecified
+    surface: unspecified
+    instrument_qualified: [echo, ambistore]
+    lidded: true
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.1 outputs "a 384-well template plate, every well at the same
+      concentration" and names no plate. It then lives in the AmbiStore and is
+      returned to 4.3, 4.4 and 4.13, so it has to be a plate the carousel and
+      the Echo both accept - which probably means an Echo source plate, but the
+      protocol does not say that.
+
+  - id: pcr-96
+    name: 96-well PCR plate
+    category: labware
+    used_by:
+      - {protocol: '4.2', per_use: 1, unit: plate, basis: per run, note: "inferred - Golden Gate cycling"}
+      - {protocol: '4.3', per_use: 4, unit: plate, basis: per round, note: "four temperature arms, three of the four blocks are 96"}
+      - {protocol: '4.10', per_use: 3, unit: plate, basis: per ladder, note: "three of the four ATC blocks"}
+      - {protocol: '4.13', per_use: 1, unit: plate, basis: per run, note: "stated - 30 uL assembly fits only the 96 block"}
+      - {protocol: CF2H, per_use: 1, unit: plate, basis: per run, note: "inferred - 22 uL assembly"}
+    format: 96-well SBS
+    wells: 96
+    sbs: true
+    material: unspecified
+    optics: unspecified
+    surface: unspecified
+    instrument_qualified: [atc96]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The three 96-well ATC blocks take 10-100 uL. 4.13's 30 uL Golden Gate
+      assembly fits here and does not fit the 384 block - that is the whole
+      reason both block formats are on the system. No plate is named for any
+      of the five protocols.
+
+  - id: pcr-384-armadillo
+    name: 384-well PCR plate
+    category: labware
+    used_by:
+      - {protocol: '4.2', per_use: 1, unit: plate, basis: per run, note: "inferred - pool PCR at 384"}
+      - {protocol: '4.3', per_use: 1, unit: plate, basis: per round, note: "the 384 ATC block, 5 uL arm"}
+      - {protocol: '4.10', per_use: 1, unit: plate, basis: per ladder, note: "one of four temperatures"}
+      - {protocol: '4.13', per_use: 1, unit: plate, basis: per run, note: "stated - retrieval PCR in the 384 block"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: polycarbonate frame
+    optics: clear frame, white wells
+    surface: certified RNase/DNase-free
+    working_volume: 25 uL max working, 40 uL max well
+    instrument_qualified: [atc384]
+    lidded: false
+    slots: 1
+    vendor: Thermo Fisher Scientific
+    cat: AB3384
+    pack: 50
+    pack_unit: plates
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.thermofisher.com/order/catalog/product/AB3384
+    checked: 2026-12-01
+    note: >-
+      Named as Armadillo in reference/protocols/99-inventory.md. The 25 uL max
+      working volume sits inside the 384 ATC block's stated 5-20 uL, so it
+      fits. Coloured frames are AB3384B/O/R/G/Y and barcoded is BC3384. White
+      wells for qPCR; this deck has no optical detection in either cycler, so
+      the well colour is a free choice here.
+
+  - id: deep-well-96
+    name: 96-well deep-well culture block
+    category: labware
+    used_by:
+      - {protocol: '4.4', per_use: 1, unit: block, basis: per run, note: "stated - one culture per well"}
+      - {protocol: '4.2', per_use: 1, unit: block, basis: per run, note: "inferred - overnight pooled outgrowth"}
+    format: 96 deep-well SBS
+    wells: 96
+    sbs: true
+    material: unspecified
+    optics: n/a
+    surface: sterile required
+    instrument_qualified: [cytomat, hig3, multiflo, a4s]
+    lidded: false
+    slots: 1.57
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      `slots: 1.57` is the real cost: the Cytomat holds 22 standard OR 14
+      deep-well plates and is the only shaking position on the system, so
+      every deep-well block displaces 1.57 standard positions. 4.4's ceiling
+      of 14 concurrent cultures is a labware consequence. The block must also
+      survive 5000 g on the HiG3. No block is named.
+
+  - id: assay-384
+    name: 384-well assay plate
+    category: labware
+    used_by:
+      - {protocol: '4.6', per_use: 1, unit: plate, basis: per run, note: "inferred"}
+      - {protocol: '4.7', per_use: 1, unit: plate, basis: per run, note: "stated - 384 routine"}
+      - {protocol: '4.9', per_use: 1, unit: plate, basis: per run, note: "stated - the whole series fits one plate"}
+      - {protocol: '4.10', per_use: 4, unit: plate, basis: per ladder, note: "one per temperature"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: unspecified
+    optics: format-dependent - black for FP/TR-FRET, white for luminescence
+    surface: unspecified
+    instrument_qualified: [echo, multiflo, plateloc, pherastar]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The plate follows the format choice made in 4.7, and that choice is not
+      made yet. Black low-binding suits TR-FRET and FP; white suits NanoBiT.
+      One plate cannot serve both. See greiner-784900 for the black
+      non-binding candidate CF2H already determines.
+
+  - id: greiner-784900
+    name: 384-well black non-binding small-volume HiBase microplate
+    category: labware
+    used_by:
+      - {protocol: CF2H, per_use: 1, unit: plate, basis: per run, note: "stated - 234 reaction wells + 16 FITC standard wells of 384"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: polystyrene
+    optics: black, F-bottom
+    surface: non-binding (ultra-low non-specific protein and nucleic-acid binding)
+    instrument_qualified: [echo, bravo, multiflo, plateloc, pherastar]
+    lidded: false
+    slots: 1
+    vendor: Greiner Bio-One
+    cat: '784900'
+    pack: 10
+    pack_unit: plates per bag, packing unit 40
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://shop.gbo.com/en/england/products/bioscience/microplates/non-binding-microplates/384-well-non-binding-microplates/784900.html
+    checked: 2026-12-01
+    note: >-
+      Non-sterile and shipped without lids. Greiner's page does not state the
+      working volume for this part number; a sibling SKU (784076, medium
+      binding) is 4-25 uL working and 28 uL total, which is NOT confirmed for
+      784900. Check the datasheet before sizing a reaction against it.
+
+  - id: assay-1536
+    name: 1536-well assay plate
+    category: labware
+    used_by:
+      - {protocol: '4.7', per_use: 1, unit: plate, basis: per run, note: "stated - 1536 reachable"}
+      - {protocol: '4.12', per_use: 1, unit: plate, basis: per run, note: "stated - one 1536 plate at the same plate cost as 4.7"}
+    format: 1536-well SBS
+    wells: 1536
+    sbs: true
+    material: unspecified
+    optics: unspecified
+    surface: unspecified
+    instrument_qualified: [echo6xx, multiflo, plateloc, pherastar]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Assay only on this deck - 1536 is reachable because the Echo builds the
+      plate, and for the same deck time as 96. Gated on the Echo 6XX: the 525
+      cannot do 1536. No plate is named.
+
+  - id: uv-star-384
+    name: UV-transparent 384-well microplate
+    category: labware
+    used_by:
+      - {protocol: '4.6', per_use: 1, unit: plate, basis: per run, note: "stated - A260/A280 aliquot for nucleic-acid carryover"}
+    format: 384-well SBS
+    wells: 384
+    sbs: true
+    material: polystyrene with clear-film F-bottom
+    optics: UV-transparent, optical window to 230 nm
+    surface: non-sterile, no lid
+    working_volume: 15-110 uL working, 138 uL max
+    instrument_qualified: [multiflo, pherastar]
+    lidded: false
+    slots: 1
+    vendor: Greiner Bio-One
+    cat: '781801'
+    pack: 10
+    pack_unit: plates per bag
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://shop.gbo.com/en/england/products/bioscience/microplates/uv-star-microplates/781801.html
+    checked: 2026-12-01
+    note: >-
+      Greiner states the optical window reaches 230 nm, which covers both 260
+      and 280 nm. Sigma sells the same plate as a case of 40 under M3937. Note
+      that Corning 3679, which turns up in searches for a UV plate, is a
+      96-well HALF-AREA plate and not a 384 - checked 2026-12-01 at
+      https://www.sigmaaldrich.com/product/sigma/cls3679 and not substitutable
+      for a 384-well step.
+
+  - id: magnet-compatible-96
+    name: 96-well plate compatible with the Bravo deck magnet
+    category: labware
+    used_by:
+      - {protocol: '4.5', per_use: 1, unit: plate, basis: per run, note: "inferred from the 96-well scale and the deck magnet"}
+      - {protocol: '4.2', per_use: 1, unit: plate, basis: per SPRI, note: "inferred - two SPRI cleanups"}
+      - {protocol: '4.13', per_use: 2, unit: plate, basis: per run, note: "inferred - SPRI after PCR and after assembly"}
+    format: 96-well SBS
+    wells: 96
+    sbs: true
+    material: unspecified
+    optics: n/a
+    surface: unspecified
+    instrument_qualified: [bravo, bioshake]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Bead separation is the Bravo's job and the plate has to sit on the deck
+      magnet with the right skirt height for the pin spacing. Not named in any
+      of the three protocols that need it.
+
+  - id: elution-plate
+    name: Elution plate
+    category: labware
+    used_by:
+      - {protocol: '4.5', per_use: 1, unit: plate, basis: per run, note: "inferred - the output held at 4 C or handed to 4.6"}
+    format: 96-well SBS
+    wells: 96
+    sbs: true
+    material: unspecified
+    optics: n/a
+    surface: low-binding would be the sensible choice at microgram yields
+    instrument_qualified: [bravo, steristore_cold]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.5 produces micrograms per well. Whether the elution plate needs a
+      low-binding surface at that concentration is not stated anywhere and is
+      worth deciding before the first run rather than after a yield surprise.
+
+  - id: nest-rated-96
+    name: 96-well plate rated for the 4 C and 42 C Bravo deck nests
+    category: labware
+    used_by:
+      - {protocol: '4.14', per_use: 1, unit: plate, basis: per run, note: "inferred - it sits cold and is moved hot"}
+      - {protocol: '4.2', per_use: 1, unit: plate, basis: per run, note: "inferred - the same transformation, as 4.14"}
+    format: 96-well SBS
+    wells: 96
+    sbs: true
+    material: unspecified
+    optics: n/a
+    surface: unspecified
+    instrument_qualified: [bravo]
+    lidded: false
+    slots: 1
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The 45-second pulse is a plate move from the 4 C nest to the 42 C nest
+      and back. The plate has to make good thermal contact with both nests and
+      survive the excursion - a thin-walled PCR plate is the obvious candidate
+      and no protocol names one.
+
+  - id: swissci-sitting-drop
+    name: SwissCI sitting-drop crystallisation plate
+    category: labware
+    used_by:
+      - {protocol: '4.11', per_use: 80, unit: tray, basis: per worked example, note: "stated - 80 trays is 11.5 h on-system"}
+    format: 96-well SBS, 3 drops per reservoir
+    wells: 96
+    sbs: true
+    material: UV polymer or polystyrene
+    optics: lens in every conical well
+    surface: n/a
+    working_volume: 50 nL - 5 uL drops
+    instrument_qualified: [echo6xx, ambistore]
+    lidded: true
+    slots: 1
+    vendor: SwissCI (via Molecular Dimensions / Calibre Scientific)
+    cat: MDL-MD11-003U-40
+    pack: 40
+    pack_unit: plates
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://us.calibrescientific.com/en/product/MDL-MD11-003U-40
+    checked: 2026-12-01
+    note: >-
+      288 experiments per plate, 96-well SBS footprint. UV polymer is
+      -003U, polystyrene is -003 (MDL-MD11-003-10 and -100). ECHO ACOUSTIC
+      COMPATIBILITY IS NOT CONFIRMED by any source checked - the repository
+      says "Echo-addressable" and the vendor pages do not say it. Confirm with
+      SwissCI before ordering. Lidded and NEVER sealed: both sealers on this
+      system are thermal and a 200 nL drop has no thermal mass to survive
+      either.
+
+  - id: plate-lids
+    name: Plate lids
+    category: labware
+    used_by:
+      - {protocol: '4.1', per_use: 1, unit: lid, basis: per plate, note: "inferred - ambient storage between protocols"}
+      - {protocol: '4.11', per_use: 1, unit: lid, basis: per tray, note: "stated - a lid, never a seal"}
+      - {protocol: '4.14', per_use: 1, unit: lid, basis: per agar plate, note: "stated - plates are lidded on deck"}
+    format: SBS
+    sbs: true
+    material: unspecified
+    instrument_qualified: [a4s, ambistore]
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The a4s delids and relids; the AmbiStore stores lidded plates. Lid type
+      has to match the plate, so this resolves once the plates do.
+
+
+# ---------------------------------------------------------------------------
+# 2. seal
+# ---------------------------------------------------------------------------
+# Source: Agilent PlateLoc heat seals product page and the Agilent Seal
+# Selection Guide 5990-3659EN, checked 2026-12-01. The guide's English copy
+# dates from 2011 and its Japanese copy from 2019, so the part numbers are
+# current but the specification text may not be.
+
+seals:
+
+  - id: seal-foil-peelable
+    name: Peelable aluminium thermal heat seal
+    category: seal
+    used_by:
+      - {protocol: '4.3', per_use: 4, unit: seal, basis: per round, note: "stated - four plates, peeled on the XPeel"}
+      - {protocol: '4.7', per_use: 1, unit: seal, basis: per plate, note: "stated"}
+      - {protocol: '4.9', per_use: 1, unit: seal, basis: per plate, note: "stated"}
+      - {protocol: '4.10', per_use: 4, unit: seal, basis: per ladder, note: "stated - four seals, four temperatures"}
+      - {protocol: '4.12', per_use: 1, unit: seal, basis: per plate, note: "stated"}
+      - {protocol: '4.2', per_use: 1, unit: seal, basis: per plate, note: "inferred"}
+      - {protocol: '4.13', per_use: 1, unit: seal, basis: per plate, note: "inferred"}
+    format: roll
+    applicator: plateloc
+    seal_temp: PlateLoc applies at 30-200 C
+    optical: false
+    gas_permeable: false
+    peelable: true
+    pierceable: false
+    plates_per_roll: 5000
+    vendor: Agilent Technologies
+    cat: 24210-001
+    pack: 1
+    pack_unit: roll (5000 plates, 457.2 linear metres)
+    storage: ambient
+    shelf_life: not stated by vendor
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.agilent.com/en/product/automated-liquid-handling/consumables-for-lab-automation/plateloc-microplate-heat-seals
+    checked: 2026-12-01
+    note: >-
+      Compatible with COC, PP and PS plates. NOT optically clear, so nothing
+      is read through it - every protocol using it peels first on the XPeel.
+      Agilent's guide positions it for low-temperature compound storage
+      (0 to -80 C), which is a wider range than any step here needs. The
+      related 24214-001 is a room-temperature variant and Agilent warns the
+      sealer may need an adjustment before using it. Roll spec read at
+      https://www.agilent.com/store/de_DE/Prod-24210-001/24210-001 on
+      2026-12-01.
+
+  - id: seal-breathable
+    name: Gas-permeable (breathable) membrane seal
+    category: seal
+    used_by:
+      - {protocol: '4.4', per_use: 1, unit: seal, basis: per block, note: "stated - a thermal foil would take a 20 h deep-well culture anaerobic"}
+      - {protocol: '4.2', per_use: 1, unit: seal, basis: per block, note: "inferred - overnight pooled outgrowth"}
+    format: roll
+    applicator: a4s
+    seal_temp: a4s applies at 100-195 C
+    optical: false
+    gas_permeable: true
+    peelable: true
+    pierceable: false
+    plates_per_roll: unknown
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Carried on the second sealer so both seal types stay resident without a
+      manual roll change - that is the whole argument for having two sealers.
+      No breathable roll part number is named anywhere in the repository, and
+      Agilent's seal selection guide does not list breathability as a property
+      of any PlateLoc seal (checked 2026-12-01). The a4s roll is the thing to
+      source and it is unidentified.
+
+  - id: seal-clear-optical
+    name: Optically clear adhesive film seal
+    category: seal
+    used_by:
+      - {protocol: CF2H, per_use: 1, unit: seal, basis: per plate, note: "stated - the plate is read through it"}
+    format: roll or sheet
+    applicator: plateloc (compatibility unconfirmed)
+    seal_temp: unknown for this film
+    optical: true
+    gas_permeable: false
+    peelable: false
+    pierceable: false
+    plates_per_roll: unknown
+    vendor: Agilent Technologies (candidate)
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: https://agilent.com/cs/library/selectionguide/Public/5990-3659en_lo%20CMS.pdf
+    checked: 2026-12-01
+    note: >-
+      Agilent 24212-001 "Clear Permanent" is listed in the selection guide as
+      clear when sealed, with no autofluorescence and optically clear for
+      qPCR - which is what CF2H's read-through requires. Two reasons it is not
+      recorded as confirmed. It is a PERMANENT seal, and CF2H gives no
+      indication the plate is never reopened. And PlateLoc compatibility for
+      CF2H's specific plate is an open item in the repository, not something
+      the guide settles. Do not order against this row until it is tested.
+      06644-001, which also turns up in this search, is a pierceable aluminium
+      seal and is not clear.
+
+
+# ---------------------------------------------------------------------------
+# 3. tip
+# ---------------------------------------------------------------------------
+# Source: Agilent pipette tips selection guide 5991-1902EN and the Agilent
+# store listings, checked 2026-12-01.
+
+tips:
+
+  - id: bravo-tips-250
+    name: Bravo 96LT disposable pipette tips, 250 uL
+    category: tip
+    used_by:
+      - {protocol: '4.5', per_use: 96, unit: tip, basis: per pass, note: "inferred - bind, each wash, elution"}
+      - {protocol: '4.2', per_use: 96, unit: tip, basis: per SPRI, note: "inferred - two SPRI cleanups"}
+      - {protocol: '4.13', per_use: 192, unit: tip, basis: per run, note: "inferred (modelled) - two SPRI cleanups at 96"}
+      - {protocol: '4.14', per_use: 96, unit: tip, basis: per run, note: "inferred - the cold cell addition"}
+      - {protocol: CF2H, per_use: 384, unit: tip, basis: per plate, note: "inferred (modelled) - four offset quadrant transfers of the cold master mix into 384"}
+    format: 96 in rack
+    head: bravo_96lt
+    volume_range: 2.0-250 uL
+    filtered: false
+    sterile: false
+    tips_per_rack: 96
+    racks_per_case: 50
+    vendor: Agilent Technologies
+    cat: 19477-002
+    pack: 50
+    pack_unit: racks per case
+    storage: ambient
+    shelf_life: not applicable
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://agilent.com/cs/library/selectionguide/public/se-automation-solutions-pipette-tips-5991-1902en-agilent.pdf
+    checked: 2026-12-01
+    note: >-
+      19477-012 is the sterile version at the same 250 uL. 19477-022 is
+      sterile AND filtered but its range is 2.0-180 uL - switching to filtered
+      tips silently removes the top 70 uL of the pipetting range, so it is a
+      per-protocol decision and not a lab policy. A third-party reseller lists
+      19477-002 as filtered, which contradicts Agilent's own guide; the guide
+      is the source used here.
+
+  - id: lynx-tips
+    name: Lynx VVP pipette tips
+    category: tip
+    used_by:
+      - {protocol: '4.6', per_use: 384, unit: tip, basis: per normalisation pass, note: "inferred - the volume-verified normalisation"}
+    format: unknown
+    head: lynx
+    volume_range: 1 uL minimum, 2 uL at 2% CV
+    filtered: unknown
+    sterile: unknown
+    tips_per_rack: unknown
+    racks_per_case: unknown
+    vendor: Dynamic Devices (Lynx)
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: not applicable
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The Lynx carries an in-line flow sensor on every channel, which is what
+      makes 4.6's normalisation measured rather than nominal. Whether that
+      sensor constrains the tip to a vendor-specific part is not recorded
+      anywhere and it is the kind of thing that does.
+
+  - id: magniflex-pd-tips
+    name: Positive-displacement tips for the Cavro Magni Flex
+    category: tip
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: tip, basis: per enzyme addition, note: "inferred - BsaI-HFv2 and T4 ligase from the tube"}
+      - {protocol: '4.13', per_use: unknown, unit: tip, basis: per enzyme addition, note: "inferred - the same two enzymes"}
+    format: unknown
+    head: magniflex_pd
+    volume_range: unknown
+    filtered: n/a
+    sterile: unknown
+    tips_per_rack: unknown
+    racks_per_case: unknown
+    vendor: Tecan (Cavro)
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: not applicable
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      These exist in the inventory only because two enzymes ship in glycerol
+      and the Echo will not transfer glycerol. Ordering the enzyme without
+      ordering these means the enzyme arrives and cannot be moved. A
+      2/4/8-channel framework with piston pumps, so the tip count per run is
+      small and the consequence of running out is total.
+
+  - id: bench-tips
+    name: Bench pipette tips, offline
+    category: tip
+    used_by:
+      - {protocol: '4.1', per_use: 1, unit: tip, basis: per plate, note: "stated - one resuspension addition per plate, off the deck"}
+      - {protocol: '4.3', per_use: unknown, unit: tip, basis: per run, note: "stated in the protocol's own consumables line"}
+    format: rack
+    head: manual
+    volume_range: unspecified
+    filtered: unknown
+    sterile: unknown
+    tips_per_rack: unknown
+    racks_per_case: unknown
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: not applicable
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Ordinary lab stock rather than an automation consumable. Listed because
+      4.1's first step is explicitly off the deck and someone has to have tips
+      for it.
+
+
+# ---------------------------------------------------------------------------
+# 4. instrument_consumable
+# ---------------------------------------------------------------------------
+
+instrument_consumables:
+
+  - id: xpeel-tape
+    name: XPeel / Automated Plate Seal Remover tape
+    category: instrument_consumable
+    used_by:
+      - {protocol: '4.3', per_use: 4, unit: peel, basis: per round, note: "four plates peeled"}
+      - {protocol: '4.10', per_use: 4, unit: peel, basis: per ladder, note: "four plates peeled"}
+    format: spool
+    instrument: xpeel
+    reusable: false
+    uses_per_unit: 400
+    spares_held: 1 box recommended (assumed)
+    vendor: Azenta Life Sciences (formerly Brooks)
+    cat: X-TAPE_2000
+    pack: 5
+    pack_unit: rolls per box
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.azenta.com/products/automated-plate-seal-remover-formerly-xpeel
+    checked: 2026-12-01
+    note: >-
+      Each roll is rated for up to 400 seal removals. The peeler runs at up to
+      200 seals an hour, so a roll is two hours of flat-out peeling - this is
+      the fastest-consumed instrument consumable on the system by far.
+      reference/protocols/99-inventory.md flagged this as unnamed anywhere in
+      the repository; this row closes that gap. Capacity figure read at
+      https://www.avantorsciences.com/pr/en/product/41755458/automated-plate-seal-removers-azenta-life-sciences
+      on 2026-12-01.
+
+  - id: multiflo-cassette-1ul
+    name: MultiFlo FX dispense cassette, low volume
+    category: instrument_consumable
+    used_by:
+      - {protocol: '4.14', per_use: 1, unit: cassette, basis: resident, note: "stated - the 1 uL cassette covers anything down to 1 uL a well"}
+      - {protocol: '4.3', per_use: 1, unit: cassette, basis: resident, note: "stated - 1 uL a well on a 1536 plate in 21 seconds"}
+      - {protocol: '4.4', per_use: 1, unit: cassette, basis: resident, note: "inferred"}
+      - {protocol: '4.6', per_use: 1, unit: cassette, basis: resident, note: "inferred"}
+      - {protocol: CF2H, per_use: 1, unit: cassette, basis: resident, note: "inferred"}
+    format: cassette
+    instrument: multiflo
+    reusable: true
+    uses_per_unit: replaced on wear, not consumed
+    spares_held: 1 of each type in use (assumed)
+    vendor: Agilent Technologies (BioTek)
+    cat: '7170015'
+    pack: 1
+    pack_unit: cassette
+    storage: ambient
+    shelf_life: not applicable
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.agilent.com/store/es_ES/Prod-7170015/7170015
+    checked: 2026-12-01
+    note: >-
+      Peristaltic cassette with sapphire-jewelled stainless steel tips.
+      Agilent states 0.5-50 uL in 1 uL increments; Fisher's listing for the
+      same part (11-120-623) says 1-50 uL. Both are recorded because the
+      sources disagree on the lower limit and 4.14 depends on the 1 uL figure.
+      7170013 is the large-volume cassette at 10-3,000 uL and is a different
+      part. Reusable, so this is a spares decision rather than a consumption
+      one - and it is the single fluid path behind every bulk dispense in the
+      facility.
+
+
+# ---------------------------------------------------------------------------
+# 5. enzyme
+# ---------------------------------------------------------------------------
+# Source: NEB and Thermo Fisher product pages, checked 2026-12-01.
+
+enzymes:
+
+  - id: bsai-hfv2
+    name: BsaI-HFv2
+    category: enzyme
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: unit, basis: per reaction, note: "stated by name; no unit count given"}
+      - {protocol: '4.13', per_use: unknown, unit: unit, basis: per reaction, note: "30 x (37 C 60 s / 16 C 60 s) then 60 C 10 min"}
+    format: vial
+    activity: 20,000 units/mL
+    reaction_volume: 30 uL in 4.13
+    glycerol: true
+    freeze_thaw: aliquot on receipt (assumed)
+    lot_sensitive: unknown
+    reactions_per_pack: not stated
+    vendor: New England Biolabs
+    cat: R3733L
+    pack: 5000
+    pack_unit: units
+    storage: -20C
+    shelf_life: see vial dating
+    lead_time: stock
+    stocked: true
+    status: confirmed
+    source: https://www.neb.com/en/products/r3733-bsai-hf-v2
+    checked: 2026-12-01
+    note: >-
+      R3733S is the 1,000-unit size at the same concentration. The large size
+      is recorded here because one lot across a campaign is the only
+      substitute available for lot reservation. SHIPS IN GLYCEROL - the Echo
+      will not transfer it, so it moves by Magniflex positive-displacement
+      channel from the tube, which puts magniflex-pd-tips in the same order.
+      NEB reformulated this enzyme with recombinant albumin from lot
+      #10156743.
+
+  - id: t4-dna-ligase
+    name: T4 DNA Ligase
+    category: enzyme
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: unit, basis: per reaction, note: "stated by name"}
+      - {protocol: '4.13', per_use: unknown, unit: unit, basis: per reaction, note: "stated by name"}
+    format: vial
+    activity: 400,000 units/mL (M0202L) or 2,000,000 units/mL (M0202M/T)
+    reaction_volume: 30 uL in 4.13
+    glycerol: true
+    freeze_thaw: aliquot on receipt (assumed)
+    lot_sensitive: unknown
+    reactions_per_pack: not stated
+    vendor: New England Biolabs
+    cat: M0202L
+    pack: 100000
+    pack_unit: units
+    storage: -20C
+    shelf_life: see vial dating
+    lead_time: stock
+    stocked: true
+    status: confirmed
+    source: https://www.neb.com/en/products/m0202-t4-dna-ligase
+    checked: 2026-12-01
+    note: >-
+      NEB's regional pages differ on which size carries which suffix - the US
+      page lists M0202L and M0202M at 100,000 units and other regions list
+      M0202S and M0202T at 20,000 - so check the page for your region before
+      ordering. A glycerol-free format exists and would change the deck
+      constraint; it is not what the repository specifies. Standard conditions
+      are 16 C with heat inactivation at 65 C for 10 min. SHIPS IN GLYCEROL,
+      same consequence as BsaI-HFv2.
+
+  - id: superfi-ii-2x
+    name: Platinum SuperFi II 2X PCR Master Mix
+    category: enzyme
+    used_by:
+      - {protocol: '4.13', per_use: 30, unit: uL, basis: per reaction, note: "stated - 30 uL, 30 cycles, from the source paper"}
+    format: tube
+    activity: ">300x Taq fidelity, amplicons to 20 kb"
+    reaction_volume: 30 uL
+    glycerol: unknown
+    freeze_thaw: aliquot on receipt (assumed)
+    lot_sensitive: unknown
+    reactions_per_pack: 100
+    vendor: Thermo Fisher Scientific
+    cat: '12368010'
+    pack: 100
+    pack_unit: reactions
+    storage: -20C
+    shelf_life: see vial dating
+    lead_time: stock
+    stocked: true
+    status: confirmed
+    source: https://www.thermofisher.com/order/catalog/product/12368010
+    checked: 2026-12-01
+    note: >-
+      Colourless, which matters - the green version (12369010) carries
+      tracking dyes that interfere with absorbance and fluorescence reads.
+      PACK SIZE WARNING: 100 reactions is a QUARTER of one 384-well plate.
+      12368050 (500 reactions) or 12368250 (5 x 500) is the realistic unit for
+      4.13 at 384. Thermo ships on dry ice, so the delivery has to be received
+      by a person. Universal annealing at 60 C.
+
+  - id: hifi-pcr-generic
+    name: High-fidelity PCR polymerase or master mix, unnamed
+    category: enzyme
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: uL, basis: per reaction, note: "a subpool PCR is specified; the enzyme is not named"}
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per reaction, note: "CI-fusion fragments PCR-amplified from eBlocks; enzyme not named"}
+    format: tube
+    activity: unspecified
+    reaction_volume: unspecified
+    glycerol: unknown
+    freeze_thaw: unknown
+    lot_sensitive: unknown
+    reactions_per_pack: ~
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Both protocols specify a PCR and neither names the enzyme. 4.13 does
+      name one (SuperFi II), so the obvious resolution is to use it for all
+      three and buy once - but that is a decision, not something the
+      repository records.
+
+  - id: lysis-reagent
+    name: Detergent-based plate-compatible lysis reagent
+    category: enzyme
+    used_by:
+      - {protocol: '4.4', per_use: unknown, unit: uL, basis: per well, note: "stated as detergent-based and plate-compatible; no product named"}
+    format: bottle
+    activity: n/a
+    reaction_volume: unspecified
+    glycerol: unknown
+    freeze_thaw: unknown
+    lot_sensitive: unknown
+    reactions_per_pack: ~
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      There is no sonicator on the deck, so lysis is chemical and this is not
+      optional. The repository also records that heat lysis at 95 C in a 96
+      ATC block removes 4.5 entirely - 14 h to 2.1 h at no hardware cost - and
+      heat lysis needs no reagent at all. Settling that question deletes this
+      row rather than filling it.
+
+  - id: gams
+    name: GamS protein
+    category: enzyme
+    used_by:
+      - {protocol: '4.3', per_use: unknown, unit: uL, basis: per reaction, note: "stated - linear template needs GamS in lysate, nothing in PURE"}
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per reaction, note: "commercial-lysate fallback only; not needed with a dRecBCD extract"}
+    format: vial
+    activity: unspecified
+    reaction_volume: unspecified
+    glycerol: unknown
+    freeze_thaw: unknown
+    lot_sensitive: unknown
+    reactions_per_pack: ~
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Needed only on the paths that put linear DNA into a lysate that still
+      has RecBCD. Building the dRecBCD extract deletes this line for CF2H,
+      which is the point of building it. 4.3 still needs it whenever the
+      template arm is linear and the system is lysate.
+
+
+# ---------------------------------------------------------------------------
+# 6. bead
+# ---------------------------------------------------------------------------
+# Source: IBA, Cube Biotech and Beckman product pages, checked 2026-12-01.
+# The IBA catalogue number is genuinely contested - see the note on the row.
+
+beads:
+
+  - id: magstrep-xt
+    name: MagStrep Strep-Tactin XT magnetic beads
+    category: bead
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL slurry, basis: per well, note: "size against the binding capacity and the microgram yield"}
+    format: bottle
+    slurry_pct: 5
+    binding_capacity: 25.5 or 42.5
+    capacity_unit: ug Twin-Strep protein per uL beads
+    magnetic: true
+    bead_size: 30 um average, 6% crosslinked agarose
+    chelator_tolerance: not stated
+    light_sensitive: false
+    lot_sensitive: unknown
+    vendor: IBA Lifesciences
+    cat: ~
+    pack: 2
+    pack_unit: mL
+    storage: 4C
+    shelf_life: 12 months after shipping
+    lead_time: unknown
+    stocked: partially - resellers show out of stock or pre-order
+    status: unverified
+    source: https://www.iba-lifesciences.com/magstrep-type3-xt-beads/2-4090-002
+    checked: 2026-12-01
+    note: >-
+      NO CATALOGUE NUMBER IS WRITTEN HERE AND THAT IS DELIBERATE.
+      _data/protocols.yml carries "IBA 2-5090-002". IBA's own product page
+      sits at the URL 2-4090-002 while its heading reads 2-5090-002, and
+      resellers list the 2 mL size under both. The two pages also give
+      different binding capacities - 42.5 ug/uL on 2-4090-002 and 25.5 ug/uL
+      on 2-5090-002 - so they may be different products rather than one
+      product under two numbers. Both capacities are recorded above; size the
+      per-use volume against the LOWER one. Confirm the number with IBA before
+      ordering. Ships at room temperature, stored at 2-8 C.
+      The default bead for the standing Twin-Strep cassette in
+      reference/constructs.md.
+
+  - id: ni-indigo-magbeads
+    name: PureCube Ni-INDIGO MagBeads
+    category: bead
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL slurry, basis: per well, note: "His route only, instead of the Strep beads"}
+    format: bottle
+    slurry_pct: 25
+    binding_capacity: not stated on the page checked
+    capacity_unit: ~
+    magnetic: true
+    bead_size: 30 um (Cube Biotech); a VWR listing says 100 um
+    chelator_tolerance: 20 mM EDTA and 20 mM DTT
+    light_sensitive: false
+    lot_sensitive: unknown
+    vendor: Cube Biotech
+    cat: '75225'
+    pack: 1
+    pack_unit: unit as listed (75290 is the larger size)
+    storage: 4C
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://cube-biotech.com/us/products/protein-purification-products/his-affinity-resins-magbeads/indigo-ni/371/purecube-indigo-ni-magbeads
+    checked: 2026-12-01
+    note: >-
+      The chelator tolerance is the whole reason this bead is specified rather
+      than a cheaper Ni-NTA - plain Ni-NTA strips in a cell-free reaction, so
+      substituting it does not degrade the result, it removes it. Also
+      compatible with 100% methanol, 100% ethanol, 8 M urea, 6 M guanidinium
+      hydrochloride and 30% acetonitrile. Bead size differs between Cube
+      Biotech and VWR; both recorded. Note that 75103/75105/75110/75112/75115
+      are the PureCube 100 INDIGO Ni-AGAROSE numbers and are NOT the magnetic
+      beads.
+
+  - id: pierce-ni-imac-mag
+    name: Pierce High-Capacity Ni-IMAC magnetic beads
+    category: bead
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL slurry, basis: per well, note: "the named alternative to PureCube on the His route"}
+    format: bottle
+    slurry_pct: unknown
+    binding_capacity: unknown
+    capacity_unit: ~
+    magnetic: true
+    bead_size: unknown
+    chelator_tolerance: stated in the repository as tolerating 20 mM EDTA/DTT
+    light_sensitive: false
+    lot_sensitive: unknown
+    vendor: Thermo Fisher Scientific
+    cat: ~
+    pack: ~
+    storage: 4C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: ~
+    checked: ~
+    note: >-
+      Named in _data/protocols.yml as the alternative to PureCube Ni-INDIGO.
+      Not looked up - the Cube Biotech part was confirmed first and one
+      confirmed option on the His route is enough for a first version. Confirm
+      the Thermo part number before using this row.
+
+  - id: spri-ampure-xp
+    name: SPRI paramagnetic beads (AMPure XP)
+    category: bead
+    used_by:
+      - {protocol: '4.2', per_use: 0.8, unit: x ratio, basis: per reaction, note: "stated - size selection, drops anything under ~200 bp. The only size selection the deck has"}
+      - {protocol: '4.2', per_use: unknown, unit: x ratio, basis: per reaction, note: "stated - a second SPRI before transformation; ratio not given"}
+      - {protocol: '4.13', per_use: 1.8, unit: x ratio, basis: per reaction, note: "stated - twice, after the PCR and after the assembly, eluted small"}
+      - {protocol: CF2H, per_use: unknown, unit: x ratio, basis: per reaction, note: "cleanup of the CI-fusion PCR products"}
+    format: bottle
+    slurry_pct: not stated
+    binding_capacity: not applicable - ratio-based
+    capacity_unit: ~
+    magnetic: true
+    bead_size: not stated
+    chelator_tolerance: n/a
+    light_sensitive: false
+    lot_sensitive: likely - size cut-offs drift between lots (assumed)
+    vendor: Beckman Coulter
+    cat: A63880
+    pack: 5
+    pack_unit: mL
+    storage: 4C
+    shelf_life: see bottle label
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.beckman.com/products/genomics-reagents/a63881
+    checked: 2026-12-01
+    note: >-
+      THE 5 mL SIZE IS RECORDED DELIBERATELY. A63881 is 60 mL and A63882 is
+      450 mL, and at any plausible run rate a 60 mL bottle outlives its shelf
+      life before it is spent - this is the canonical "cold reagent ordered in
+      bulk becomes waste" case in the inventory. Beckman states 4 C and says
+      performance is only guaranteed at the temperature on the bottle; a
+      distributor sheet says 2-8 C, and both are recorded. 4.2's 0.8x cut
+      depends on a lot-specific size cut-off, so hold one lot for the duration
+      of a library build.
+
+  - id: alphascreen-bead-pair
+    name: AlphaScreen donor and acceptor bead pair
+    category: bead
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "one of four formats; the most sensitive, bead-dependent, shows a hook effect"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.9', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.10', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.12', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+    format: vial pair
+    slurry_pct: unknown
+    binding_capacity: n/a
+    capacity_unit: ~
+    magnetic: false
+    bead_size: unknown
+    chelator_tolerance: n/a
+    light_sensitive: true
+    lot_sensitive: unknown
+    vendor: Revvity
+    cat: ~
+    pack: ~
+    storage: 4C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: ~
+    checked: ~
+    note: >-
+      Only ordered if 4.7's format choice lands on Alpha, and that choice is
+      not made. The only light-sensitive item in the inventory, so it changes
+      the storage rule for itself alone. Not looked up because the format
+      decision gates it.
+
+
+# ---------------------------------------------------------------------------
+# 7. detection
+# ---------------------------------------------------------------------------
+# Source: Revvity and Promega product pages, checked 2026-12-01.
+# One format choice in 4.7 buys the reagent for 4.8, 4.9, 4.10 and 4.12 too.
+
+detection:
+
+  - id: htrf-tb-anti-6his
+    name: HTRF anti-6His terbium cryptate donor antibody
+    category: detection
+    used_by:
+      - {protocol: '4.7', per_use: 1, unit: assay point, basis: per well, note: "HTRF format - ratiometric 665/620, the PARP14 workhorse"}
+      - {protocol: '4.8', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.9', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.10', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine, read four times"}
+      - {protocol: '4.12', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine, at 1536"}
+    format: lyophilised vial
+    assay_points: 5000
+    points_basis: as quoted by Revvity, format not stated
+    lyophilised: true
+    reconstitution: 0.25 mL distilled water
+    stability_opened: not stated on the sheet checked
+    light_sensitive: unknown
+    role: donor
+    tag_compatibility: 6His
+    vendor: Revvity
+    cat: 61HI2TLA
+    pack: 5000
+    pack_unit: assay points
+    storage: 4C
+    shelf_life: lot-dated - lot 20A expired 2025-03-30, lot 22A extended to 2027-08-31
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://revvity.com/product/htrf-mab-anti-6his-tb-gold-5k-pts-61hi2tla
+    checked: 2026-12-01
+    note: >-
+      THE TAG IS THE PROBLEM. This antibody is anti-6His and the standing
+      cassette in reference/constructs.md carries Twin-Strep and split-GFP11,
+      NOT 6His. Either the donor changes or the construct does, and that
+      decision is made before any DNA is ordered - it runs backwards from the
+      assay to the gene order and it is the most consequential dependency in
+      this inventory. Revvity suggests 1-5 nM cryptate for most assays. Buffer
+      is 100 mM phosphate pH 7 with stabilisers and 0.5% BSA. 61HI2TLF is
+      1,000 points and 61HI2TLB is 20,000. The "Gold" version is not uniformly
+      better than the classic Tb anti-6His by Revvity's own data.
+
+  - id: htrf-d2-acceptor
+    name: HTRF d2 acceptor conjugate
+    category: detection
+    used_by:
+      - {protocol: '4.7', per_use: 1, unit: assay point, basis: per well, note: "the acceptor half of the ratiometric pair"}
+      - {protocol: '4.8', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.9', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.10', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.12', per_use: 1, unit: assay point, basis: per well, note: "via the shared 4.7 spine"}
+    format: lyophilised vial
+    assay_points: 5000
+    points_basis: as quoted by Revvity, format not stated
+    lyophilised: true
+    reconstitution: unknown
+    stability_opened: unknown
+    light_sensitive: unknown
+    role: acceptor
+    tag_compatibility: depends on the tag carried by the partner
+    vendor: Revvity
+    cat: ~
+    pack: ~
+    storage: 4C
+    shelf_life: lot-dated
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: https://www.revvity.com/product/htrf-mab-anti-6his-d2-5k-pts-61hi2dla
+    checked: 2026-12-01
+    note: >-
+      NO CATALOGUE NUMBER IS WRITTEN AND THAT IS DELIBERATE. 61HI2DLA exists
+      and is a d2-labelled ANTI-6HIS antibody at 5,000 points - but pairing it
+      with 61HI2TLA would put two His-binding reagents in one well, which is
+      not an assay. The correct acceptor is whatever binds the SECOND partner,
+      and that depends on the tag on the designed protein, which is not
+      settled. Resolve the tag question first; the catalogue number falls out
+      of it.
+
+  - id: furimazine-nanoglo
+    name: Furimazine substrate (Nano-Glo)
+    category: detection
+    used_by:
+      - {protocol: '4.6', per_use: unknown, unit: uL, basis: per well, note: "the HiBiT concentration route"}
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "NanoBiT format - reads straight out of crude cell-free, no purification"}
+    format: vial
+    assay_points: not stated for this size
+    points_basis: ~
+    lyophilised: false
+    reconstitution: diluted 1:20 into dilution buffer to make a 5X reagent
+    stability_opened: unknown
+    light_sensitive: unknown
+    role: substrate
+    tag_compatibility: NanoBiT / NanoLuc
+    vendor: Promega
+    cat: N2012
+    pack: 1
+    pack_unit: kit (N2011 and N2013 are the other sizes)
+    storage: -20C
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.promega.com/products/luciferase-assays/reporter-assays/nano-glo-live-cell-assay-system/
+    checked: 2026-12-01
+    note: >-
+      Single-addition and non-lytic. Promega's protocol states the reagent
+      contains furimazine plus a proprietary agent that reduces
+      autoluminescence, and that luminescence can be read at a point or
+      continuously for up to 2 hours. The luminescent read is ~3 min a plate
+      against ~8 for TR-FRET, which is why NanoBiT is the format to reach for
+      first on the PHERAstar's 150-plates-a-day ceiling.
+
+  - id: lgbit-protein
+    name: LgBiT protein
+    category: detection
+    used_by:
+      - {protocol: '4.6', per_use: unknown, unit: uL, basis: per well, note: "the HiBiT route, if dynamic range is wanted over split-GFP"}
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "inferred - implied by the NanoBiT format"}
+    format: vial
+    assay_points: unknown
+    points_basis: ~
+    lyophilised: unknown
+    reconstitution: unknown
+    stability_opened: unknown
+    light_sensitive: false
+    role: complementation partner
+    tag_compatibility: HiBiT / SmBiT
+    vendor: Promega
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: ~
+    checked: ~
+    note: >-
+      Searched 2026-12-01 and no Promega catalogue page for a standalone LgBiT
+      protein was returned, so no number is written. The Nano-Glo HiBiT
+      detection systems bundle LgBiT with the substrate and may be the right
+      line item instead of a separate protein - worth checking which before
+      ordering.
+
+  - id: smbit-peptide
+    name: SmBiT peptide or SmBiT fusion partner
+    category: detection
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "inferred - implied by the NanoBiT format; the repository names only the substrate"}
+    format: unknown
+    assay_points: ~
+    role: complementation partner
+    tag_compatibility: NanoBiT
+    vendor: Promega
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      A NanoBiT assay needs both halves and a fusion construct carrying one of
+      them. The repository names the substrate and neither partner. This is as
+      much a construct-design gap as a purchasing one.
+
+  - id: gfp1-10
+    name: GFP1-10 complementation reagent
+    category: detection
+    used_by:
+      - {protocol: '4.3', per_use: unknown, unit: uL, basis: per well, note: "stated - added in excess after expression, ~30 min to complement"}
+      - {protocol: '4.6', per_use: unknown, unit: uL, basis: per well, note: "stated - concentration against a standard curve on the same plate"}
+    format: unknown
+    assay_points: ~
+    role: complementation partner
+    tag_compatibility: split-GFP11, which the standing cassette carries
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The reagent the whole standing construct design points at - GFP11 is in
+      the cassette specifically so expression can be quantified with GFP1-10
+      added after the fact, with no re-cloning between D1 and D4. Used in two
+      protocols and no vendor is named in either. Commonly made in-house,
+      which may be why; if so it belongs in protein_reagent rather than here
+      and the decision has not been recorded.
+
+  - id: gfp11-standard
+    name: GFP11 standard protein
+    category: detection
+    used_by:
+      - {protocol: '4.3', per_use: 1, unit: curve, basis: per plate, note: "stated - carried on every plate so RFU converts to ug/mL"}
+      - {protocol: '4.6', per_use: 1, unit: curve, basis: per plate, note: "inferred - the split-GFP concentration route"}
+    format: unknown
+    assay_points: 8 points in duplicate per plate
+    role: standard
+    tag_compatibility: split-GFP
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      16 wells of every 4.3 plate, carried forever, which is what makes
+      designs comparable across plates and across months. Consumption is
+      therefore a fixed 16 wells per plate rather than anything that scales
+      with the campaign.
+
+  - id: fitc-standard
+    name: FITC standard
+    category: detection
+    used_by:
+      - {protocol: CF2H, per_use: 16, unit: well, basis: per plate, note: "stated - 8 points in duplicate, pipetted directly and never assembled"}
+    format: unknown
+    assay_points: 8 points in duplicate
+    role: standard
+    tag_compatibility: n/a
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Converts raw RFU to mean-equivalent units so the numbers survive a
+      change of reader. 16 of CF2H's 384 wells, alongside 234 reaction wells,
+      so 250 of 384 are spoken for. An ordinary fluorescein standard; no
+      vendor named.
+
+  - id: fp-tracer-aggregation
+    name: FP tracer for the aggregation flag
+    category: detection
+    used_by:
+      - {protocol: '4.6', per_use: unknown, unit: uL, basis: per well, note: "stated - fluorescein or TAMRA; a polarisation rise against the monomer control is the flag"}
+    format: unknown
+    assay_points: ~
+    role: tracer
+    tag_compatibility: n/a
+    light_sensitive: likely (assumed)
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Listed separately from the FP binding tracer because it is read as an
+      aggregation flag, not as a binding signal, and it detects aggregation
+      rather than a change of oligomer state. Chemistry named (fluorescein or
+      TAMRA), product not.
+
+  - id: fp-tracer-binding
+    name: Fluorescently labelled tracer peptide, FP binding format
+    category: detection
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "one of four formats; needs a ~10x mass ratio so peptides and small molecules only"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.9', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.10', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+      - {protocol: '4.12', per_use: unknown, unit: uL, basis: per well, note: "via the shared 4.7 spine"}
+    format: unknown
+    role: tracer
+    tag_compatibility: n/a
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false - tracer peptides are synthesised to order
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Sequence-specific to the target, so this is a synthesis order with a
+      synthesis lead time rather than a catalogue line - closer to
+      nucleic_acid in its ordering behaviour than to the rest of this
+      category. Only needed if 4.7's format choice lands on FP.
+
+  - id: dsdna-dye-standard
+    name: dsDNA-binding dye and DNA standard
+    category: detection
+    used_by:
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per fragment, note: "stated - quantification of each fragment before normalisation to 50 nM"}
+    format: unknown
+    role: quantification
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Needed because CF2H normalises CI-fusion fragments to 50 nM and the
+      reporter to 5 nM, and those are molar figures that require a
+      quantification step. No dye named.
+
+
+# ---------------------------------------------------------------------------
+# 8. chemical
+# ---------------------------------------------------------------------------
+# Molecular weights are given so a stated molarity can be converted to mass -
+# every protocol states these as molarities and every vendor sells by mass.
+
+chemicals:
+
+  - id: mg-glutamate
+    name: Magnesium L-glutamate
+    category: chemical
+    used_by:
+      - {protocol: '4.3', per_use: "8 and 16", unit: mM, basis: per reaction, note: "stated - a DOE factor at two levels, not a constant"}
+      - {protocol: CF2H, per_use: 15, unit: mM, basis: per reaction, note: "stated - the published optimum; recalibrate per extract lot, do not inherit"}
+    format: powder
+    grade: Echo-compatible stock required
+    mw: unverified - varies with hydration state
+    hazard_class: none expected (assumed)
+    solvent: water
+    hygroscopic: likely (assumed)
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: years as powder (assumed)
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.3's method says to check every stock transfers on the Echo before the
+      first run and names glycerol as the usual reason one will not - a
+      QUALIFICATION STEP ON A PURCHASED CHEMICAL, which is unusual and easy to
+      skip. Budget a plate of Echo transfer tests against each new stock. The
+      hydration state has to be pinned down before a molarity can be weighed
+      out, and no vendor or grade is named.
+
+  - id: k-glutamate
+    name: Potassium L-glutamate
+    category: chemical
+    used_by:
+      - {protocol: '4.3', per_use: "80 and 180", unit: mM, basis: per reaction, note: "stated - a DOE factor at two levels"}
+      - {protocol: CF2H, per_use: 100, unit: mM, basis: per reaction, note: "stated - the published optimum, to be re-derived per extract lot"}
+    format: powder
+    grade: Echo-compatible stock required
+    mw: unverified - varies with hydration state
+    hazard_class: none expected (assumed)
+    solvent: water
+    hygroscopic: likely (assumed)
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: years as powder (assumed)
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Same Echo-transfer qualification as mg-glutamate. CF2H's note is
+      explicit that the published optimum is "in their hands" and must be
+      recalibrated per extract lot, so this is not a set-and-forget
+      concentration.
+
+  - id: cf-energy-solution
+    name: Cell-free energy solution
+    category: chemical
+    used_by:
+      - {protocol: '4.3', per_use: "1x and 1.5x", unit: x, basis: per reaction, note: "stated - a DOE factor at two levels"}
+    format: unknown
+    grade: Echo-compatible stock required
+    mw: n/a - a mixture
+    hazard_class: none expected (assumed)
+    solvent: water
+    hygroscopic: n/a
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C (assumed)
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Usually supplied with the lysate kit rather than bought separately,
+      which may be why no vendor is named - but 4.3 varies it independently of
+      the lysate, so it has to be separable from the kit. Worth settling: if
+      it is not separable, the DOE factor cannot be varied.
+
+  - id: buffer-bxt
+    name: Buffer BXT, biotin elution buffer
+    category: chemical
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL, basis: per well, note: "stated - the elution buffer for the Strep route"}
+    format: concentrate
+    grade: supplied as a 10x concentrate
+    mw: n/a - a mixture
+    hazard_class: none expected (assumed)
+    solvent: water
+    hygroscopic: n/a
+    controlled: false
+    vendor: IBA Lifesciences
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: https://www.iba-lifesciences.com/magstrep-type3-xt-beads/2-4090-002
+    checked: 2026-12-01
+    note: >-
+      IBA lists Buffer BXT as a 10x concentrate on the MagStrep accessory
+      list, alongside Buffer W (10x) and a biotin powder for preparing it, but
+      the accessory list seen did not carry its own catalogue number so none
+      is written. IT POISONS ANY DOWNSTREAM STREPTAVIDIN STEP - buffer-exchange
+      after it or run the construct on a His tag instead. That is a real
+      constraint on CF2H's format 3, which uses streptavidin.
+
+  - id: buffer-w
+    name: Buffer W, Strep bead wash buffer
+    category: chemical
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL, basis: per wash, note: "inferred - wash steps are specified, the buffer is not"}
+    format: concentrate
+    grade: supplied as a 10x concentrate
+    mw: n/a
+    hazard_class: none expected (assumed)
+    solvent: water
+    controlled: false
+    vendor: IBA Lifesciences
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: unverified
+    source: https://www.iba-lifesciences.com/magstrep-type3-xt-beads/2-4090-002
+    checked: 2026-12-01
+    note: >-
+      Named on IBA's accessory list for the MagStrep beads. 4.5 specifies wash
+      steps and names no buffer, so this is the bead chemistry's own answer
+      rather than the protocol's.
+
+  - id: imidazole-elution
+    name: Imidazole elution buffer
+    category: chemical
+    used_by:
+      - {protocol: '4.5', per_use: unknown, unit: uL, basis: per well, note: "inferred - implied by the IMAC route; no composition stated"}
+    format: unknown
+    grade: unspecified
+    mw: 68.08 for imidazole, unverified
+    hazard_class: irritant (assumed)
+    solvent: water
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Only on the His route. Composition is bead-chemistry-dependent and no
+      composition is stated anywhere.
+
+  - id: assay-buffer
+    name: Assay buffer, format-dependent
+    category: chemical
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "no buffer is named for any of the four formats"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.9', per_use: unknown, unit: uL, basis: per well, note: "also the backfill to constant volume"}
+      - {protocol: '4.10', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.12', per_use: unknown, unit: uL, basis: per well, note: "same"}
+    format: unknown
+    grade: unspecified
+    mw: n/a
+    hazard_class: unknown
+    solvent: water
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      THE LARGEST SINGLE GAP IN THE INVENTORY. Four homogeneous formats, five
+      protocols, and no buffer named for any of them - and this is also the
+      highest-volume liquid in the binding line, since it is both the assay
+      matrix and 4.9's backfill to constant volume. Flagged as such in
+      reference/protocols/99-inventory.md on 2026-11-23 and still open.
+
+  - id: nuclease-free-water
+    name: Nuclease-free water
+    category: chemical
+    used_by:
+      - {protocol: '4.1', per_use: unknown, unit: uL, basis: per plate, note: "stated - resuspension at the vendor concentration, and the Echo backfill"}
+      - {protocol: '4.13', per_use: unknown, unit: uL, basis: per run, note: "inferred - SPRI elution and backfill"}
+    format: bottle
+    grade: nuclease-free
+    mw: n/a
+    hazard_class: none
+    solvent: n/a
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.1 backfills the acoustic transfer with water, which is what makes the
+      normalisation by mass rather than by volume work. Commodity, but it is
+      an Echo source-plate fluid and so has to transfer acoustically.
+
+  - id: dmso
+    name: DMSO, compound stock solvent
+    category: chemical
+    used_by:
+      - {protocol: '4.11', per_use: unknown, unit: uL, basis: per tray, note: "stated - fragment stocks in DMSO"}
+      - {protocol: '4.12', per_use: unknown, unit: nL, basis: per well, note: "stated - acoustic and tipless at 1536"}
+    format: bottle
+    grade: anhydrous, low-water (assumed)
+    mw: 78.13 - unverified
+    hazard_class: skin-permeant carrier; standard handling
+    solvent: n/a
+    hygroscopic: true
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The reason both protocols need the Echo 6XX rather than the 525 - the
+      525 cannot transfer DMSO at all, so this is an instrument gate rather
+      than a purchasing one. DMSO is hygroscopic, which is what limits a
+      compound library's freeze-thaw budget. Not a controlled substance; see
+      compound-library for where a control question could actually arise.
+
+  - id: kanamycin
+    name: Kanamycin
+    category: chemical
+    used_by:
+      - {protocol: '4.4', per_use: 100, unit: ug/mL, basis: per culture, note: "Studier 2005 specifies 100 ug/mL in high-phosphate autoinduction media, not the usual 30"}
+      - {protocol: '4.2', per_use: unknown, unit: ug/mL, basis: per culture, note: "inferred - the backbone is Kan; no concentration stated"}
+    format: powder
+    grade: cell-culture
+    mw: 582.58 for kanamycin sulfate - unverified
+    hazard_class: standard antibiotic handling
+    solvent: water
+    hygroscopic: unknown
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C as stock solution (assumed)
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Kan and not ampicillin on both protocols, because ampicillin satellites
+      form over a long unattended outgrowth. The 100 vs 30 ug/mL difference is
+      a four-fold difference in consumption and is exactly the kind of figure
+      that gets inherited wrong from a general protocol. Studier 2005, Protein
+      Expr Purif 41:207-234.
+
+  - id: selection-antibiotic-414
+    name: Selection antibiotic for 4.14, backbone-dependent
+    category: chemical
+    used_by:
+      - {protocol: '4.14', per_use: unknown, unit: ug/mL, basis: per plate and per culture, note: "no agent and no concentration stated"}
+    format: powder
+    grade: cell-culture
+    mw: depends on the agent
+    hazard_class: standard antibiotic handling
+    solvent: water
+    controlled: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C as stock solution (assumed)
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.14 supports the pET21b/29b/22b/28a and pSB4k5 backbones in
+      reference/constructs.md, which between them carry Amp and Kan markers -
+      so the agent is a per-run decision rather than a standing stock item,
+      and both have to be held.
+
+
+# ---------------------------------------------------------------------------
+# 9. medium
+# ---------------------------------------------------------------------------
+
+media:
+
+  - id: zym-5052
+    name: ZYM-5052 autoinduction medium
+    category: medium
+    used_by:
+      - {protocol: '4.4', per_use: unknown, unit: mL, basis: per well, note: "stated - avoids timed IPTG, which is the point of an unattended overnight"}
+    format: two-component kit
+    prepared_or_powder: prepared - 940 mL medium plus 60 mL salts, combined aseptically
+    sterile: true
+    autoclave_required: false
+    antibiotic: added separately - Kan at 100 ug/mL per Studier
+    shelf_life_prepared: up to 2 months after the salts are added
+    vendor: Teknova
+    cat: 3S2000
+    pack: 1
+    pack_unit: L kit
+    storage: as directed on the kit
+    shelf_life: longer unmixed than mixed
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.teknova.com/en/products/product-page.html/3s2000-studier-zym-5052-medium-kit-1-l-kit-1l.html
+    checked: 2026-12-01
+    note: >-
+      THE SHELF LIFE THAT MATTERS IS THE PREPARED ONE: two months once mixed,
+      against years for the components. Buy the kit and prepare in small
+      batches rather than preparing a term's worth. A Formedium part number
+      (AIMLB0210) is sometimes cited for this medium; searched 2026-12-01 and
+      no Formedium page or listing for that number was found, so it is not
+      recorded. Formulation is Studier 2005: ZY broth plus phosphate,
+      ammonium and sulfate salts, a 50x 5052 carbon mix of glycerol, glucose
+      and lactose, MgSO4 and trace elements.
+
+  - id: soc-recovery
+    name: SOC or recovery medium
+    category: medium
+    used_by:
+      - {protocol: '4.14', per_use: unknown, unit: uL, basis: per well, note: "stated - bulk dispensed immediately after the pulse, then ~1 h shaking"}
+      - {protocol: '4.2', per_use: unknown, unit: uL, basis: per well, note: "stated - added straight after the pulse"}
+    format: bottle
+    prepared_or_powder: unspecified
+    sterile: true
+    autoclave_required: unknown
+    antibiotic: none - recovery is before selection
+    shelf_life_prepared: unknown
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Delivered through the MultiFlo immediately after the 45-second pulse, so
+      it has to be a bulk-dispensable sterile liquid staged on the deck. The
+      timing is the constraint - "immediately" means it is loaded before the
+      run, not fetched during it.
+
+  - id: outgrowth-medium
+    name: Outgrowth medium
+    category: medium
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: mL, basis: per well, note: "inferred - an outgrowth follows recovery; the medium is not named"}
+      - {protocol: '4.14', per_use: unknown, unit: mL, basis: per well, note: "inferred - same"}
+    format: unknown
+    prepared_or_powder: unspecified
+    sterile: true
+    autoclave_required: unknown
+    antibiotic: backbone-dependent
+    shelf_life_prepared: unknown
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Both protocols go recovery then outgrowth and neither names the
+      outgrowth medium. For 4.2 the outgrowth is overnight on the Cytomat and
+      the pool IS the product, so the medium choice affects library
+      representation - not a detail.
+
+  - id: agar-plates
+    name: Agar plates
+    category: medium
+    used_by:
+      - {protocol: '4.14', per_use: unknown, unit: plate, basis: per dilution series, note: "stated - plating is in scope for titre and QC only, lidded on the a4s"}
+    format: plate
+    prepared_or_powder: either
+    sterile: true
+    autoclave_required: if made from powder
+    antibiotic: backbone-dependent
+    shelf_life_prepared: weeks at 4 C (assumed)
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: 4C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      CONSUMPTION IS BOUNDED AND THAT IS WORTH KNOWING. Nothing on the system
+      picks a colony, so no step returns a clone from agar back to liquid and
+      plating exists only for titre and QC. Plate count follows the dilution
+      series, not the design count - this caps a line that would otherwise
+      scale with the whole campaign. SBS-footprint plates are needed for the
+      a4s to lid them.
+
+
+# ---------------------------------------------------------------------------
+# 10. biological
+# ---------------------------------------------------------------------------
+# Source: NEB product pages and protocols, checked 2026-12-01.
+
+biologicals:
+
+  - id: bl21-de3-competent
+    name: BL21(DE3) chemically competent E. coli
+    category: biological
+    used_by:
+      - {protocol: '4.4', per_use: unknown, unit: uL, basis: per well, note: "stated - chemically competent is fine; no colony picking either way"}
+      - {protocol: '4.14', per_use: unknown, unit: uL, basis: per well, note: "stated - delivered cold on the day; 96 per plate"}
+    format: aliquoted vials
+    genotype: BL21(DE3)
+    aliquot_volume: 0.05 mL (C2527H) or 0.2 mL (C2527I)
+    spec: 1-5 x 10^7 cfu/ug pUC19
+    cold_chain: dry ice
+    single_thaw: true
+    lot_reservable: unknown - a lot-specific certificate of analysis is published
+    biosafety: BSL-1 (assumed)
+    made_in_house: false
+    vendor: New England Biolabs
+    cat: C2527H
+    pack: 20
+    pack_unit: vials of 0.05 mL
+    storage: -80C
+    shelf_life: see vial dating
+    lead_time: stock
+    stocked: true
+    status: confirmed
+    source: https://www.neb.com/en/products/c2527-bl21de3-competent-e-coli
+    checked: 2026-12-01
+    note: >-
+      ORDERED AGAINST A DATE, NOT A STOCK LEVEL. NEB's protocol states that
+      warming above -80 C reduces efficiency EVEN IF THE CELLS DO NOT THAW,
+      and -20 C storage costs orders of magnitude. The coldest position on
+      this system is the 4 C SteriStore, so these are delivered cold on the
+      day, staged, and used - they are not held on the deck. The aliquot
+      format is the order decision: C2527H is 20 x 0.05 mL and C2527I is
+      6 x 0.2 mL, and the two are not interchangeable by catalogue number.
+      NEB's protocol notes a ~2-fold efficiency loss for every 10 minutes the
+      30-minute ice incubation is shortened, which matters for a deck sequence
+      with a scheduler in it.
+
+  - id: competent-cells-42
+    name: Chemically competent E. coli for the pooled library
+    category: biological
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: uL, basis: per transformation, note: "stated - chemically competent, as 4.14; outgrown as a pool, never plated"}
+    format: aliquoted vials
+    genotype: cloning strain, not specified
+    aliquot_volume: unspecified
+    spec: high efficiency wanted - library representation depends on it
+    cold_chain: dry ice
+    single_thaw: true
+    lot_reservable: unknown
+    biosafety: BSL-1 (assumed)
+    made_in_house: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -80C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Corrected 2026-11-23: this said electrocompetent, which contradicted the
+      on-deck heat shock. There is no electroporator in the device set and
+      heat shock does not work on electrocompetent cells, so the step was
+      right and the input was wrong. The strain is still not named, and for a
+      library build the transformation efficiency sets how much of the
+      designed diversity survives - this is the one place a cell specification
+      is a scientific parameter and not a convenience.
+
+  - id: drecbcd-extract
+    name: BL21 Rosetta 2 dRecBCD homemade S30 extract
+    category: biological
+    used_by:
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per reaction, note: "stated - the cold master mix, delivered by Bravo 96-channel head into 384"}
+    format: in-house extract
+    genotype: BL21 Rosetta 2 dRecBCD
+    aliquot_volume: unspecified
+    spec: activity to be established per batch
+    cold_chain: -80C
+    single_thaw: true
+    lot_reservable: n/a - made in house
+    biosafety: BSL-1 (assumed)
+    made_in_house: true
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -80C
+    shelf_life: ~
+    lead_time: a build, not an order
+    stocked: false
+    status: to_build
+    source: ~
+    checked: ~
+    note: >-
+      THE RECBCD DELETION IS THE POINT - it is what lets linear DNA survive,
+      so no GamS is needed in any reaction. The documented alternative is
+      commercial lysate plus GamS, which works and costs more per reaction.
+      CF2H cannot run until this exists, and _data/protocols.yml marks CF2H
+      `build` for this and two other reasons. CF2H's own note says the buffer
+      optimum must be recalibrated per extract lot, so each batch of this
+      carries a calibration cost as well as a build cost.
+
+  - id: cfps-lysate-kit
+    name: Lysate-based cell-free expression kit, two lots
+    category: biological
+    used_by:
+      - {protocol: '4.3', per_use: unknown, unit: uL, basis: per well, note: "stated - LOT IS A FACTOR IN THE DOE, NOT A CONSTANT. Two lots are a requirement"}
+      - {protocol: '4.13', per_use: unknown, unit: uL, basis: per well, note: "stated - the assembled circle goes straight into the expression reaction"}
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per reaction, note: "fallback only, with GamS, if the dRecBCD extract is not built"}
+    format: kit
+    genotype: n/a
+    aliquot_volume: unspecified
+    spec: lot-specific
+    cold_chain: -80C (assumed)
+    single_thaw: true (assumed)
+    lot_reservable: TWO DISTINCT LOTS MUST BE ORDERABLE AT ONCE
+    biosafety: BSL-1
+    made_in_house: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -80C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      THE ONLY ITEM IN THE INVENTORY WHERE TWO LOTS IS A SPECIFICATION RATHER
+      THAN AN ACCIDENT. 4.3 treats lysate lot as a factor in its design
+      matrix, so an order that arrives as one lot cannot run the experiment.
+      Whether a vendor will knowingly ship two distinct lots on one order is
+      the question to put to them, and nobody has. No kit is named.
+
+  - id: pure-system
+    name: PURE reconstituted cell-free system
+    category: biological
+    used_by:
+      - {protocol: '4.3', per_use: unknown, unit: uL, basis: per well, note: "stated - the alternative to lysate; linear template needs no GamS in PURE"}
+      - {protocol: '4.13', per_use: unknown, unit: uL, basis: per well, note: "stated - either expression route"}
+    format: kit
+    genotype: n/a
+    aliquot_volume: unspecified
+    spec: defined composition rather than lot-variable
+    cold_chain: -80C (assumed)
+    single_thaw: true (assumed)
+    lot_reservable: less relevant - reconstituted systems are defined
+    biosafety: BSL-1
+    made_in_house: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -80C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The reason to carry both routes is that PURE needs no GamS on linear
+      template, where lysate does. That is a reagent saving and a
+      simplification, against a higher per-reaction cost. No kit named.
+
+
+# ---------------------------------------------------------------------------
+# 11. nucleic_acid
+# ---------------------------------------------------------------------------
+# Everything here is made to order: stocked is always false and lead_time is
+# the number that matters.
+
+nucleic_acids:
+
+  - id: gene-fragments
+    name: Gene fragments, linear dsDNA
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.1', per_use: 1, unit: fragment, basis: per design, note: "stated - 384 per plate, delivered plated"}
+      - {protocol: '4.13', per_use: 1, unit: fragment, basis: per design, note: "stated - with Golden Gate handles designed in at order time"}
+      - {protocol: CF2H, per_use: 1, unit: fragment, basis: per design, note: "stated - CI-fusion fragments PCR-amplified from eBlocks"}
+    format: plated
+    length_range: ~300 bp to 1.5 kb
+    delivery_format: plated, one design per well
+    yield: eBlocks resuspend at 10 ng/uL, Twist fragments at 0.5 ng/uL
+    turnaround: unknown
+    design_constraint: Golden Gate handles must be designed in at order time for 4.13
+    vendor: IDT (eBlocks) or Twist Bioscience (Gene Fragments)
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: years dried (assumed)
+    lead_time: order-to-delivery, not stock
+    stocked: false
+    status: unverified
+    source: ~
+    checked: ~
+    note: >-
+      Both vendors are named in _data/protocols.yml; neither catalogue page
+      was looked up, because these are configured orders rather than
+      catalogue lines and a part number would be misleading. The twenty-fold
+      concentration difference between the two vendors is exactly what 4.1's
+      fixed-mass Echo normalisation erases, so either vendor works and mixing
+      them within a plate is fine. THE ROUND CANNOT START BEFORE THE ORDER
+      ARRIVES - this is the item lead time governs.
+
+  - id: oligo-pool
+    name: Oligo pool
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.2', per_use: 1, unit: pool, basis: per library, note: "stated - one pool per run"}
+    format: tube
+    length_range: 20-350 nt
+    delivery_format: pooled
+    yield: unspecified
+    turnaround: unknown
+    design_constraint: >-
+      coding budget ~75 aa; subpool adapters split one order into several
+      libraries, and the overhang set comes from NEBridge GetSet
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: order-to-delivery, not stock
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The subpool adapter design is what turns one order into several
+      libraries, and it is fixed at order time - get it wrong and the remedy
+      is a reorder and a round's delay, not a bench fix.
+
+  - id: subpool-primers
+    name: Subpool retrieval primers
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: primer pair, basis: per subpool, note: "a subpool PCR is specified; the primers are not named"}
+    format: tube
+    length_range: unspecified
+    delivery_format: unspecified
+    yield: unspecified
+    turnaround: unknown
+    design_constraint: must match the subpool adapters chosen above
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: order-to-delivery, not stock
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Determined entirely by the adapter design on the pool order, so these
+      two rows have to be ordered as one decision even though they are two
+      purchase lines.
+
+  - id: linearised-backbone
+    name: Linearised backbone, low copy, Kan
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.2', per_use: unknown, unit: ng, basis: per reaction, note: "stated - low copy, Kan because ampicillin satellites over a long unattended outgrowth"}
+    format: tube
+    length_range: n/a
+    delivery_format: linearised
+    yield: unspecified
+    turnaround: unknown
+    design_constraint: Type IIS sites compatible with the GetSet overhang set
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Low copy and Kan are both stated and both are consequences of the
+      overnight unattended outgrowth rather than cloning preferences.
+
+  - id: circularising-cfps-vector
+    name: Circularising CFPS vector
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.13', per_use: unknown, unit: ng, basis: per reaction, note: "stated - normalised against insert by mass on the Echo, so the molar ratio is held"}
+    format: tube
+    length_range: n/a
+    delivery_format: unspecified
+    yield: unspecified
+    turnaround: unknown
+    design_constraint: >-
+      closes on itself in the Golden Gate; carries an FP fusion, a protease
+      site and an affinity tag. pALiCE01-derived in the source paper
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The piece that makes 4.13 work without cells at all - no transformation,
+      no colony, no miniprep. pALiCE01-derived is a description of the source
+      paper's vector, not a catalogue item, so this is a build or a licence
+      question rather than an order. From reference/fida-pipeline.md.
+
+  - id: pet29b
+    name: Expression plasmid, pET29b backbone
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.4', per_use: unknown, unit: ng, basis: per well, note: "stated - Kan, because this incubates unattended overnight"}
+    format: tube
+    length_range: n/a
+    delivery_format: unspecified
+    yield: unspecified
+    turnaround: unknown
+    design_constraint: T7 promoter, to match the standing cassette
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      One of the five backbones in reference/constructs.md. The T7 promoter in
+      the standing cassette is chosen so one promoter serves lysate CFPS, PURE
+      and BL21(DE3) alike, which is why this and the CFPS routes can share a
+      construct.
+
+  - id: template-dna-43
+    name: Template DNA, linear dsDNA and plasmid
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.3', per_use: unknown, unit: ng, basis: per well, note: "stated - TEMPLATE FORM IS A FACTOR IN THE DESIGN MATRIX, so both forms are required"}
+    format: plated
+    length_range: as the design requires
+    delivery_format: from 4.1's template plate, or plasmid
+    yield: normalised by 4.1
+    turnaround: n/a - produced upstream
+    design_constraint: linear needs GamS in lysate, nothing in PURE
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient on the deck (AmbiStore)
+    shelf_life: ~
+    lead_time: n/a
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Not an order so much as a requirement on the upstream protocols: 4.3
+      cannot run its full design matrix unless both a linear and a plasmid
+      form of the same construct exist, and only 4.1 and 4.13 produce them.
+
+  - id: assembled-dna-414
+    name: Assembled DNA - Golden Gate product or plasmid
+    category: nucleic_acid
+    used_by:
+      - {protocol: '4.14', per_use: unknown, unit: ng, basis: per well, note: "stated - held at 4 C in SteriStore #1, dispensed acoustically onto a cold plate"}
+    format: plated
+    length_range: n/a
+    delivery_format: produced upstream by 4.2 or 4.13
+    yield: n/a
+    turnaround: n/a
+    design_constraint: supports pET21b/29b/22b/28a and pSB4k5
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: 4C
+    shelf_life: ~
+    lead_time: n/a
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Produced on the system rather than ordered. Listed because it occupies a
+      4 C SteriStore position during the run and that is a footprint cost.
+
+  - id: reporter-plasmid-cf2h
+    name: pRM/OR3* sfGFP reporter plasmid
+    category: nucleic_acid
+    used_by:
+      - {protocol: CF2H, per_use: 5, unit: nM, basis: final in reaction, note: "stated - low copy. A HIGH-COPY REPORTER TITRATES CI"}
+    format: tube
+    length_range: n/a
+    delivery_format: n/a
+    yield: n/a
+    turnaround: a build, not an order
+    design_constraint: must be low copy
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: -20C
+    shelf_life: ~
+    lead_time: a build
+    stocked: false
+    status: to_build
+    source: ~
+    checked: ~
+    note: >-
+      One of CF2H's three offline builds. Does not exist yet.
+
+  - id: ci-cassette-cf2h
+    name: CI(1-92) + GGSx5 cassette
+    category: nucleic_acid
+    used_by:
+      - {protocol: CF2H, per_use: 50, unit: nM, basis: final in reaction, note: "stated - CI-fusion fragments normalised to 50 nM, PCR-amplified and gel-checked"}
+    format: eBlock
+    length_range: ~700 bp with a 200 bp insert
+    delivery_format: one eBlock
+    yield: n/a
+    turnaround: unknown
+    design_constraint: >-
+      CI(1-76) does not work and the GGSx5 linker is not optional
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient
+    shelf_life: ~
+    lead_time: order-to-delivery
+    stocked: false
+    status: to_build
+    source: ~
+    checked: ~
+    note: >-
+      The second of CF2H's three builds. Ordered as one eBlock, so the lead
+      time is a fragment lead time rather than a cloning project - but the
+      design is fixed and getting the CI boundary or the linker wrong gives a
+      screen that does not work rather than one that works worse.
+
+
+# ---------------------------------------------------------------------------
+# 12. protein_reagent
+# ---------------------------------------------------------------------------
+# Most of these are builds with a design cost rather than catalogue lines.
+
+protein_reagents:
+
+  - id: designed-protein
+    name: Designed protein, purified
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "purified for HTRF/Alpha/FP; CRUDE CELL-FREE IS ENOUGH FOR NANOBIT"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.9', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.10', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.12', per_use: unknown, unit: uL, basis: per well, note: "same"}
+    tag: Twin-Strep and split-GFP11, per the standing cassette
+    origin: in_house
+    conc_required: unspecified
+    freeze_thaw: aliquot and do not re-freeze (assumed)
+    exists: produced by 4.3/4.4 then 4.5
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: 4C in SteriStore, or frozen off-deck
+    shelf_life: ~
+    lead_time: n/a
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Not ordered. Listed because "all four formats need protein in hand" is
+      4.7's own stated blocker, and NanoBiT is the one route out of it - it
+      reads straight out of crude cell-free with no purification, which skips
+      4.5 entirely and with it the most expensive hour on the system.
+
+  - id: target-protein
+    name: Target protein, tagged to match the donor
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.7', per_use: unknown, unit: uL, basis: per well, note: "stated - tagged to match the donor antibody"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.9', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.10', per_use: unknown, unit: uL, basis: per well, note: "same"}
+      - {protocol: '4.12', per_use: unknown, unit: uL, basis: per well, note: "same"}
+    tag: must match the donor antibody - see htrf-tb-anti-6his
+    origin: unspecified
+    conc_required: unspecified
+    freeze_thaw: aliquot and do not re-freeze (assumed)
+    exists: per campaign
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The tag is fixed at construct-design time, before any protein exists,
+      and it must match whichever donor antibody is bought. This is the
+      backwards dependency that runs from the assay to the gene order.
+
+  - id: crystallography-protein
+    name: Purified protein at >=10 mg/mL
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.11', per_use: unknown, unit: uL, basis: per tray, note: "stated - from offline expression. Mag beads cannot reach this"}
+    tag: n/a
+    origin: offline expression, off this system
+    conc_required: ">=10 mg/mL, milligram scale"
+    freeze_thaw: aliquot and do not re-freeze (assumed)
+    exists: not from this facility
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4.11 SCREENS crystallisation protein, it does not make it. Bead
+      purification reaches micrograms and the gap is not close. Where
+      milligram-scale protein comes from is a facility question rather than a
+      purchasing one, and this inventory cannot answer it.
+
+  - id: biotinylated-target
+    name: Biotinylated target protein
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: 150, unit: nM, basis: final in reaction, note: "stated - format 3 only, pre-mixed 1:1 with streptavidin"}
+    tag: biotin
+    origin: unspecified
+    conc_required: 150 nM final
+    freeze_thaw: aliquot and do not re-freeze (assumed)
+    exists: per campaign
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Format 3 only. Note the collision with Buffer BXT: biotin elution off
+      the Strep beads in 4.5 poisons any downstream streptavidin step, so a
+      construct that goes through 4.5 on a Strep tag cannot then be used in
+      CF2H format 3 without a buffer exchange.
+
+  - id: streptavidin
+    name: Streptavidin
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: 150, unit: nM, basis: pre-mixed 1:1 with the target, note: "stated - format 3 only"}
+    tag: n/a
+    origin: vendor
+    conc_required: 1:1 with the biotinylated target at 150 nM
+    freeze_thaw: unknown
+    exists: catalogue item
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: true
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      An ordinary catalogue protein and the one item in this category that
+      genuinely is a purchase. No vendor named.
+
+  - id: multimerisation-domain
+    name: Multimerisation-domain fusion
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: 1, unit: construct, basis: per design, note: "format 2 only. A GCN4 HOMODIMER GAVE NOTHING: valency above two is the requirement"}
+    tag: n/a
+    origin: in_house
+    conc_required: n/a
+    freeze_thaw: n/a
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: n/a
+    shelf_life: ~
+    lead_time: a build
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      p53 tetramerisation domain or a hexameric coiled-coil. The recorded
+      negative result - a GCN4 homodimer gave nothing - is the useful part:
+      this is a design constraint with evidence behind it, not a preference.
+
+  - id: counter-target
+    name: Counter-target homolog
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.8', per_use: 1, unit: column, basis: per plate, note: "stated - Mac1 against MD1 in the worked example"}
+    tag: as the format requires
+    origin: unspecified
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: per campaign
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      One of 4.8's three control columns, and the weakest of them: a homolog
+      alone cannot tell you a binder found the wrong face.
+
+  - id: hotspot-mutant
+    name: Hotspot point-mutant of the designed target
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.8', per_use: 1, unit: column, basis: per plate, note: "stated - one extra construct per target"}
+    tag: as the format requires
+    origin: in_house
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: false - one extra construct per target
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: a construct order plus an expression run
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      THE ONLY ONE OF 4.8'S THREE CONTROLS THAT CATCHES A WRONG-FACE BINDER.
+      One extra construct per target, which means one extra gene fragment on
+      the order and one extra well in every expression plate - cheap, and the
+      cheapest insurance in the whole binding line.
+
+  - id: non-binder-control
+    name: Non-binder control design
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.8', per_use: 1, unit: column, basis: per plate, note: "stated - a design against an unrelated target, carried on the same plate"}
+    tag: as the format requires
+    origin: in_house - carried over from another campaign
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: true, if another campaign has run
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: none if a previous campaign supplies it
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Free once more than one campaign exists, and unavailable for the first
+      one. Worth noting as a first-campaign gap rather than a standing cost.
+
+  - id: decoy-designs
+    name: Decoy designs
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: "4-6", unit: design, basis: per plate, note: "stated - the only on-plate evidence the screen is specific. ANY DECOY ABOVE THRESHOLD INVALIDATES THE PLATE"}
+    tag: n/a
+    origin: in_house
+    conc_required: as the designs
+    freeze_thaw: n/a
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: n/a
+    shelf_life: ~
+    lead_time: a fragment order
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      4-6 wells per plate, and the plate is void without them. This is a fixed
+      overhead on every CF2H run rather than a one-off.
+
+  - id: alanine-mutants
+    name: Single-alanine interface mutants
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: "4-6", unit: mutant, basis: per hit, note: "stated - gate D6. Dactivation against wild-type tracked DDG by SPR in the published work"}
+      - {protocol: '4.8', per_use: "4-6", unit: mutant, basis: per hit, note: "inferred by analogy with CF2H's D6"}
+    tag: n/a
+    origin: in_house
+    conc_required: as the designs
+    freeze_thaw: n/a
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: n/a
+    shelf_life: ~
+    lead_time: a fragment order per hit
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Scales with HITS, not with designs, which makes it the one build item
+      whose cost is unknown until the screen has run. 4-6 fragments per hit.
+
+  - id: known-binder-pair
+    name: Known binder pair, with and without target
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: 1, unit: pair, basis: per plate, note: "stated - the positive PPI control"}
+    tag: n/a
+    origin: in_house or vendor
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Needed before the first CF2H plate, because without it a plate of
+      nothing and a plate that failed look the same.
+
+  - id: positive-control-construct
+    name: Positive-control expression construct
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.3', per_use: 8, unit: well, basis: per plate, note: "stated - 8 wells on every plate, carried forever, so plate-to-plate drift stays visible"}
+    tag: as the standing cassette
+    origin: in_house
+    conc_required: n/a
+    freeze_thaw: n/a
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient on the deck
+    shelf_life: ~
+    lead_time: a construct build
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      A fixed 8 wells of every 4.3 plate, forever. Built once, consumed as
+      template. The "carried forever" is the point: it is what makes an
+      expression number from March comparable to one from November.
+
+  - id: monomer-control
+    name: Monomer control protein
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.6', per_use: unknown, unit: well, basis: per plate, note: "stated - the aggregation flag is a polarisation rise AGAINST this control"}
+    tag: n/a
+    origin: in_house
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: false
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      Without it 4.6's aggregation question has no answer - the readout is a
+      comparison, not an absolute.
+
+  - id: titrant-competitor
+    name: Competitor or titrant
+    category: protein_reagent
+    used_by:
+      - {protocol: '4.8', per_use: 1, unit: source plate, basis: per run, note: "stated - a competitor titration where an IC50 is wanted"}
+      - {protocol: '4.9', per_use: 1, unit: source plate, basis: per run, note: "stated - one titrant source plate; the whole series is built acoustically"}
+    tag: n/a
+    origin: unspecified
+    conc_required: high enough to build a full series from one source
+    freeze_thaw: unknown
+    exists: per campaign
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: false
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      One source plate feeds the whole series because the Echo builds the
+      dilution in the destination - no serial step, no tip-to-tip carryover,
+      and non-linear spacing where the interesting part of the curve is. The
+      consumption is therefore one concentrated stock, not a dilution series.
+
+  - id: known-site-ligand
+    name: Known site ligand for the orthogonal site test
+    category: protein_reagent
+    used_by:
+      - {protocol: CF2H, per_use: unknown, unit: uL, basis: per well, note: "stated - only displaces a binder it substantially out-competes"}
+      - {protocol: '4.8', per_use: unknown, unit: uL, basis: per well, note: "inferred by analogy"}
+    tag: n/a
+    origin: unspecified
+    conc_required: unspecified
+    freeze_thaw: unknown
+    exists: per target
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: unknown
+    shelf_life: ~
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      CHECK THE AFFINITY GAP FIRST. A site ligand only displaces a binder it
+      substantially out-competes, so a negative result here can mean the
+      binder is at the right site or that the ligand is too weak - and those
+      are not distinguishable after the fact.
+
+
+# ---------------------------------------------------------------------------
+# 13. library
+# ---------------------------------------------------------------------------
+# Bought once, spent in freeze-thaw cycles. Both items are gated on the Echo
+# 6XX: the 525 cannot transfer DMSO or address 1536.
+
+libraries:
+
+  - id: compound-library
+    name: Compound library plates in DMSO
+    category: library
+    used_by:
+      - {protocol: '4.12', per_use: 1, unit: source plate, basis: per run, note: "stated - returns to ambient storage between runs"}
+      - {protocol: '4.11', per_use: 1, unit: source plate, basis: per run, note: "stated - fragment stocks in DMSO for co-crystallisation and soaking"}
+    members: unspecified - no library is named
+    plate_format: 384 or 1536 source
+    solvent: DMSO
+    reformat_required: unknown - depends on the delivered format
+    freeze_thaw_budget: not recorded anywhere
+    reusable: true
+    one_time: true
+    vendor: ~
+    cat: ~
+    pack: ~
+    storage: ambient in the AmbiStore between runs
+    shelf_life: measured in freeze-thaw cycles, not in time
+    lead_time: unknown
+    stocked: unknown
+    status: gap
+    source: ~
+    checked: ~
+    note: >-
+      The purchase that looks like equipment - a multi-year asset with a
+      storage footprint and no consumption rate, which probably belongs in the
+      internal repo's cost model rather than in a reagent inventory. Two
+      things have to settle before it can be ordered. THE ECHO 6XX, because
+      the 525 cannot transfer DMSO at all. And WHICH LIBRARY, because a
+      commercial library can contain scheduled compounds and that turns into a
+      registration question the moment one is chosen - the only place in this
+      whole inventory where a controlled-substance record could arise.
+
+  - id: crystallisation-screens
+    name: Commercial sparse-matrix crystallisation screens
+    category: library
+    used_by:
+      - {protocol: '4.11', per_use: unknown, unit: block, basis: per tray set, note: "stated - standard kits loaded as Echo source plates"}
+    members: 96 conditions per screen
+    plate_format: 1 mL 96-well deep-well block
+    solvent: aqueous
+    reformat_required: one step from a deep-well block to an Echo source plate
+    freeze_thaw_budget: n/a - stored at ambient or 4 C
+    reusable: true
+    one_time: true
+    vendor: Hampton Research
+    cat: HR2-134
+    pack: 96
+    pack_unit: conditions, 1 mL each, in a deep-well block
+    storage: ambient
+    shelf_life: not stated
+    lead_time: unknown
+    stocked: true
+    status: confirmed
+    source: https://www.fishersci.com/shop/products/index-ht-1ml/500822
+    checked: 2026-12-01
+    note: >-
+      HR2-134 is Index HT. JCSG Plus HT is HR2-150, also a 1 mL deep-well
+      block, and Wizard Screen HT is HR2-463. BUY HT BLOCK FORMATS, NOT TUBE
+      KITS - a block is one reformatting step from an Echo source plate
+      against a vial-by-vial transfer. Note that HR2-110, which is the number
+      usually quoted for Crystal Screen, was searched on 2026-12-01 and no
+      listing confirming a deep-well block format was found, so it is not
+      recorded here.
+
+
+# ---------------------------------------------------------------------------
+# 14. software and design tools
+# ---------------------------------------------------------------------------
+# One entry, kept because reference/protocols/99-inventory.md has it and it is
+# a real dependency on an order.
+
+tools:
+
+  - id: nebridge-getset
+    name: NEBridge GetSet overhang-set selection
+    category: tool
+    used_by:
+      - {protocol: '4.2', per_use: 1, unit: run, basis: per library design, note: "stated - the overhang set comes from GetSet, NOT FROM INTUITION"}
+    vendor: New England Biolabs
+    cat: ~
+    pack: ~
+    storage: n/a
+    shelf_life: n/a
+    lead_time: n/a
+    stocked: n/a
+    status: unverified
+    source: ~
+    checked: ~
+    note: >-
+      Free web tool rather than a purchase, but it is a hard dependency on the
+      oligo pool order - the overhang set is fixed at order time and a bad set
+      is a reorder, not a bench fix. Listed so that the dependency is visible
+      next to the item it constrains.
