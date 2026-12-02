@@ -128,17 +128,6 @@
   /* ---- section furniture ---- */
   section.band{margin-top:56px;scroll-margin-top:12px}
   section.band h2{font-size:21px;font-weight:600;margin:0 0 18px;letter-spacing:-.015em}
-  /* Three ways off this page, as three buttons on one row. They used to be
-     two accent links in a sentence-sized row with the Jekyll back-link under
-     them in a third style - same job, three appearances. auto-fit keeps them
-     one width on a desktop and stacks them on a phone. */
-  .ways{margin:26px 0 0;display:grid;gap:10px;
-        grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
-  .ways a{display:flex;align-items:center;justify-content:center;text-align:center;
-        min-height:46px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;
-        background:var(--surface);color:var(--ink);font-size:13px;text-decoration:none}
-  .ways a:hover{border-color:var(--accent);color:var(--accent)}
-  .ways a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* ---- project styles ---- */
   .progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px}
@@ -261,7 +250,11 @@
     </details>
   </section>
 
-  <!-- Two paragraphs and two ways in. The What/Count table and the
+  <!-- Two paragraphs, and no way on. The three buttons that sat at the
+       foot of this section came off 2026-12-02: the tab bar at the top of
+       every page already carries Protocols and Instruments, so a button to
+       each at the bottom of the landing page was a second navigation for the
+       same four places. The What/Count table and the
        four-stage loop that used to sit between them came off on 2026-12-01:
        the counts are on the pages the links go to, next to the things they
        count, and the loop was the third diagram of a chain on one page -
@@ -269,11 +262,6 @@
   <section class="band" id="system">
     <h2>The system blueprint</h2>
     <div class="heads" id="heads"></div>
-    <div class="ways">
-      <a href="blueprint.html">Every cart drawn</a>
-      <a href="workflows.html">Every protocol drawn</a>
-      <a href="https://sofibali.github.io/protein-design-foundry/">Capabilities, projects and inventory</a>
-    </div>
   </section>
 </main>
   <div class="foot" id="foot"></div>
@@ -304,7 +292,7 @@ window.FOUNDRY = {
  },
  "proof": {
   "title": "Example projects",
-  "also": "Also on the list",
+  "also": "Future capabilities",
   "lede": "One project per campaign style, each one a claim the build has to survive.",
   "items": [
    {

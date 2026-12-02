@@ -203,6 +203,10 @@
   /* The three ways out of the planner. A chain somebody built here is worth
      something to them only if it leaves the page, and none of the three
      sends anything to us - that is the point of saying so on the row. */
+  .addwrap{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .addwrap select{font:inherit;font-size:12.5px;padding:6px 9px;min-height:32px;
+        max-width:100%;border:1px solid var(--rule);border-radius:7px;
+        background:var(--surface);color:var(--ink)}
   .takeaway{margin:18px 0 0;padding-top:13px;border-top:1px solid var(--rule);
             display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .tkl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);
@@ -494,6 +498,13 @@
     <section class="plan">
       <div class="lede" id="plan-lede"></div>
       <div class="routes" id="routes"></div>
+      <!-- One add control, here, rather than a "+ Add" on all fifteen cards
+           above. The list is something people read; fifteen buttons down the
+           side of it made it something to operate. -->
+      <div class="addwrap">
+        <select id="addsel" aria-label="A protocol to add to the chain"></select>
+        <button type="button" class="tkb" id="addbtn">Add to chain</button>
+      </div>
       <div class="chain-edit" id="chain-edit"></div>
       <div class="cascade" id="cascade"></div>
       <details class="deckcost"><summary>Deck cost</summary>
@@ -3838,7 +3849,6 @@ window.PROTOCOLS = {
             <span class="sb">${esc(w.sub)}</span></span>
           <span class="when">${esc(w.time)}</span>
         </button>
-        <button class="rt" data-add="${esc(w.id)}">+ Add</button>
         <span class="chev" aria-hidden="true"></span>
       </div>
       <div class="bd" id="${bid}" hidden>
@@ -4202,17 +4212,17 @@ window.PROTOCOLS = {
     document.querySelectorAll('.rt').forEach(x => x.classList.remove('on'));
     draw();
   });
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-add]'); if (!a) return;
-    const hit = plan.find(s => s.id === a.dataset.add);
-    hit ? hit.n++ : plan.push({ id: a.dataset.add, n: 1 });
+  document.getElementById('addsel').innerHTML = WF.map(w =>
+    `<option value="${esc(w.id)}">${esc(w.id)} \u00b7 ${esc(w.name)}</option>`).join('');
+
+  document.getElementById('addbtn').addEventListener('click', () => {
+    const id = document.getElementById('addsel').value;
+    if (!BY[id]) return;
+    const hit = plan.find(s => s.id === id);
+    hit ? hit.n++ : plan.push({ id: id, n: 1 });
     routeId = null;
     document.querySelectorAll('.rt').forEach(x => x.classList.remove('on'));
     draw();
-    // The planner is shut by default, so Add has to open the thing it feeds -
-    // otherwise the button is a click with nothing on screen to show for it.
-    document.getElementById('plandet').open = true;
-    document.querySelector('.plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   // A project style on the landing page links here with its route in the hash,
   // so arriving from one lands on that campaign rather than on the default.

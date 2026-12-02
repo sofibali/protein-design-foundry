@@ -73,10 +73,13 @@ what:
 # `also: true` puts an item behind a shut disclosure under the grid instead
 # of in it. Crystallography is there because it is the one project here that
 # the installed machine cannot run: it waits on the phase 2 carts, and a row
-# of four that mixes it with three that can run says the opposite.
+# of four that mixes it with three that can run says the opposite. The
+# disclosure is labelled "Future capabilities" (2026-12-02) rather than "Also
+# on the list", which read as an afterthought - what is actually behind it is
+# work the system takes on once the phase 2 hardware is in.
 proof:
   title: Example projects
-  also: Also on the list
+  also: Future capabilities
   lede: >-
     One project per campaign style, each one a claim the build has to
     survive.
@@ -402,6 +405,14 @@ fit:
           - A disordered region at the site of interest
           - A target with no close structural precedent to design from
 
+# NOT ON ANY PAGE since 2026-12-02. Kept, not deleted: the advice in each
+# `do:` is real and is not written down anywhere else, and the formal version
+# in gates.yml D0 is a decision the foundry makes rather than advice to a
+# proposer. It came off the proposal page because that page already asks all
+# four of these as form fields, so 349 words at the foot of it were a second
+# copy of its own questions. If it ever goes back, it goes back next to the
+# fields, as four "what if I do not have this" disclosures - not as a block.
+#
 # How to shape a binder question so it can be screened here. NOT a gate and
 # NOT scored - these moved off the landing page on 2026-11-20 because they
 # were being read as entry requirements when what they actually are is the

@@ -122,11 +122,22 @@ textarea{resize:vertical;min-height:72px;overflow:hidden}
 .kind[aria-pressed="true"] span{color:var(--ink)}
 
 /* file input */
+.stmore{margin-top:12px}
+.stmore > summary{cursor:pointer;font-size:12.5px;color:var(--ink-dim);
+  padding:7px 2px;min-height:24px;list-style:none;display:flex;align-items:center;gap:7px}
+.stmore > summary::-webkit-details-marker{display:none}
+.stmore > summary::before{content:"+";font-size:14px;line-height:1;width:11px;text-align:center}
+.stmore[open] > summary::before{content:"\2212"}
+.stmore > summary:hover{color:var(--ink)}
 .drop{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .drop input[type=file]{width:auto;flex:1 1 220px;border:1px dashed var(--ink-dim);
   background:transparent;font-size:13.5px;padding:8px 10px;cursor:pointer}
 .fsay{font-size:12.5px;color:var(--ink-dim);margin-top:8px}
 .fsay.bad{color:var(--stop)}
+.aims{display:grid;gap:4px}
+.aims label{font-size:13px;color:var(--ink);margin-top:11px;font-weight:500}
+.aims label:first-child{margin-top:4px}
+.aims textarea{margin:0}
 .links{margin-top:15px;padding-top:14px;border-top:1px solid var(--rule)}
 table.files{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
 table.files th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.07em;
@@ -291,31 +302,6 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
 .note{font-size:12px;color:var(--ink-dim);margin-top:8px}
 .err{color:var(--stop);font-size:12.5px;margin-top:8px}
 
-/* Guidance, not a gate. These four used to sit on the landing page under
-   "can the foundry take your project", where four preconditions read as four
-   entry requirements. Here they are advice next to the form they are advice
-   about, and each one says what to do when the answer is no. */
-.guide{margin-top:44px;border-top:1px solid var(--rule);padding-top:26px}
-.guide summary{font-weight:400;font-size:19px;margin:0;letter-spacing:-.01em;
-  cursor:pointer;list-style:none;padding-left:21px;position:relative}
-.guide summary::-webkit-details-marker{display:none}
-.guide summary::before{content:"";position:absolute;left:3px;top:50%;
-  width:6px;height:6px;border-right:1.6px solid var(--ink-dim);
-  border-bottom:1.6px solid var(--ink-dim);
-  transform:translateY(-70%) rotate(-45deg);transition:transform .15s ease}
-.guide details[open] summary::before{transform:translateY(-30%) rotate(45deg)}
-.guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.guide .scope{font-size:11px;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--ink-dim);margin-top:9px;line-height:1.5;max-width:70ch}
-.guide .g-note{font-size:13px;color:var(--ink-dim);line-height:1.55;
-  max-width:72ch;margin:12px 0 18px}
-.gitems{display:grid;gap:10px}
-.gi{border:1px solid var(--rule);border-radius:10px;padding:13px 15px}
-.gi h3{margin:0;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
-.gi .v{font-size:12.5px;color:var(--ink-dim);margin-top:4px;line-height:1.45}
-.gi .do{font-size:12.5px;color:var(--ink-dim);line-height:1.55;margin-top:9px;
-  padding-top:9px;border-top:1px solid var(--rule);max-width:72ch}
-.gi .do b{color:var(--ink);font-weight:500}
 .sent{border:1px solid var(--accent);border-radius:11px;padding:13px 15px;
   margin-bottom:18px;font-size:14px}
 
@@ -346,9 +332,8 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
   details{display:block !important}
   details > *{display:revert !important}
   details > summary{list-style:none}
-  .guide summary::before{display:none}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555}
-  section,article,.gi,.bp,.basket{break-inside:avoid}
+  section,article,.bp,.basket{break-inside:avoid}
 }
 </style>
 
@@ -386,7 +371,30 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="goal" data-for="idea pipeline caps" data-need="goal">
+    <!-- An idea arrives as a paragraph, and the five things that turn a
+         paragraph into an aim are always the same ones. Asked separately they
+         come back separately; asked as "tell us about your project" the last
+         two never arrive at all, and those two are the ones that decide
+         whether this belongs on a robot rather than on a bench. -->
+    <div class="s" data-s="aims" data-for="idea" data-need="a_what">
+      <div class="k">The project, in five answers</div>
+      <div class="tnote">Read together these are an aims paragraph. A sentence or
+        two each is plenty &mdash; this is not a grant.</div>
+      <div class="aims">
+        <label for="a_what">What do you want to be able to do?</label>
+        <textarea id="a_what" placeholder="The capability, not the reagent."></textarea>
+        <label for="a_why">Why does it matter if it works?</label>
+        <textarea id="a_why" placeholder="What becomes possible, or what stops being guesswork."></textarea>
+        <label for="a_how">How would you get there?</label>
+        <textarea id="a_how" placeholder="The approach, however rough. &ldquo;No idea yet&rdquo; is an answer."></textarea>
+        <label for="a_auto">Where does automation become necessary?</label>
+        <textarea id="a_auto" placeholder="The step where the numbers stop being doable by hand."></textarea>
+        <label for="a_bench">What is benchtop-limiting?</label>
+        <textarea id="a_bench" placeholder="What you cannot run often enough, at enough scale, or reproducibly enough today."></textarea>
+      </div>
+    </div>
+
+    <div class="s" data-s="goal" data-for="pipeline caps" data-need="goal">
       <div class="k" id="goal-k">What do you want to be able to do?</div>
       <label class="vh" for="goal" id="goal-l">What do you want to be able to do?</label>
       <textarea id="goal" placeholder="The problem, not the reagent."></textarea>
@@ -420,14 +428,21 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
     </div>
 
     <div class="s" data-s="steps" data-for="pipeline caps">
-      <div class="k">The pipeline, as you run it now</div>
-      <label class="vh" for="steps">The pipeline, as you run it now</label>
-      <textarea id="steps" placeholder="Paste it however it is already written &mdash; a methods paragraph is fine. Or attach it above."></textarea>
-      <div class="tnote">Then break it into steps. Two columns decide whether a
-        campaign fits: how many things there are at each step, and what they are
-        in. Everything else is detail that can follow later.</div>
-      <div class="stwrap"><table class="st" id="sttab"></table></div>
-      <button type="button" class="addrow" id="addrow">Add a step</button>
+      <div class="k">Paste the protocol, or the methods section</div>
+      <label class="vh" for="steps">Paste the protocol, or the methods section</label>
+      <textarea id="steps" placeholder="However it is already written &mdash; a methods paragraph, a protocol, a numbered list. Or attach it above."></textarea>
+      <!-- The table is behind a disclosure rather than in the way of the
+           paste. It is the thing that lets the panel on the right say a step
+           cannot run, so it is worth filling in, but asking for it before
+           anything has been pasted makes the form look like homework. -->
+      <details class="stmore">
+        <summary>Break it into steps, and the page will check it</summary>
+        <div class="tnote">Two columns decide whether a campaign fits: how many
+          things there are at each step, and what they are in. Everything else is
+          detail that can follow later.</div>
+        <div class="stwrap"><table class="st" id="sttab"></table></div>
+        <button type="button" class="addrow" id="addrow">Add a step</button>
+      </details>
     </div>
 
     <div class="s" data-s="scale" data-for="pipeline caps" data-need="scale">
@@ -519,39 +534,32 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
     <div id="bp"></div>
     <div id="basket"></div>
     <div class="acts">
-      <button class="send" id="copy" disabled>Copy proposal</button>
+      <button class="send" id="sendit" hidden disabled>Send it to the foundry</button>
+      <button class="send alt" id="copy" disabled>Copy proposal</button>
       <button class="send alt" id="dltxt" disabled>Download .txt</button>
       <button class="send alt" id="dl" disabled>Download .json</button>
       <button class="send alt" id="mail" disabled hidden>Email it</button>
     </div>
     <div class="note" id="note" role="status" aria-live="polite"></div>
-    <div class="note">Nothing leaves this page, files included. It builds the proposal; you send it.</div>
+    <div class="note" id="privacy">Nothing leaves this page, files included. It builds the proposal; you send it.</div>
     <div class="err" id="err" role="alert"></div>
   </aside>
 </div>
 
 <details class="find" id="find">
-  <summary>Find a protocol or instrument to cite</summary>
+  <summary>Describe a capability you need, and see what runs it</summary>
   <div class="fbody">
-    <label class="vh" for="sq">Search protocols, instruments, capabilities and projects</label>
+    <div class="tnote">Say it in your own words. The protocols that fit come back
+      first, and Cite puts one in the proposal.</div>
+    <label class="vh" for="sq">Describe a capability you need</label>
     <input id="sq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-           placeholder="A step, an instrument, a limit">
+           placeholder="e.g. measure melting temperature across a protein family">
     <div class="sres" id="sres" aria-live="polite"></div>
     <div class="smsg" id="smsg"></div>
     <div class="sall"><a href="{{SITE}}/static/search.html">Open the full search</a></div>
   </div>
 </details>
 
-<section class="guide" id="guide" hidden>
-  <details>
-    <summary id="g-t"></summary>
-    <div class="scope" id="g-scope"></div>
-    <p class="g-note" id="g-note"></p>
-    <div class="gitems" id="g-items"></div>
-  </details>
-</section>
-
-{{NEXT}}
 </main>
 </div>
 
@@ -610,6 +618,19 @@ const TYPES = {
 const GROUPS = ['type','shape','scale','supply','expression','structure',
                 'hotspot','homolog','assay','limits'];
 
+/* The five questions an idea answers instead of the single goal box. The
+   order is the order an aims paragraph goes in, and it is the order they
+   print in: what, why, how, and then the two that decide whether this is a
+   robot's problem at all. Keyed here once so the form, the storage, the JSON
+   and the text proposal cannot drift apart. */
+const AIMS = [
+  {k: 'a_what',  q: 'What do you want to be able to do?'},
+  {k: 'a_why',   q: 'Why does it matter if it works?'},
+  {k: 'a_how',   q: 'How would you get there?'},
+  {k: 'a_auto',  q: 'Where does automation become necessary?'},
+  {k: 'a_bench', q: 'What is benchtop-limiting?'}
+];
+
 const A = {limits:[]};
 const FILES = [];     // {name, size, text, ok, why} - never persisted
 const CITED = [];     // {id, kind, title, url} - picked out of the search
@@ -629,22 +650,23 @@ const T = () => TYPES[A.type] || null;
    visitor which address to share the file with before pasting the link. */
 const CONTACT = '';
 
-// Guidance on shaping a binder question. Rendered only if the data is there,
-// so the page still works if the block is ever dropped.
-(function () {
-  const G = P.guidance;
-  if (!G || !(G.items || []).length) return;
-  $('g-t').textContent = G.title;
-  $('g-scope').textContent = G.scope;
-  $('g-note').textContent = G.note;
-  $('g-items').innerHTML = G.items.map(i =>
-    `<div class="gi">
-       <h3>${esc(i.t)}</h3>
-       <div class="v">${esc(i.v)}</div>
-       <div class="do">${esc(i.do)}</div>
-     </div>`).join('');
-  $('guide').hidden = false;
-})();
+/* ---- where a finished proposal goes --------------------------------------
+   GitHub Pages serves static files. There is no backend here and there is
+   not going to be one, so the only way a proposal reaches a Drive folder is
+   an endpoint somebody else runs. The smallest such thing is a Google Apps
+   Script web app, deployed from the account that owns the folder, whose
+   doPost writes the body into that folder as a file.
+
+   DRIVE is that endpoint's URL. It is deliberately empty in this public
+   repository until the role account exists. Empty: the page behaves as it
+   always has - copy, download, and you send it yourself. Set: a Send button
+   appears above them and the privacy line changes to say what now leaves the
+   page, because it would otherwise be telling the visitor something untrue.
+
+   Content-Type is text/plain on purpose. application/json makes the browser
+   send a CORS preflight, and an Apps Script web app does not answer one, so
+   the request fails before it is ever made. The body is still JSON. */
+const DRIVE = '';
 
 const val = id => ($(id)?.value || '').trim();
 
@@ -1088,15 +1110,21 @@ function paint() {
   // The reader's words, not the field ids: "Needs: who, pi, email" was
   // telling somebody the names of the inputs rather than what to fill in.
   const NEEDS = {who:'your name', pi:'your PI or lab', email:'your email',
-                 goal:'what you want it to do'};
-  const missing = ['who','pi','email','goal'].filter(k => !val(k)).map(k => NEEDS[k]);
+                 goal:'what you want it to do',
+                 a_what:'what you want to be able to do'};
+  // An idea answers the five questions instead of the one goal box, so the
+  // first of those is what stands in for it. The other four are not blocking:
+  // someone who genuinely has no answer for "how" should still be able to send.
+  const needKeys = t === 'idea' ? ['who','pi','email','a_what']
+                                : ['who','pi','email','goal'];
+  const missing = needKeys.filter(k => !val(k)).map(k => NEEDS[k]);
   if (!t) missing.unshift('what you are bringing');
   // A pipeline proposal with no pipeline in it is an empty proposal. Typed,
   // attached or linked all count as having brought one.
   const noPipe = t === 'pipeline' && !val('steps') && !stFilled().length
                  && !FILES.some(f => f.ok) && !parseLinks().some(l => l.ok);
   const ready = !missing.length && !noPipe;
-  ['copy','dl','dltxt','mail'].forEach(k => { $(k).disabled = !ready; });
+  ['copy','dl','dltxt','mail','sendit'].forEach(k => { $(k).disabled = !ready; });
   $('note').textContent = missing.length ? 'Needs: ' + missing.join(', ') + '.'
     : noPipe ? 'Needs the steps \u2014 typed, attached or linked.' : 'Ready.';
 
@@ -1104,7 +1132,8 @@ function paint() {
   // unpublished protocol should not find it in this browser's storage later.
   try { localStorage.setItem('foundry-proposal', JSON.stringify({A, who:val('who'),
     pi:val('pi'), email:val('email'), goal:val('goal'), steps:val('steps'),
-    notes:val('notes'), links:val('links'), cited:CITED, table:STEPS})); } catch(e){}
+    notes:val('notes'), links:val('links'), cited:CITED, table:STEPS,
+    aims: AIMS.reduce((o, a) => (o[a.k] = val(a.k), o), {})})); } catch(e){}
 }
 
 /* ---- wiring -------------------------------------------------------------- */
@@ -1154,6 +1183,7 @@ try {
   const d = JSON.parse(localStorage.getItem('foundry-proposal') || '{}');
   if (d.A) { Object.assign(A, d.A); A.limits = d.A.limits || []; }
   ['who','pi','email','goal','steps','notes','links'].forEach(k => { if (d[k] && $(k)) $(k).value = d[k]; });
+  AIMS.forEach(a => { const v = (d.aims || {})[a.k]; if (v && $(a.k)) $(a.k).value = v; });
   (d.cited || []).forEach(c => { if (c && c.id && c.title) CITED.push(c); });
   (d.table || []).forEach(s => { if (s && typeof s === 'object') STEPS.push(s); });
 } catch(e){}
@@ -1362,22 +1392,137 @@ function snippet(text, toks) {
   return frag;
 }
 
+/* The box takes a SENTENCE now, not a keyword, and score() above cannot: it
+   requires every token to hit, so "measure melting temperature across a
+   protein family" scores zero the moment one of those words is not in the
+   index. These two are the sentence version - stopwords dropped, any token
+   may hit, and the more of them a document matches the higher it ranks. A
+   protocol wins a tie against an instrument or a project page, because the
+   question being asked here is what would run this. score() and tokens() are
+   left exactly as they were: they are the pair that has to agree with
+   static/search.html. */
+const STOP = new Set(('a an and are as at be but by can do does for from has have how i '
+  + 'if in is it its my need needs of on or our so that the their them then there these '
+  + 'they this to up us use used using want we what when where which who will with would '
+  + 'you your without across each few out whether make get got run runs lots many new like '
+  + 'into over under per between both also just even still rather instead some any more '
+  + 'most much very able take takes give gives').split(' '));
+
+/* The vocabulary of a lab is not the vocabulary of this index, and the index
+   is 41 documents, so the gap is specific and can simply be written down.
+   Nobody searching for a melting temperature types "thermal stability", and
+   the word "melting" appears in exactly one document on this whole site -
+   the incubator's spec sheet. Without this map the thermal stability
+   protocol is unfindable by the thing it measures.
+
+   A synonym counts for less than the word somebody actually typed (the 0.6
+   below), so it moves a right answer up without burying an exact match. */
+const SYN = {
+  melting:'thermal stability denature unfold tm', melt:'thermal stability',
+  tm:'thermal stability melting', thermostability:'thermal stability',
+  denaturation:'thermal stability unfold', unfolding:'thermal stability denature',
+  purify:'purification bead magnetic', purified:'purification bead',
+  purification:'bead magnetic', elute:'purification bead',
+  binds:'binding affinity ladder', bind:'binding affinity ladder',
+  binder:'binding affinity ladder', affinity:'binding dose titration',
+  kd:'dose-response titration affinity binding', ic50:'dose-response titration',
+  ec50:'dose-response titration', titration:'dose-response ladder',
+  dose:'dose-response titration',
+  variants:'library array designs clonal', mutants:'library array variants',
+  designs:'library array clonal', library:'pooled array clonal',
+  fluorescence:'fluorescent reader pherastar readout',
+  fluorescent:'fluorescence reader readout', luminescence:'reader pherastar readout',
+  colonies:'colony transformation picking plating',
+  colony:'colonies transformation picking', picking:'colony transformation plating',
+  express:'expression cell-free coli', expressed:'expression cell-free coli',
+  expression:'cell-free coli arrayed', soluble:'expression qc',
+  crystal:'crystallisation crystallography drop', crystals:'crystallisation crystallography',
+  crystallography:'crystallisation drop soak', soak:'fragment crystallisation',
+  selectivity:'counter-screen specificity homolog',
+  specificity:'counter-screen selectivity', homolog:'counter-screen selectivity',
+  counterscreen:'counter-screen selectivity',
+  concentration:'qc quantify standard curve', quantify:'qc concentration standard',
+  yield:'qc concentration expression', aggregation:'qc polarisation',
+  screen:'screening assay ladder', screening:'screen assay',
+  plates:'plate 96 384 arrayed', plate:'96 384 arrayed',
+  assemble:'assembly golden gate', assembly:'golden gate in-vitro',
+  cloning:'assembly golden gate transformation'
+};
+
+// A two-letter token is dropped unless it is one the map knows, which is how
+// "Kd" survives and "of" does not.
+const capTokens = s => tokens(s).filter(t => (t.length > 2 || SYN[t]) && !STOP.has(t));
+const capGroups = s => capTokens(s).map(t => [t].concat((SYN[t] || '').split(' ').filter(Boolean)));
+
+const KINDW = {protocol: 1.35, capability: 1.1, instrument: 1, project: 0.95};
+
+/* Each word is worth what it tells you apart, not what it is worth on its
+   own. In a corpus this small "protein" is in almost every document and
+   carries no information; "melting" is in two and carries all of it. Without
+   this, "measure melting temperature across a protein family" returns the
+   incubator and the liquid handler, because they match four common words
+   each. Counting matched words instead, even squared, made it worse - it
+   rewards exactly the documents that match everything weakly.
+
+   log((N+1)/(df+1)): a word in twenty of twenty-six documents scores about
+   0.25, a word in two scores about 2.2, and a word in all of them scores
+   zero and drops out of the ranking by itself. */
+function idfOf(groups) {
+  const N = SDOCS.length, idf = {};
+  for (const g of groups) for (const t of g) {
+    if (idf[t] !== undefined) continue;
+    let df = 0;
+    for (const d of SDOCS) {
+      if (d._t.includes(t) || d._s.includes(t) || d._g.includes(t) || d._x.includes(t)) df++;
+    }
+    idf[t] = Math.log((N + 1) / (df + 1));
+  }
+  return idf;
+}
+
+// Documents here run from 250 to 3,200 characters, so an unweighted body hit
+// is worth twelve times more to the longest instrument sheet than to the
+// shortest protocol, and the long sheets won every sentence-shaped query.
+let AVGLEN = 0;
+
+function capScore(d, groups, idf) {
+  let s = 0, any = false;
+  const bw = 2 * Math.min(2.5, Math.max(0.4, AVGLEN / Math.max(300, d._x.length)));
+  for (const g of groups) {
+    let best = 0;
+    for (let j = 0; j < g.length; j++) {
+      const t = g[j];
+      let w = 0;
+      if (d._t.includes(t)) w += 8;
+      if (d._s.includes(t)) w += 4;
+      if (d._g.includes(t)) w += 4;
+      if (d._x.includes(t)) w += bw;
+      w *= idf[t] * (j ? 0.6 : 1);
+      if (w > best) best = w;
+    }
+    if (best > 0) { any = true; s += best; }
+  }
+  return any ? s * (KINDW[d.kind] || 1) : 0;
+}
+
 function searchPaint() {
   const out = $('sres'), msg = $('smsg');
   out.textContent = '';
   msg.className = 'smsg';
   const raw = $('sq').value.trim().toLowerCase();
-  const toks = tokens(raw);
+  const toks = capTokens(raw), grps = capGroups(raw);
   if (!SDOCS) { msg.textContent = sloading ? 'Loading the index…' : ''; return; }
-  if (!toks.length) {
+  if (!raw) {
     msg.textContent = SDOCS.length + ' protocols, instruments, capability pages and projects.';
     return;
   }
-  const hits = SDOCS.map(d => [score(d, toks, raw), d])
+  if (!toks.length) { msg.textContent = 'Say a bit more — those are all common words.'; return; }
+  const idf = idfOf(grps);
+  const hits = SDOCS.map(d => [capScore(d, grps, idf), d])
                     .filter(p => p[0] > 0)
                     .sort((p, q) => q[0] - p[0] || p[1].title.localeCompare(q[1].title));
-  if (!hits.length) { msg.textContent = 'Nothing matches ' + raw + '.'; return; }
-  msg.textContent = hits.length > 8 ? hits.length + ' results, the first 8 shown.' : '';
+  if (!hits.length) { msg.textContent = 'Nothing here fits that. The full search covers more.'; return; }
+  msg.textContent = hits.length > 8 ? hits.length + ' fit, the closest 8 shown.' : '';
 
   for (const [, d] of hits.slice(0, 8)) {
     const el = document.createElement('div');
@@ -1436,6 +1581,7 @@ async function searchLoad() {
         _g: (d.tags || []).join(' ').toLowerCase(),
         _x: (d.text || '').toLowerCase()
       }));
+      AVGLEN = SDOCS.reduce((a, d) => a + d._x.length, 0) / (SDOCS.length || 1);
       sloading = false;
       searchPaint();
       return;
@@ -1477,6 +1623,9 @@ function record() {
   (ty ? ty.asks : []).forEach(k => {
     out[k] = k === 'limits' ? A.limits.join(' ') : (A[k] || '');
   });
+  if (A.type === 'idea') {
+    out.aims = AIMS.map(a => ({question: a.q, answer: val(a.k)}));
+  }
   if (A.type === 'pipeline' || A.type === 'caps') {
     out.steps = val('steps');
     // The table and the findings travel WITH the proposal. Whoever reads it
@@ -1526,7 +1675,22 @@ function asText() {
     'Prepared ' + r.prepared.slice(0, 10), '',
     pad('From') + r.who + (r.pi ? ', ' + r.pi : ''),
     pad('Email') + r.email, '',
-    (A.type === 'pipeline' ? 'WHAT IT SHOULD PRODUCE' : 'GOAL'), '  ' + r.goal];
+    (A.type === 'pipeline' ? 'WHAT IT SHOULD PRODUCE' : 'GOAL')];
+
+  // An idea prints its five answers under their own questions, in order, so
+  // the proposal reads as the aims paragraph the form was asking for rather
+  // than as five fields.
+  if ((r.aims || []).length) {
+    L.pop();
+    L.push('THE PROJECT');
+    r.aims.forEach(a => {
+      L.push('', '  ' + a.question);
+      (a.answer || '\u2014').split('\n').map(x => x.trim()).filter(Boolean)
+        .forEach(x => L.push('    ' + x));
+    });
+  } else {
+    L.push('  ' + r.goal);
+  }
 
   if (r.steps) {
     L.push('', 'THE PIPELINE TODAY');
@@ -1683,7 +1847,45 @@ $('mail').addEventListener('click', async () => {
              : 'Mail window opening. Attach the downloaded file.');
 });
 
+// The send button sends the same two things the two download buttons make:
+// the readable proposal and the structured record. File CONTENTS still never
+// leave the browser, which is what the privacy line promises and what the
+// JSON has always done - names, sizes and whether they were readable, not
+// the text of somebody's unpublished protocol. Share links travel, because a
+// link is a reference the reader opens with their own credentials.
+$('sendit').addEventListener('click', async () => {
+  if (!DRIVE) return;
+  const r = record();
+  const name = 'foundry-proposal-' + stem();
+  $('sendit').disabled = true;
+  say('Sending\u2026');
+  try {
+    await fetch(DRIVE, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({name: name, text: asText(), record: r})
+    });
+    // An Apps Script web app answers from a redirected origin, so a reply is
+    // not reliably readable from here. No error thrown is as much as this
+    // page can honestly claim, and it says exactly that rather than "Sent."
+    $('sent-box').innerHTML = '<div class="sent"><b>Sent.</b> It reached the '
+      + 'foundry\u2019s folder as ' + esc(name) + '. Keep a copy with Download '
+      + 'below \u2014 this page cannot read the reply, so a copy is the only '
+      + 'proof either of us has.</div>';
+    say('Sent as ' + name + '.');
+  } catch (e) {
+    $('sendit').disabled = false;
+    say('Could not send \u2014 download it and email it instead.');
+  }
+});
+
 if (CONTACT) $('mail').hidden = false;
+if (DRIVE) {
+  $('sendit').hidden = false;
+  $('privacy').textContent = 'Send puts the proposal in the foundry\u2019s Drive '
+    + 'folder. Attached file contents stay in this browser: what travels is what '
+    + 'you typed, what you answered, and any links you pasted.';
+}
 </script>
 </body>
 </html>

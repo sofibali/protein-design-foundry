@@ -486,11 +486,14 @@ def check(gates, stages, protos, progs):
                 errs.append(f"risk level {l.get('id', '?')!r} gives fewer than "
                             f"two example targets, so a reader cannot place theirs")
 
+    # The guidance block is NO LONGER ON ANY PAGE (2026-12-02): it was four
+    # items of advice at the foot of the proposal page restating four of that
+    # page's own form fields, and it was the longest thing on the page. The
+    # data is kept because the advice in it is real and was not written twice
+    # anywhere else; it is simply not shipped. So this no longer requires the
+    # block - it only checks it if someone keeps it.
     gd = stages.get("guidance")
-    if not gd:
-        errs.append("stages.yml has no guidance block - the proposal page has "
-                    "nothing to say about shaping a binder question")
-    else:
+    if gd:
         for c in gd.get("items", []):
             for k in ("id", "t", "v", "do"):
                 if not c.get(k):
@@ -945,10 +948,11 @@ def main():
     # reader is already looking at what the deck does.
     loop = dict(stages)
     loop.pop("limits", None)
-    # The binder guidance belongs on the proposal page, next to the form it is
-    # advice for. It left the landing page on 2026-11-20 because four
-    # preconditions under "can the foundry take your project" read as entry
-    # requirements, which is the opposite of what they are.
+    # The binder guidance is on no page at all now (2026-12-02). It left the
+    # landing page on 2026-11-20 because four preconditions under "can the
+    # foundry take your project" read as entry requirements, and it left the
+    # proposal page because that page already ASKS all four as form fields,
+    # so the advice was a second copy of its own questions.
     loop.pop("guidance", None)
     # The "can the foundry take your project" band came off the landing page
     # on 2026-11-23, when the page was rebuilt to four sections and to be read
@@ -1023,7 +1027,6 @@ def main():
     })
 
     pipe = pipeline(protos)
-    pipe["guidance"] = stages["guidance"]
     imgs += bundle("intake.html", "pipeline.js", "PIPE", pipe)
 
     nr, ni = write_inventory(protos)
