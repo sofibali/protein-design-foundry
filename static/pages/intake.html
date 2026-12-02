@@ -407,8 +407,8 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
          come back separately; asked as "tell us about your project" the last
          two never arrive at all, and those two are the ones that decide
          whether this belongs on a robot rather than on a bench. -->
-    <div class="s" data-s="aims" data-for="idea" data-need="a_what">
-      <div class="k">The project, in five answers</div>
+    <div class="s" data-s="aims" data-for="idea">
+      <div class="k">The project, in four answers</div>
       <div class="tnote">Read together these are an aims paragraph. A sentence or
         two each is plenty &mdash; this is not a grant.</div>
       <div class="aims">
@@ -434,7 +434,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="goal" data-for="pipeline caps" data-need="goal">
+    <div class="s" data-s="goal" data-for="pipeline caps">
       <div class="k" id="goal-k">What do you want to be able to do?</div>
       <div class="ahint" id="goal-h"></div>
       <label class="vh" for="goal" id="goal-l">What do you want to be able to do?</label>
@@ -456,7 +456,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="shape" data-for="idea caps" data-need="shape">
+    <div class="s" data-s="shape" data-for="idea caps">
       <div class="k">What should it be?</div>
       <div class="chips" data-g="shape">
         <button type="button" class="c" data-v="inhibitor">Inhibitor</button>
@@ -489,7 +489,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </details>
     </div>
 
-    <div class="s" data-s="scale" data-for="pipeline caps" data-need="scale">
+    <div class="s" data-s="scale" data-for="pipeline caps">
       <div class="k">How many samples in a round</div>
       <div class="chips" data-g="scale">
         <button type="button" class="c" data-v="lt96">Under 96</button>
@@ -501,7 +501,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="supply" data-for="pipeline caps" data-need="supply">
+    <div class="s" data-s="supply" data-for="pipeline caps">
       <div class="k">Who makes the protein?</div>
       <div class="chips" data-g="supply">
         <button type="button" class="c" data-v="us">We make it</button>
@@ -509,7 +509,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="expression" data-for="caps" data-need="expression">
+    <div class="s" data-s="expression" data-for="caps">
       <div class="k">Has it been expressed?</div>
       <div class="chips" data-g="expression">
         <button type="button" class="c" data-v="met">We have a protocol</button>
@@ -519,7 +519,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="structure" data-for="caps" data-need="structure">
+    <div class="s" data-s="structure" data-for="caps">
       <div class="k">Structure</div>
       <div class="chips" data-g="structure">
         <button type="button" class="c" data-v="met">Experimental</button>
@@ -529,7 +529,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="hotspot" data-for="caps" data-need="hotspot">
+    <div class="s" data-s="hotspot" data-for="caps">
       <div class="k">A residue you can mutate to alanine</div>
       <div class="chips" data-g="hotspot">
         <button type="button" class="c" data-v="met">Named, tolerant</button>
@@ -538,7 +538,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="homolog" data-for="caps" data-need="homolog">
+    <div class="s" data-s="homolog" data-for="caps">
       <div class="k">A close homolog</div>
       <div class="chips" data-g="homolog">
         <button type="button" class="c" data-v="met">Yes, expressed</button>
@@ -547,7 +547,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="assay" data-for="pipeline caps" data-need="assay">
+    <div class="s" data-s="assay" data-for="pipeline caps">
       <div class="k">An assay that already reads it out</div>
       <div class="chips" data-g="assay">
         <button type="button" class="c" data-v="ours">Ours</button>
@@ -556,7 +556,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="limits" data-for="pipeline caps" data-need="limits">
+    <div class="s" data-s="limits" data-for="pipeline caps">
       <div class="k">Anything that rules out a route</div>
       <div class="chips" data-g="limits" data-multi="1">
         <button type="button" class="c" data-v="toxic">Toxic in E. coli</button>
@@ -578,7 +578,7 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
          their name - the project questions did not appear at all until all
          three were filled. Somebody looking to see what the form asks saw
          nothing of it. The science first, then who is asking. -->
-    <div class="s" data-s="you" data-for="idea pipeline caps" data-need="who,pi,email">
+    <div class="s" data-s="you" data-for="idea pipeline caps">
       <div class="k">You</div>
       <div class="three">
         <label class="vh" for="who">Your name</label><input id="who" placeholder="Name" autocomplete="name">
@@ -1050,21 +1050,18 @@ const AIMS = [
   {k: 'a_bench', q: 'What is your proposed unautomated plan?'}
 ];
 
-/* A length to aim at, said out loud and counted as you go. Without a number
-   a box this size reads as "write until you are tired": the two failure
-   modes are three words and three pages, and both make a proposal harder to
-   answer. It is a suggestion and nothing enforces it - over or under, the
-   count just says so and the proposal still sends. */
+/* A length to aim at, said out loud, with a running count beside it. Without
+   a number a box this size reads as "write until you are tired". The count
+   sits ON the suggestion and says nothing about it: no "about right", no
+   "longer than suggested". Someone who writes 40 words or 900 gets the same
+   line and the same working Send button. */
 function aimCount() {
   for (const a of AIMS) {
     if (!a.aim || !$(a.k + '_n')) continue;
     const n = val(a.k).split(/\s+/).filter(Boolean).length;
     const [lo, hi] = a.aim;
-    $(a.k + '_n').textContent = !n ? 'Aim for ' + lo + '\u2013' + hi + ' words.'
-      : n + (n === 1 ? ' word' : ' words')
-        + (n < lo ? ' \u00b7 aiming for ' + lo + '\u2013' + hi
-         : n > hi ? ' \u00b7 longer than the ' + lo + '\u2013' + hi + ' suggested, which is fine'
-         : ' \u00b7 about right');
+    $(a.k + '_n').textContent = 'Suggested ' + lo + '\u2013' + hi + ' words'
+      + (n ? ' \u00b7 ' + n + (n === 1 ? ' word' : ' words') + ' so far' : '');
   }
 }
 
@@ -1515,8 +1512,10 @@ function paint() {
   const t = A.type;
 
   // Which steps belong to this type at all, then one at a time down the list.
-  // A step with no data-need never blocks the one after it, which is how the
-  // optional ones - files, the steps textarea, notes - stay out of the way.
+  // Only the type gate is left: pick what you are bringing and the whole form
+  // opens at once. It used to be a chain - every section waited on the one
+  // above - which hid You, and with it the name and email boxes, behind boxes
+  // nobody had to fill in.
   let open = true;
   document.querySelectorAll('.s').forEach(el => {
     const forTypes = (el.dataset.for || '').split(' ');
@@ -1551,21 +1550,20 @@ function paint() {
   const NEEDS = {who:'your name', pi:'your PI or lab', email:'your email',
                  goal:'what you want it to do',
                  a_what:'a project overview'};
-  // An idea answers the five questions instead of the one goal box, so the
-  // first of those is what stands in for it. The other four are not blocking:
-  // someone who genuinely has no answer for "how" should still be able to send.
-  const needKeys = t === 'idea' ? ['who','pi','email','a_what']
-                                : ['who','pi','email','goal'];
+  // A name and an email, and nothing else. Every other box is a prompt, not
+  // a gate: a half-written proposal that arrives is worth more than a
+  // complete one that never gets sent, and the reply can ask for the rest.
+  // The type still counts, because it decides what the proposal even is.
+  const needKeys = ['who','email'];
   const missing = needKeys.filter(k => !val(k)).map(k => NEEDS[k]);
   if (!t) missing.unshift('what you are bringing');
-  // A pipeline proposal with no pipeline in it is an empty proposal. Typed,
-  // attached or linked all count as having brought one.
+  // A pipeline with no pipeline in it still sends - it is said, not stopped.
   const noPipe = t === 'pipeline' && !val('steps') && !stFilled().length
                  && !FILES.some(f => f.ok) && !parseLinks().some(l => l.ok);
-  const ready = !missing.length && !noPipe;
+  const ready = !missing.length;
   ['copy','dl','dltxt','mail','sendit'].forEach(k => { $(k).disabled = !ready; });
   $('note').textContent = missing.length ? 'Needs: ' + missing.join(', ') + '.'
-    : noPipe ? 'Needs the steps \u2014 typed, attached or linked.' : 'Ready.';
+    : noPipe ? 'Ready \u2014 though no steps are in it yet.' : 'Ready.';
 
   // File contents are deliberately NOT saved. Somebody attaching an
   // unpublished protocol should not find it in this browser's storage later.
