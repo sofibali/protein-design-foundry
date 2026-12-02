@@ -362,15 +362,6 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="you" data-for="idea pipeline caps" data-need="who,pi,email">
-      <div class="k">You</div>
-      <div class="three">
-        <label class="vh" for="who">Your name</label><input id="who" placeholder="Name" autocomplete="name">
-        <label class="vh" for="pi">PI or lab</label><input id="pi" placeholder="PI or lab">
-        <label class="vh" for="email">Email</label><input id="email" type="email" placeholder="Email" autocomplete="email">
-      </div>
-    </div>
-
     <!-- An idea arrives as a paragraph, and the five things that turn a
          paragraph into an aim are always the same ones. Asked separately they
          come back separately; asked as "tell us about your project" the last
@@ -526,6 +517,21 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
     <div class="s" data-s="notes" data-for="idea pipeline caps">
       <div class="k">Anything else</div>
       <label class="vh" for="notes">Anything else</label><textarea id="notes" placeholder="Optional."></textarea>
+    </div>
+
+    <!-- LAST, not second. It used to sit directly under "what are you
+         bringing", and because every section below is gated on the one above
+         it, the page showed a visitor one question and then three boxes for
+         their name - the project questions did not appear at all until all
+         three were filled. Somebody looking to see what the form asks saw
+         nothing of it. The science first, then who is asking. -->
+    <div class="s" data-s="you" data-for="idea pipeline caps" data-need="who,pi,email">
+      <div class="k">You</div>
+      <div class="three">
+        <label class="vh" for="who">Your name</label><input id="who" placeholder="Name" autocomplete="name">
+        <label class="vh" for="pi">PI or lab</label><input id="pi" placeholder="PI or lab">
+        <label class="vh" for="email">Email</label><input id="email" type="email" placeholder="Email" autocomplete="email">
+      </div>
     </div>
   </form>
 
