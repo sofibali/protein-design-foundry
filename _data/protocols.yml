@@ -651,39 +651,43 @@ workflows:
     deck: [echo]
     holds: [ambistore]
     gives: a template plate ready for any expression route
+    summary: >-
+      Ordered gene fragments are resuspended, normalised to a single
+      concentration by acoustic transfer, and held as a 384-well template
+      plate. No cloning and no cells.
     scale: 384 per plate
     time: one hour
     input: "One ordered gene fragment per design, delivered plated"
     output: "A 384-well template plate, every well at the same concentration"
-    cost: {bravo: 0, echo: 3, reader: 0, binds: Echo — and it is the cheapest workflow on the deck}
+    cost: {bravo: 0, echo: 3, reader: 0, binds: Echo — the only machine in the chain}
     gates: []
     steps:
       - step: >-
           Resuspend the ordered fragments
         hand: >-
-          Add water to each well at the vendor's stated concentration - eBlocks at 10
-          ng/uL, Twist fragments at 0.5 ng/uL.
+          Water into each well at the vendor's stated concentration - eBlocks
+          at 10 ng/uL, Twist fragments at 0.5 ng/uL.
         deck: >-
-          Still done by hand, off the deck. The fragments arrive plated, so this is one
+          By hand, off the deck. The fragments arrive plated, so this is one
           addition per plate rather than one per design.
         at: ["offline"]
       - step: >-
           Normalise every design to one concentration
         hand: >-
-          Quantify each well, work out a dilution, pipette it. The answer is nominal,
-          and the molar ratio drifts design to design.
+          Quantify each well, calculate a dilution, pipette it. Normalised by
+          volume, so the molar ratio drifts design to design.
         deck: >-
-          One acoustic transfer at a fixed mass per well, backfilled with water. 384
-          wells in three minutes, normalised by mass and not by volume.
+          One acoustic transfer at a fixed mass per well, backfilled with
+          water. 384 wells in three minutes, normalised by mass.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
           Keep the source plate for the next protocol
         hand: >-
-          A labelled box in a drawer, found by whoever put it there.
+          A labelled box, stored and retrieved by hand.
         deck: >-
-          Ambient random-access storage returns it in about 12 seconds when 4.3, 4.4 or
-          4.13 ask for it.
+          Ambient random-access storage, about 12 seconds to return a plate to
+          4.3, 4.4 or 4.13.
         at: ["ambistore"]
     inputs:
       - item: Gene fragments
@@ -691,10 +695,8 @@ workflows:
       - item: Nuclease-free water
         spec: "resuspension; eBlocks at 10 ng/uL, Twist fragments at 0.5 ng/uL"
     note: >
-      Linear dsDNA arrives plated and the Echo normalises concentration into a
-      destination plate. That is the entire build step. The Bravo never touches
-      it, which is why 384 format costs nothing here and costs 4x everywhere
-      the Bravo does the dispensing.
+      The Bravo never touches this protocol, so 384 format costs no extra
+      time. Everywhere the Bravo dispenses, 384 costs 4x.
 
   - id: '4.2'
     name: Build a pooled library
@@ -706,6 +708,10 @@ workflows:
     deck: [echo, atc, bravo, magniflex, echo, atc, bravo, multiflo, cytomat, offline]
     holds: [ambistore, steristore_cold, microserve]
     gives: a library in liquid culture, never plated for colonies
+    summary: >-
+      Pool PCR, Type IIS digestion-ligation into a linearised backbone, bead
+      cleanup, transformation and outgrowth. The library stays in liquid
+      culture and is never plated for colonies.
     scale: one pool per run
     time: overnight
     input: "One oligo pool, a linearised backbone and chemically competent cells"
@@ -716,10 +722,10 @@ workflows:
       - step: >-
           Retrieve the subpool
         hand: >-
-          Set the pool PCR up in strips and run a block.
+          Pool PCR in strips, one block.
         deck: >-
-          The reactions are built acoustically at 384, one subpool per library, and one
-          of four cycler blocks runs it while the other three are busy.
+          Reactions built acoustically at 384, one subpool per library. One of
+          four cycler blocks runs it.
         at: ["echo", "atc"]
         t: "3 min a plate"
       - step: >-
@@ -727,36 +733,35 @@ workflows:
         hand: >-
           SPRI by hand on a magnet rack, a plate at a time.
         deck: >-
-          SPRI at 0.8x on the 96-channel head beside the deck magnet. This is the only
-          size selection the deck has.
+          SPRI at 0.8x on the 96-channel head beside the deck magnet. The only
+          size selection on the deck.
         at: ["bravo"]
         t: "32 min at 384"
       - step: >-
           Assemble into the linearised backbone
         hand: >-
-          Pipette the BsaI-HFv2 and T4 ligase mix out of the tube, then cycle the
-          digestion-ligation.
+          Pipette the BsaI-HFv2 and T4 ligase mix from the tube, then cycle
+          the digestion-ligation.
         deck: >-
-          A positive-displacement channel moves it from the tube - enzyme mixes ship in
-          glycerol and the acoustic dispenser will not transfer them - and a cycler
-          block runs the cycling.
+          Positive-displacement transfer from the tube - the enzyme mixes are
+          glycerol-based and will not move acoustically - then cycling in one
+          block.
         at: ["magniflex", "atc"]
       - step: >-
           Clean up and transform
         hand: >-
           A second SPRI, then a water bath and a stopwatch for the heat shock.
         deck: >-
-          A second SPRI, then the pulse as a plate move between the two temperature-
-          controlled deck nests, exactly as 4.14.
+          A second SPRI, then the pulse as a plate move between the 4 C and 42
+          C deck nests, as 4.14.
         at: ["bravo"]
       - step: >-
           Recover and outgrow as a pool, never plated
         hand: >-
-          Add recovery medium, shake a flask overnight.
+          Recovery medium, then an overnight shaking flask.
         deck: >-
-          Bulk dispense straight after the pulse, then a shaking incubator position for
-          the night. The pool is the product; plating it would pick a handful of members
-          out of a library.
+          Bulk dispense straight after the pulse, then one shaking incubator
+          position for the night. The pool is the product.
         at: ["multiflo", "cytomat"]
         t: "overnight"
       - step: >-
@@ -785,15 +790,12 @@ workflows:
     ends: sequencing, to find out what is actually in the pool
     blocked: NGS path undecided — in-lab Nanopore or a campus core
     note: >
-      Pool PCR at 384 off the Echo, Type IIS digestion-ligation into a
-      linearised backbone, bead cleanup, transformation, outgrowth as a pool.
-      The Magniflex moves the enzyme master mixes: BsaI-HFv2 and T4 ligase
-      ship in glycerol and the Echo will not transfer them, so a
-      positive-displacement channel from the tube is the right tool. The
-      transformation runs on the Bravo's two temperature-controlled nests
-      (4.14). Transformation is only here to amplify a pool - for an arrayed
-      build, 4.13 skips cells entirely.
+      Transformation is here only to amplify a pool. For an arrayed build,
+      4.13 skips cells entirely.
 
+  # Source: reference/fida-pipeline.md. The source paper added a fixed volume
+  # and let the insert-to-vector molar ratio drift; normalising by mass on the
+  # Echo is this version's change.
   - id: '4.13'
     name: In-vitro assembly to expression
     short: In-vitro assembly
@@ -804,6 +806,10 @@ workflows:
     deck: [echo, atc, bravo, magniflex, echo, atc, bravo, multiflo]
     holds: [ambistore, steristore_cold, microserve]
     gives: a circular, expression-ready construct per design, no colonies
+    summary: >-
+      Retrieval PCR, Golden Gate assembly in vitro, and the circular product
+      dispensed straight into the expression reaction. No transformation, no
+      colony, no miniprep.
     scale: 96-384 per run
     time: one day
     input: "Linear gene fragments with Golden Gate handles, and a circularising vector"
@@ -824,35 +830,35 @@ workflows:
         hand: >-
           SPRI on a magnet rack.
         deck: >-
-          SPRI at 1.8x on the deck magnet, eluted small. One of only two liquid-handler
-          steps in the whole protocol.
+          SPRI at 1.8x on the deck magnet, eluted small. One of only two
+          liquid-handler steps in the protocol.
         at: ["bravo"]
         t: "32 min at 384"
       - step: >-
           Normalise insert against vector by mass
         hand: >-
-          Add a fixed volume and let the insert-to-vector molar ratio drift.
+          A fixed volume added, so the insert-to-vector molar ratio drifts.
         deck: >-
-          Acoustic transfer at a fixed mass, so the ratio is held. That ratio is the one
-          variable this step exists to control.
+          Acoustic transfer at a fixed mass, holding the ratio.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
           Close the circle by Golden Gate
         hand: >-
-          Pipette enzyme from the tube, cycle 37 C against 16 C, then hold at 60 C.
+          Pipette enzyme from the tube, cycle 37 C against 16 C, then hold at
+          60 C.
         deck: >-
-          Positive-displacement delivery of the glycerol-based enzyme mix, then 30
-          cycles in a 96 block - the 384 block takes 5-20 uL and a 30 uL assembly does
-          not fit it.
+          Positive-displacement delivery of the glycerol-based enzyme mix,
+          then 30 cycles in a 96 block - the 384 block takes 5-20 uL and a 30
+          uL assembly does not fit it.
         at: ["magniflex", "atc"]
       - step: >-
           Go straight into the expression reaction
         hand: >-
           Transform, plate, pick a colony, miniprep, sequence.
         deck: >-
-          A second SPRI, then the circular product is dispensed into the expression
-          reaction. No transformation, no colony, no miniprep.
+          A second SPRI, then the circular product is dispensed into the
+          expression reaction.
         at: ["bravo", "multiflo"]
     inputs:
       - item: Linear dsDNA gene fragments
@@ -866,18 +872,8 @@ workflows:
       - item: SPRI beads
         spec: "twice - after the PCR and after the assembly. 1.8x then elute small"
     note: >
-      Golden Gate closes a circle in vitro, so the assembled product goes
-      straight into the expression reaction. No transformation, no outgrowth,
-      no colony, no miniprep. This is the step the deck could not do well, and
-      it turns out not to be needed. Normalise the insert by mass on the Echo -
-      the source paper added a fixed volume and let the molar ratio drift.
-      Retrieval PCR runs in the 384 block, Golden Gate in a 96 block: the 384
-      block takes 5-20 uL and the 96 block takes 10-100 uL, and a 30 uL
-      assembly only fits the latter. The Magniflex delivers the enzyme master
-      mixes from tubes - they are glycerol-based and the Echo will not move
-      them. Note what the two SPRI cleanups cost: they are the only Bravo steps
-      here, and taking the assembly to 384 quadruples them.
-      From reference/fida-pipeline.md.
+      The two SPRI cleanups are the only Bravo steps here, so taking the
+      assembly to 384 quadruples them.
 
   - id: '4.3'
     name: Cell-free expression, arrayed
@@ -890,6 +886,10 @@ workflows:
     deck: [echo, multiflo, plateloc, atc, xpeel, multiflo, pherastar]
     holds: [steristore_warm, ambistore]
     gives: ug/mL per well against a standard curve
+    summary: >-
+      A 16-condition matrix of Mg, K and energy stocks built acoustically, run
+      as four independent temperature arms across the four cyclers, and read
+      against a GFP11 standard curve carried on the same plate.
     scale: 384 per plate, four plates in parallel
     time: 4-6 h
     input: "Template DNA, lysate or PURE kit, and the salt stocks the DOE varies"
@@ -900,12 +900,12 @@ workflows:
       - step: >-
           Build the 16 conditions and add template
         hand: >-
-          Hand-mix each Mg-glutamate, K-glutamate and energy combination, then add
-          template to each one.
+          Hand-mix each Mg-glutamate, K-glutamate and energy combination, then
+          add template to each one.
         deck: >-
-          The stocks are dispensed acoustically straight into the destination and
-          template goes on top. Check every stock transfers before the first run;
-          glycerol is the usual reason one will not.
+          The stocks are dispensed acoustically into the destination and
+          template goes on top. Check every stock transfers before the first
+          run; glycerol is the usual reason one will not.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -913,24 +913,24 @@ workflows:
         hand: >-
           Multichannel from a reservoir.
         deck: >-
-          Bulk dispense to final volume. A whole 1536 plate at 1 uL a well takes 21
-          seconds.
+          Bulk dispense to final volume. A whole 1536 plate at 1 uL a well
+          takes 21 seconds.
         at: ["multiflo"]
       - step: >-
           Seal the plate
         hand: >-
-          Press a seal on by hand.
+          A seal pressed on by hand.
         deck: >-
           Thermal foil, applied at 30-200 C.
         at: ["plateloc"]
       - step: >-
           Incubate, one temperature per block
         hand: >-
-          One incubator, so temperature is a plate-level confound rather than a factor
-          you can test.
+          One incubator, so temperature is a plate-level confound rather than
+          a factor.
         deck: >-
-          Four cycler blocks run independent programs at once, so each temperature is a
-          replicated arm of the design matrix.
+          Four cycler blocks run independent programs at once, so each
+          temperature is a replicated arm of the matrix.
         at: ["atc"]
         t: "4-6 h"
       - step: >-
@@ -938,8 +938,8 @@ workflows:
         hand: >-
           Peel by hand, add GFP1-10 with a multichannel.
         deck: >-
-          Up to 200 seals an hour off the peeler, then GFP1-10 in excess from the bulk
-          dispenser.
+          Up to 200 seals an hour off the peeler, then GFP1-10 in excess from
+          the bulk dispenser.
         at: ["xpeel", "multiflo"]
         t: "30 min to complement"
       - step: >-
@@ -947,8 +947,8 @@ workflows:
         hand: >-
           A plate at a time on a shared reader.
         deck: >-
-          Eight minutes a plate, with the GFP11 standard curve carried on the same plate
-          so RFU converts to ug/mL.
+          Eight minutes a plate, with the GFP11 standard curve on the same
+          plate, so RFU converts to ug/mL.
         at: ["pherastar"]
         t: "8 min a plate"
     inputs:
@@ -961,15 +961,11 @@ workflows:
       - item: GFP1-10 reagent + GFP11 standard
         spec: "added in excess after expression; the standard curve is on every plate"
     note: >
-      Run the four ATCs as four temperature arms. It is the only way to treat
-      temperature as a real factor instead of a plate-level confound. The four
-      are 3 x 96-well plus 1 x 384-well and all four run independent programs
-      at once. The 384 block takes 5-20 uL against the 96 block's 10-100 uL,
-      so both of the DOE's volume levels fit it — give the 384 arm the 5 uL
-      runs and nothing about the design changes. At production scale the arms
-      stop being the point and the 37 C SteriStore is: 288 standard positions
-      of static incubation, at up to 98% RH if a reaction wants it, against
-      four cycler blocks.
+      The four cyclers are 3 x 96-well plus 1 x 384-well. The 384 block takes
+      5-20 uL against the 96 block's 10-100 uL, so both volume levels fit if
+      the 5 uL runs go to the 384 arm. At production scale the 37 C SteriStore
+      replaces the arms: 288 standard positions of static incubation, up to
+      98% RH.
 
   - id: '4.4'
     name: E. coli expression, arrayed
@@ -981,6 +977,9 @@ workflows:
     deck: [multiflo, a4s, cytomat, hig3, multiflo, hig3]
     holds: [steristore_cold, steristore_warm, ambistore]
     gives: lysate ready for purification
+    summary: >-
+      Autoinduction in a deep-well block under a gas-permeable seal, overnight
+      shaking incubation, plate-centrifuge harvest and detergent lysis.
     scale: 96 per plate
     time: overnight
     input: "Plasmid or fragment, BL21(DE3) and autoinduction medium"
@@ -993,25 +992,26 @@ workflows:
         hand: >-
           Pipette medium into a deep-well block and inoculate well by well.
         deck: >-
-          Bulk dispense into the block, then inoculate from the transformation.
-          Autoinduction rather than timed IPTG is what makes an unattended overnight
-          possible at all.
+          Bulk dispense into the block, then inoculate from the
+          transformation. Autoinduction rather than timed IPTG, so the
+          overnight runs unattended.
         at: ["multiflo"]
       - step: >-
           Apply the gas-permeable seal
         hand: >-
           A breathable membrane, pressed on.
         deck: >-
-          The second sealer carries the breathable roll, so both seal types stay
-          resident. A thermal foil would take a 20 h deep-well culture anaerobic.
+          The second sealer carries the breathable roll, so both seal types
+          stay resident. A thermal foil would take a 20 h deep-well culture
+          anaerobic.
         at: ["a4s"]
       - step: >-
           Grow overnight
         hand: >-
           A shaking incubator, and someone there in the morning.
         deck: >-
-          Fourteen deep-well positions that shake and incubate. This, not the liquid
-          handler, is the cap on everything that grows.
+          Fourteen deep-well positions that shake and incubate. This is the
+          cap on everything that grows.
         at: ["cytomat"]
         t: "overnight"
       - step: >-
@@ -1019,16 +1019,15 @@ workflows:
         hand: >-
           A benchtop centrifuge, two plates at a time, by hand.
         deck: >-
-          Two plates a run at 5000 g, about 20 seconds to speed, scheduled against
-          everything else in flight.
+          Two plates a run at 5000 g, about 20 seconds to speed.
         at: ["hig3"]
       - step: >-
           Lyse and clear
         hand: >-
           Sonicate, or add a detergent reagent and spin.
         deck: >-
-          Detergent lysis from the bulk dispenser, then a second spin. There is no
-          sonicator on the deck, so lysis is chemical.
+          Detergent lysis from the bulk dispenser, then a second spin. There
+          is no sonicator on the deck, so lysis is chemical.
         at: ["multiflo", "hig3"]
     inputs:
       - item: Plasmid or fragment
@@ -1040,14 +1039,9 @@ workflows:
       - item: Lysis reagent
         spec: "detergent-based, plate-compatible; no sonication on deck"
     note: >
-      Autoinduction avoids timed IPTG and suits unattended overnight running.
-      The a4s applies the gas-permeable seal before the block goes in — a foil
-      seal off the PlateLoc would take a 20 h deep-well culture anaerobic, and
-      having two sealers is what keeps both seal types resident without a
-      manual roll change. Growth goes on the Cytomat, which shakes and
-      incubates — not the Bravo deck nests, which hold fixed temperatures and
-      do not aerate. Grown blocks come off the Cytomat into the 4 C SteriStore;
-      static, non-shaking recovery goes to the 37 C one.
+      Growth runs on the Cytomat, not the Bravo deck nests, which hold fixed
+      temperatures and do not aerate. Grown blocks go from the Cytomat to the
+      4 C SteriStore; static, non-shaking recovery goes to the 37 C one.
     blocked: >
       Confirm the Cytomat's temperature range covers 30 C. If it does, yeast
       and slow-folding constructs stop being blocked on hardware.
@@ -1062,6 +1056,10 @@ workflows:
     deck: [bravo, bioshake]
     holds: [microserve, steristore_cold, ambistore]
     gives: micrograms, which is plenty for plate assays
+    summary: >-
+      His-tag capture on IMAC beads, with bind, wash and elute all on the
+      Bravo deck beside the magnet. Yields micrograms, which is enough for
+      plate assays and not enough for crystallography.
     scale: 96 per plate
     time: one hour
     input: "Cleared lysate or a finished cell-free reaction, and tagged beads"
@@ -1074,35 +1072,33 @@ workflows:
         hand: >-
           Add beads, mix by pipetting, incubate on a rocker.
         deck: >-
-          Beads added by the 96-channel head and resuspended at 200-3,000 rpm on the
-          deck shaker, right beside the magnet.
+          Beads added by the 96-channel head and resuspended at 200-3,000 rpm
+          on the deck shaker, beside the magnet.
         at: ["bravo", "bioshake"]
         t: "8 min at 96"
       - step: >-
           Wash
         hand: >-
-          Magnet rack, aspirate, resuspend, repeat - the plate is moved by hand each
-          time.
+          Magnet rack, aspirate, resuspend, repeat, moving the plate by hand
+          each time.
         deck: >-
-          The plate never leaves the deck between washes. That is the only reason this
-          fits in an hour.
+          The plate stays on the deck between washes.
         at: ["bioshake", "bravo"]
       - step: >-
           Elute
         hand: >-
           Elution buffer, off the magnet.
         deck: >-
-          The same, into the bead chemistry's buffer. Biotin elution poisons any
-          downstream streptavidin step, so buffer-exchange after it or run the construct
-          on a His tag instead.
+          The same, into the bead chemistry's buffer. Biotin elution poisons a
+          downstream streptavidin step, so buffer-exchange after it or run the
+          construct on a His tag.
         at: ["bravo"]
       - step: >-
           Hold, or hand straight to QC
         hand: >-
           Ice, then a fridge.
         deck: >-
-          4 C random-access storage, or straight into 4.6. What comes off here is
-          micrograms - crystallography protein does not come from this protocol.
+          4 C random-access storage, or straight into 4.6.
         at: ["steristore_cold"]
     inputs:
       - item: MagStrep Strep-Tactin XT
@@ -1112,13 +1108,10 @@ workflows:
       - item: EDTA/DTT-tolerant IMAC bead
         spec: "only if the construct is His-tagged: PureCube Ni-INDIGO (20 mM EDTA/DTT) or Pierce High-Capacity Ni-IMAC. Plain Ni-NTA strips in a cell-free reaction"
     note: >
-      The BioShake resuspends beads between washes without the plate leaving
-      the Bravo deck — 200-3,000 rpm on a 2.0 mm orbit, right next to the
-      magnet. This is the most expensive hour on the system: at 96 lysates per
-      hour it is the dominant cost in the E. coli route, and heat lysis at 95 C
-      in a 96 block removes it entirely, 14 h to 2.1 h. Bead separation is the
-      Bravo's job, not the Magniflex's — despite the name, a Cavro Magni Flex
-      is a 2/4/8-channel pipetting framework with piston pumps and no magnet.
+      At 96 lysates an hour this is the dominant cost in the E. coli route.
+      Heat lysis at 95 C in a 96 block removes it, 14 h to 2.1 h. Bead
+      separation is the Bravo's job: a Cavro Magni Flex is a piston-pump
+      pipetting framework with no magnet.
     blocked: >
       Not milligrams. Crystallography protein cannot come from here.
 
@@ -1132,6 +1125,10 @@ workflows:
     deck: [multiflo, pherastar, lynx]
     holds: [microserve, ambistore]
     gives: concentration, nucleic-acid carryover, aggregation — and a normalised plate
+    summary: >-
+      Concentration, nucleic-acid carryover and aggregation from one plate on
+      one reader, then concentration normalised across the plate by
+      volume-verified pipetting. Band identity still needs a gel.
     scale: 384 per plate
     time: 30 min
     input: "The eluted plate, plus one detection reagent per question"
@@ -1142,11 +1139,11 @@ workflows:
       - step: >-
           Concentration
         hand: >-
-          A280 on a spectrophotometer, a sample at a time, and a reading that depends on
-          how many tryptophans the design happens to have.
+          A280 on a spectrophotometer, a sample at a time, and a reading that
+          depends on how many tryptophans the design happens to have.
         deck: >-
-          Split-GFP or HiBiT reagent from the bulk dispenser, read against a standard
-          curve carried on the same plate - so designs are comparable with each other.
+          Split-GFP or HiBiT reagent from the bulk dispenser, read against a
+          standard curve carried on the same plate.
         at: ["multiflo", "pherastar"]
         t: "3 min a plate"
       - step: >-
@@ -1154,33 +1151,33 @@ workflows:
         hand: >-
           A260/A280 on the same instrument, sample by sample.
         deck: >-
-          An aliquot into a UV-transparent plate, read in the same pass as everything
-          else.
+          An aliquot into a UV-transparent plate, read in the same pass as
+          everything else.
         at: ["multiflo", "pherastar"]
       - step: >-
           Aggregation
         hand: >-
           SEC, which costs a column run per sample.
         deck: >-
-          An FP tracer added and polarisation read. A rise against the monomer control
-          is the flag. It detects aggregation, not a change of oligomer state.
+          An FP tracer added and polarisation read. A rise against the monomer
+          control is the flag. It detects aggregation, not a change of
+          oligomer state.
         at: ["multiflo", "pherastar"]
       - step: >-
           Normalise the plate before any assay sees it
         hand: >-
-          Work out a dilution per well and pipette it. The plate is normalised on paper.
+          A dilution calculated and pipetted per well, against nominal volume.
         deck: >-
-          An in-line flow sensor on every channel measures what was actually delivered,
-          so the plate is normalised by measurement rather than by nominal volume. 1 uL
-          minimum, 2 uL at 2% CV.
+          An in-line flow sensor on every channel measures what was actually
+          delivered, so the plate is normalised by measurement. 1 uL minimum,
+          2 uL at 2% CV.
         at: ["lynx"]
       - step: >-
           Band identity
         hand: >-
           A gel.
         deck: >-
-          Still a gel, on a subset, off the deck. Purity in that sense is the one
-          question this protocol cannot answer.
+          Still a gel, on a subset, off the deck.
         at: ["offline"]
     inputs:
       - item: GFP1-10, or LgBiT + furimazine
@@ -1190,16 +1187,8 @@ workflows:
       - item: FP tracer
         spec: "fluorescein or TAMRA; doubles as the aggregation readout"
     note: >
-      Concentration from split-GFP, HiBiT or A280; carryover from A260/A280;
-      aggregation by fluorescence polarisation. Purity as band identity still
-      needs a gel on a subset, offline. The Lynx then normalises concentration
-      across the plate before anything reaches an assay — 1 uL minimum, 2 uL at
-      2% CV — so D3's concentration series starts from a flat plate rather than
-      from whatever each well happened to express. Volume Verified Pipetting
-      is what makes that worth doing: an in-line flow sensor on every channel
-      measures what was actually delivered, per channel, in real time, so a
-      normalised plate is measured rather than nominal and the per-well
-      correction can be logged against the design.
+      The normalised plate is what 4.9's concentration series starts from, and
+      the per-well correction is logged against the design.
 
   - id: '4.7'
     name: Binding — the assay ladder
@@ -1211,6 +1200,10 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: a binding signal per well
+    summary: >-
+      One of four homogeneous formats, built acoustically at 384 or 1536,
+      developed, sealed, equilibrated and read once. NanoBiT runs on crude
+      cell-free; HTRF, AlphaScreen and FP each need protein in hand.
     scale: 384 routine, 1536 reachable
     time: 1-2 h
     input: "Protein and a tagged target, with one format's detection reagents"
@@ -1221,18 +1214,19 @@ workflows:
       - step: >-
           Pick the format
         hand: >-
-          Four homogeneous formats, and the choice is the same at either scale.
+          Four homogeneous formats, and the choice is the same at either
+          scale.
         deck: >-
-          NanoBiT reads straight out of crude cell-free and needs no purification at
-          all; HTRF, AlphaScreen and FP each need protein in hand.
+          NanoBiT reads straight out of crude cell-free and needs no
+          purification. HTRF, AlphaScreen and FP each need protein in hand.
         at: ["offline"]
       - step: >-
           Build the plate
         hand: >-
           Multichannel into 384. 1536 is not realistic by hand.
         deck: >-
-          Acoustic, so protein, target and controls land at 384 or 1536 for the same
-          three minutes it would cost at 96.
+          Acoustic, so protein, target and controls land at 384 or 1536 for
+          the same three minutes it would cost at 96.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1254,8 +1248,7 @@ workflows:
         hand: >-
           A plate at a time on a shared reader.
         deck: >-
-          Eight minutes a TR-FRET plate, three if the format is luminescent. 150 plates
-          in a 20 h day is the ceiling that matters here, not the liquid handler's 75.
+          Eight minutes a TR-FRET plate, three if the format is luminescent.
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
     inputs:
@@ -1275,10 +1268,8 @@ workflows:
       - name: Fluorescence polarisation
         note: "needs a ~10x mass ratio, so peptides and small molecules only"
     note: >
-      The Echo builds the plate, so 384 and 1536 cost the same deck time as 96.
-      Every format here is tipless on the way in and one read on the way out —
-      this is the cheapest thing the foundry does per design, and it is why the
-      ceiling that matters is the reader's 150 plates, not the Bravo's 75.
+      Tipless on the way in and one read on the way out, so the ceiling here
+      is the reader's 150 plates a day rather than the Bravo's 75.
     blocked: >
       All four need protein in hand.
 
@@ -1292,21 +1283,25 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: selectivity margin and IC50
+    summary: >-
+      Three control columns - a counter-target homolog, a hotspot point-mutant
+      of the target, and a non-binder from an unrelated campaign - added to
+      the plate 4.7 already built, plus a competitor titration where an IC50
+      is wanted.
     scale: same plate as 4.7
     time: 1-2 h
     input: "The binding plate, plus a homolog, a hotspot point-mutant and a non-binder control"
     output: "A selectivity margin per design: on-target signal against each control"
-    cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — but it is three extra columns on 4.7's plate, so in practice it costs nothing new"}
+    cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — three extra columns on 4.7's plate and one read"}
     gates: [D6]
     steps:
       - step: >-
           Lay three control columns onto the binding plate
         hand: >-
-          Three more columns to pipette, and a second plate once the first is full.
+          Three more columns to pipette, and a second plate once the first is
+          full.
         deck: >-
-          Acoustic, onto the plate 4.7 already built: the counter-target homolog, a
-          hotspot point-mutant of your own target, and a non-binder control from an
-          unrelated campaign.
+          Acoustic, onto the plate 4.7 already built.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1314,15 +1309,15 @@ workflows:
         hand: >-
           A serial dilution, with the carryover a serial dilution brings.
         deck: >-
-          Built acoustically into the same destination plate, from one titrant source.
+          Built acoustically into the same destination plate, from one titrant
+          source.
         at: ["echo"]
       - step: >-
           Develop, seal and equilibrate
         hand: >-
           As 4.7, on a plate of its own.
         deck: >-
-          As 4.7, on the same plate - which is why the counter-screen costs almost
-          nothing new.
+          As 4.7, on the same plate.
         at: ["multiflo", "plateloc"]
       - step: >-
           Read in one pass
@@ -1337,9 +1332,7 @@ workflows:
         hand: >-
           On-target signal against each control, per design.
         deck: >-
-          The same, off the deck. The hotspot mutant is the only one of the three
-          controls that catches a binder that found the wrong face; a homolog alone
-          cannot tell you that.
+          The same, off the deck.
         at: ["offline"]
     inputs:
       - item: Counter-target
@@ -1349,9 +1342,8 @@ workflows:
       - item: Non-binder control
         spec: "a design against an unrelated target, carried on the same plate"
     note: >
-      Three extra columns on the binding plate: the counter-target, the
-      non-binder control, and the hotspot point-mutant of your own target. The
-      mutant is the only one of the three that catches a wrong-face binder.
+      The hotspot mutant is the only one of the three controls that catches a
+      binder that found the wrong face. A homolog alone cannot.
 
   - id: '4.9'
     name: Dose-response
@@ -1363,6 +1355,10 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: KD or IC50 per hit
+    summary: >-
+      The dilution series is built acoustically in the destination plate from
+      a single titrant source, backfilled to constant volume, read as one
+      plate and fitted to a KD or IC50.
     scale: 384 per plate
     time: 1-2 h
     input: "Hits from 4.7, and one Echo source plate of titrant"
@@ -1373,12 +1369,11 @@ workflows:
       - step: >-
           Build the dilution series
         hand: >-
-          Serial pipetting down the plate: tip-to-tip carryover, and even spacing
-          whether or not the curve wants it.
+          Serial pipetting down the plate: tip-to-tip carryover, and even
+          spacing whether or not the curve wants it.
         deck: >-
-          Built acoustically in the destination from a single titrant source plate. No
-          serial step, so no carryover, and the spacing can be non-linear where the
-          interesting part of the curve is.
+          Built acoustically in the destination from a single titrant source.
+          No serial step, so no carryover, and the spacing can be non-linear.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1400,8 +1395,7 @@ workflows:
         hand: >-
           A plate at a time on a shared reader.
         deck: >-
-          One plate - the whole series fits on it - scheduled against everything else in
-          flight.
+          One plate - the whole series fits on it.
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
       - step: >-
@@ -1414,9 +1408,6 @@ workflows:
     inputs:
       - item: One Echo source plate of titrant
         spec: "the series is built acoustically in the destination; no serial dilution"
-    note: >
-      The dilution series is built acoustically in the destination plate. No
-      serial pipetting, no tip-to-tip carryover, non-linear spacing if you want it.
 
   - id: '4.10'
     name: Thermal stability
@@ -1428,6 +1419,10 @@ workflows:
     deck: [plateloc, atc, xpeel, pherastar]
     holds: [ambistore]
     gives: residual binding after a temperature ladder
+    summary: >-
+      4.7 built once and split across four plates, held at four temperatures
+      at the same time, then read for residual binding. Four points, not a
+      melt.
     scale: 384 per plate
     time: 3 h
     input: "A sealed assay plate, and the binding reagents it is read with"
@@ -1454,8 +1449,8 @@ workflows:
         hand: >-
           One block, so the ladder is four runs one after another.
         deck: >-
-          Four blocks running independent programs, so the ladder costs one pass rather
-          than four.
+          Four blocks running independent programs, so the ladder costs one
+          pass.
         at: ["atc"]
       - step: >-
           Peel
@@ -1469,8 +1464,8 @@ workflows:
         hand: >-
           Four reads, and still four points.
         deck: >-
-          Four reads. Four points, not a melt: neither cycler has optical detection, so
-          a Tm has nowhere to be read on this system.
+          Four reads. Neither cycler has optical detection, so a Tm cannot be
+          read on this system.
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
     inputs:
@@ -1492,6 +1487,10 @@ workflows:
     deck: [echo, bravo, multiflo, bioshake, cytomat, a4s, offline]
     holds: [steristore_cold, microserve, ambistore]
     gives: transformants in liquid — a pool, or one well per design
+    summary: >-
+      The 45-second heat shock runs as a plate move between the Bravo's 4 C
+      and 42 C deck nests, followed by recovery and outgrowth in liquid.
+      Plating is for titre and QC; nothing picks a colony.
     scale: 96 per plate
     time: ~2 h, plus an hour of recovery
     input: "Assembled DNA and chemically competent cells, both held cold"
@@ -1520,9 +1519,7 @@ workflows:
         hand: >-
           A water bath and a stopwatch.
         deck: >-
-          A plate move from the 4 C nest to the 42 C nest and back. A single block ramps
-          at about 12 K/min and would take three minutes to cross; a cycler in another
-          cart cannot time it at all.
+          A plate move from the 4 C nest to the 42 C nest and back.
         at: ["bravo"]
         t: "45 s at 42 C"
       - step: >-
@@ -1530,8 +1527,8 @@ workflows:
         hand: >-
           Add recovery medium, shake at 37 C for an hour.
         deck: >-
-          Bulk dispense immediately after the pulse, then shaking on the deck for about
-          an hour.
+          Bulk dispense immediately after the pulse, then shaking on the deck
+          for about an hour.
         at: ["multiflo", "bioshake"]
         t: "about 1 h"
       - step: >-
@@ -1539,16 +1536,15 @@ workflows:
         hand: >-
           Flasks, or a shaking block.
         deck: >-
-          A shaking incubator position, scheduled with the rest of the day.
+          One shaking incubator position, scheduled with the rest of the day.
         at: ["cytomat"]
       - step: >-
           Titre, QC and sequence
         hand: >-
           Plate a dilution series, count, pick colonies, miniprep.
         deck: >-
-          Plates are lidded on deck and the dilution series is for counting and checking
-          only. Nothing here picks a colony, so no step returns a clone from agar back
-          to liquid.
+          Plates are lidded on deck and the dilution series is for counting
+          and checking only. No step returns a clone from agar back to liquid.
         at: ["a4s", "offline"]
     inputs:
       - item: Chemically competent cells
@@ -1561,14 +1557,10 @@ workflows:
         spec: "plating is in scope for titre and QC, lidded on the a4s. Colony picking is not — nothing returns a clone to liquid"
     ends: plating for titre and QC, and sequencing — nothing picks a colony
     note: >
-      The Bravo carries TWO temperature-controlled deck nests, held at 4 C and
-      42 C. The 45-second pulse is a plate move between them, which is the only
-      way to get it: a single block ramps at 12 K/min and would take about three
-      minutes to go from 4 C to 42 C, and a thermal cycler in another RAC cannot
-      time it at all. Two fixed-temperature positions, one move. Transformation
-      and plating are in scope on the RAC; colony picking is not, so plating is
-      for titre and QC. This is why the pET21b/29b/22b/28a and pSB4k5 backbones
-      in reference/constructs.md are specified as they are.
+      A single block ramps at about 12 K/min and takes three minutes to cross
+      4 C to 42 C; a cycler in another cart cannot time the pulse at all. Two
+      fixed-temperature nests and one plate move is the only way to get 45
+      seconds.
 
   - id: '4.11'
     name: Crystallisation screening
@@ -1580,6 +1572,10 @@ workflows:
     deck: [offline, echo, offline]
     holds: [ambistore]
     gives: nL drops in condition matrices
+    summary: >-
+      Acoustic sitting drops at 1536 against condition matrices, apo or
+      co-crystallised, lidded and held on the carousel. Protein comes in from
+      offline expression at milligram scale, and scoring is by hand.
     scale: 1536
     time: hours to set, weeks to grow
     input: "Purified protein at >=10 mg/mL from offline expression, and commercial screens"
@@ -1590,19 +1586,18 @@ workflows:
       - step: >-
           Make the protein
         hand: >-
-          Flask expression and column purification to milligram scale at 10 mg/mL or
-          better.
+          Flask expression and column purification to milligram scale at 10
+          mg/mL or better.
         deck: >-
-          Off the deck. Bead purification reaches micrograms and the gap is not close:
-          this protocol screens crystallisation protein, it does not make it.
+          Off the deck. Bead purification reaches micrograms.
         at: ["offline"]
       - step: >-
           Set the drops
         hand: >-
           A dedicated drop-setter, or by hand at 96.
         deck: >-
-          Acoustic sitting drops at 1536, protein against condition, apo or co-
-          crystallised. Eighty trays is 11.5 h on-system.
+          Acoustic sitting drops at 1536, protein against condition. Eighty
+          trays is 11.5 h on-system.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1610,8 +1605,8 @@ workflows:
         hand: >-
           A shelf, and a list of which tray is where.
         deck: >-
-          A lid, never a seal - both sealers are thermal and a 200 nL drop has no
-          thermal mass to survive either. Trays sit on a carousel that returns one in as
+          A lid, never a seal - both sealers are thermal and a 200 nL drop has
+          no thermal mass to survive either. The carousel returns a tray in as
           little as 12 seconds.
         at: ["ambistore"]
         t: "weeks to grow"
@@ -1620,8 +1615,7 @@ workflows:
         hand: >-
           A microscope. Eighty trays is 48.9 h of hand scoring.
         deck: >-
-          Still by hand. The imager cart is not quoted, and it is the single thing
-          standing between this protocol and running unattended.
+          Still by hand. The imager cart is not quoted.
         at: ["offline"]
     inputs:
       - item: Protein at >=10 mg/mL
@@ -1637,15 +1631,9 @@ workflows:
       Needs the Echo 6XX, not the 525 — the 525 cannot do DMSO, 1536, or the
       drop volumes this needs. Imagers and automated scoring are unquoted.
     note: >
-      Purified protein at milligram scale and 10+ mg/mL comes in from offline
-      expression. Then: drop setting, co-crystallisation against soaking, and
-      fragment screening from DMSO stocks. A tray with drops already in it is
-      closed with a lid, not a seal — both sealers on the system are thermal
-      (PlateLoc 30-200 C, a4s 100-195 C) and a 200 nL drop has no thermal mass
-      to survive either. Trays live in the AmbiStore, which is why that unit
-      carries 216 standard positions and is delivered by a carousel that
-      returns a plate in as little as 12 seconds: a rotating tray library is
-      exactly the access pattern it is built for.
+      PlateLoc runs 30-200 C and the a4s 100-195 C, which is why a tray with
+      drops in it is lidded. Trays live in the AmbiStore: 216 standard
+      positions on a carousel.
 
   - id: '4.12'
     name: Compound and fragment screening
@@ -1657,6 +1645,10 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore]
     gives: hit list from a compound library
+    summary: >-
+      The 4.7 assay spine with a DMSO compound library under it. Acoustic and
+      tipless at 1536, read as one plate, reported as percent effect against
+      the plate's own controls.
     scale: 1536
     time: 1-2 h
     input: "A compound library in DMSO, and the 4.7 assay spine"
@@ -1669,8 +1661,8 @@ workflows:
         hand: >-
           A pin tool or a multichannel, with the carryover a pin tool brings.
         deck: >-
-          Acoustic and tipless at 1536. DMSO transfer needs the 6XX-series dispenser;
-          the 525 cannot do it.
+          Acoustic and tipless at 1536. DMSO transfer needs the 6XX-series
+          dispenser; the 525 cannot do it.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1678,30 +1670,33 @@ workflows:
         hand: >-
           Multichannel, and 384 at best.
         deck: >-
-          The same assay spine as 4.7, built acoustically on top of the compound.
+          The same assay spine as 4.7, built acoustically on top of the
+          compound.
         at: ["echo"]
       - step: >-
           Develop, seal and equilibrate
         hand: >-
           As 4.7.
         deck: >-
-          As 4.7 - the same reagents off a different source plate.
+          As 4.7, the same reagents off a different source plate.
         at: ["multiflo", "plateloc"]
       - step: >-
           Read
         hand: >-
           Four 384 plates.
         deck: >-
-          One 1536 plate, at the same plate cost as 4.7 for four times the wells.
+          One 1536 plate, at the same plate cost as 4.7 for four times the
+          wells.
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
       - step: >-
           Report, and put the library back
         hand: >-
-          Percent effect per compound; the source plate goes back to a freezer.
+          Percent effect per compound; the source plate goes back to a
+          freezer.
         deck: >-
-          Percent effect against the plate's own controls, and the compound source plate
-          returns to ambient storage between runs.
+          Percent effect against the plate's own controls, and the compound
+          source plate returns to ambient storage between runs.
         at: ["ambistore"]
     inputs:
       - item: Compound plates in DMSO
@@ -1709,9 +1704,7 @@ workflows:
       - item: The 4.7 reagents
         spec: "same spine, different source plate"
     note: >
-      Essentially free once 4.7 works, and it is what makes the foundry useful
-      to labs that are not designing proteins at all. Compound source plates sit
-      in the AmbiStore between runs.
+      It runs on 4.7's reagents and 4.7's read. Only the source plate changes.
 
   - id: CF2H
     name: Cell-free two-hybrid screen
@@ -1724,6 +1717,11 @@ workflows:
     deck: [echo, multiflo, bravo, plateloc, pherastar]
     holds: [microserve, steristore_cold, ambistore]
     gives: a rank, not a number — fold-activation per design
+    summary: >-
+      Expression and binding in one well, with no purified protein on either
+      side. CI-fusion fragments and the reporter go down first, the cold
+      extract master mix on top, and sfGFP fold-activation is read after 4-8
+      h.
     scale: 36 designs per 384 plate, in triplicate
     time: 4-8 h
     input: "CI-fusion fragments, the reporter plasmid and a dRecBCD extract"
@@ -1736,9 +1734,8 @@ workflows:
         hand: >-
           Pipette the fragments and the reporter into each well.
         deck: >-
-          Acoustic: CI-fusion fragments normalised to 50 nM and the reporter plasmid to
-          5 nM final. DNA before the cold master mix is what makes an ambient-deck
-          sequence survivable.
+          Acoustic: CI-fusion fragments normalised to 50 nM and the reporter
+          plasmid to 5 nM final. DNA goes down before the cold master mix.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1746,9 +1743,9 @@ workflows:
         hand: >-
           On ice, by multichannel.
         deck: >-
-          The 96-channel head into 384, which is four offset quadrant transfers and 32
-          minutes of the system bottleneck. If this mix can be made acoustic it drops to
-          three.
+          The 96-channel head into 384, which is four offset quadrant
+          transfers and 32 minutes of the system bottleneck. Acoustic transfer
+          of this mix would drop it to three.
         at: ["bravo"]
         t: "32 min at 384"
       - step: >-
@@ -1756,16 +1753,16 @@ workflows:
         hand: >-
           Multichannel from a reservoir.
         deck: >-
-          Bulk dispense. In the streptavidin format the pre-mixed biotinylated target
-          goes in here at 150 nM.
+          Bulk dispense. In the streptavidin format the pre-mixed biotinylated
+          target goes in here at 150 nM.
         at: ["multiflo"]
       - step: >-
           Seal and hold while it expresses and binds
         hand: >-
           Seal, then incubate for 4-8 h.
         deck: >-
-          Thermal seal, then ambient storage while expression and binding run in the
-          same well.
+          Thermal seal, then ambient storage while expression and binding run
+          in the same well.
         at: ["plateloc", "ambistore"]
         t: "4-8 h"
       - step: >-
@@ -1773,8 +1770,8 @@ workflows:
         hand: >-
           A plate on a shared reader.
         deck: >-
-          Three minutes a plate, converted to mean-equivalent units against the FITC
-          standard so the numbers survive a change of reader.
+          Three minutes a plate, converted to mean-equivalent units against
+          the FITC standard.
         at: ["pherastar"]
         t: "3 min a plate"
     inputs:
@@ -1794,12 +1791,9 @@ workflows:
       Three offline components that do not exist yet: the pRM/OR3* sfGFP
       reporter plasmid, the CI(1-92)+GGSx5 cassette, and a dRecBCD extract.
     note: >
-      No purified protein on either side. Dispense every DNA component before
-      the cold master mix — that ordering is what makes an ambient-deck
-      sequence survivable. Nothing weaker than ~100 nM is detected. Note the
-      cost: this is the only binding workflow that puts the Bravo in the chain,
-      and at 384 that single step costs 32 min of the system bottleneck against
-      3 min on the Echo. If the cold master mix can be acoustic, move it.
+      Nothing weaker than ~100 nM is detected. This is the only binding
+      workflow with the Bravo in the chain: at 384 the master mix step costs
+      32 minutes of the system bottleneck against 3 minutes on the Echo.
 
 # The loops. Section 5 of capabilities.md.
 # where: compute (yours to build) · rac (on the Ginkgo) · offrac (not there yet)

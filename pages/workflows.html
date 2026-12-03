@@ -34,6 +34,11 @@
     .tabs,.next,.skip,.topbar{display:none !important}
     details{display:block !important}
     details > *{display:revert !important}
+    /* Chrome hides a shut <details> through ::details-content rather than
+       through display, so the two rules above leave the step-by-step panels
+       shut on paper. */
+    details::details-content{content-visibility:visible !important;
+      display:block !important}
     details .ddb,details .why,details .gitems{display:block !important}
     .bd[hidden]{display:block !important}
     .lbd[hidden]{display:block !important}
@@ -268,7 +273,7 @@
         transition:transform .15s}
   .wf.open .chev{transform:rotate(45deg)}
   .bd{padding:2px 14px 13px;border-top:1px solid var(--rule);margin:0 0 0 0}
-  .bd > h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);
+  .bd > h4,.proto > h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);
            font-weight:500;margin:15px 0 0}
   .wf .id{color:var(--ink-dim);font-size:11.5px;font-variant-numeric:tabular-nums}
   /* minmax(0,...) lets the name column shrink below its longest word, so the
@@ -399,6 +404,22 @@
       font-size:12.5px;line-height:1.45}
   .io dt{font-weight:500;white-space:nowrap}
   .io dd{margin:0;color:var(--ink-dim)}
+
+  /* The open card is a description. One paragraph, then what it takes and
+     hands back, then the deck chain and what it costs. The procedure - the
+     materials, the bench-against-deck steps and the readout - is behind the
+     disclosure below, because on fifteen cards it was most of the page. */
+  .wfsum{font-size:13.5px;line-height:1.5;margin:11px 0 0}
+  .proto{margin-top:13px;border-top:1px solid var(--rule);padding-top:10px}
+  .proto > summary{font-size:12.5px;font-weight:500;color:var(--accent);
+       cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px}
+  .proto > summary::-webkit-details-marker{display:none}
+  .proto > summary::before{content:"+";font-size:14px;line-height:1;width:12px;
+       text-align:center}
+  .proto[open] > summary::before{content:"\2212"}
+  .proto > summary:hover{text-decoration:underline}
+  .proto > h4:first-of-type{margin-top:11px}
+  .proto .meta{margin-top:9px}
 
   /* a disclosure used wherever the surface should stay short */
   .pnote,.gdet{margin-top:7px}
@@ -1142,7 +1163,7 @@
   const proc = w => {
     const st = w.steps || [];
     if (!st.length) return '';
-    return '<h4>Bench against the deck</h4><ol class="steps">' + st.map(x => {
+    return '<ol class="steps">' + st.map(x => {
       const at = Array.isArray(x.at) ? x.at : (x.at ? [x.at] : []);
       return `<li>
         <div class="sname"><b>${esc(x.step)}</b>
@@ -1185,26 +1206,30 @@
           ${gates}
           <span class="st">${esc(w.scale)}</span>
         </div>
+        <p class="wfsum">${esc(w.summary)}</p>
         <dl class="io">
           <dt>Input</dt><dd>${esc(w.input)}</dd>
           <dt>Output</dt><dd>${esc(w.output)}</dd></dl>
         ${fmts ? `<h4>Formats</h4><ul class="fmts">${fmts}</ul>` : ''}
         ${figS(w, ph.c)}
-        <h4>Materials</h4>
-        <dl class="mats">${w.inputs.map(x =>
-          `<dt>${esc(x.item)}</dt><dd>${esc(x.spec)}</dd>`).join('')}</dl>
-        ${proc(w)}
-        <h4>Expected outcome</h4>
-        ${figO(w, ph.c)}
         <h4>On the deck</h4>
         <div class="chain">${chain(w)}</div>
         ${holds(w)}
-        <div class="meta"><span><b>${esc(w.gives)}</b></span>
-          ${w.protocol ? `<span>${esc(w.protocol)}</span>` : ''}</div>
         ${cost(w)}
-        ${w.note ? `<h4>Why it is this way</h4><p class="body">${esc(w.note)}</p>` : ''}
         ${w.ends ? `<div class="ends">Hands off to ${esc(w.ends)}</div>` : ''}
         ${w.blocked ? `<p class="warn">${esc(w.blocked)}</p>` : ''}
+        <details class="proto">
+          <summary>Step-by-step protocol</summary>
+          <h4>Materials</h4>
+          <dl class="mats">${w.inputs.map(x =>
+            `<dt>${esc(x.item)}</dt><dd>${esc(x.spec)}</dd>`).join('')}</dl>
+          <h4>Procedure</h4>
+          ${proc(w)}
+          <h4>Expected outcome</h4>
+          ${figO(w, ph.c)}
+          ${w.note ? `<h4>Notes</h4><p class="body">${esc(w.note)}</p>` : ''}
+          ${w.protocol ? `<p class="meta">${esc(w.protocol)}</p>` : ''}
+        </details>
       </div>
     </article>`;
   };

@@ -240,7 +240,10 @@ def check(gates, stages, protos, progs):
         for gid in w.get("gates", []):
             if gid not in gates:
                 errs.append(f"workflow {wid!r}: unknown gate {gid!r}")
-        for k in ("name", "sub", "gives", "scale", "time"):
+        # summary: is the card's open state. The procedure is behind a
+        # disclosure below it, so a workflow without one opens on a tags row
+        # and nothing a reader can use.
+        for k in ("name", "sub", "gives", "scale", "time", "summary"):
             if not w.get(k):
                 errs.append(f"workflow {wid!r} is missing {k!r}")
         # every workflow states, in one plain line each, what it takes and
