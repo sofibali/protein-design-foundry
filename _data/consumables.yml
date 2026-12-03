@@ -48,12 +48,17 @@ counts:
   categories: 13, plus three appendices that are not consumable categories -
     `tools`, `equipment` and `bench_consumables`
   confirmed: 19
-  proposed: 9
+  proposed: 11
   unverified: 12
-  gap: 51
+  gap: 50
   to_build: 3
   equipment: 8
   bench_consumables: 3
+  # 2026-12-02 (later): Rainin chosen as the pipette brand, which also
+  # settles bench-tips-manual - the one row in the file that was blocked
+  # on another row rather than on a search. gap 51 -> 50, proposed 9 -> 11
+  # (pipettes-manual and pipettes-training move stated -> proposed now that
+  # they carry part numbers).
   # 2026-12-02: gaps 62 -> 51. Nine labware, seal and tip rows got a proposed
   # default and two moved gap -> unverified, where the search established the
   # CONSTRAINT but no part number (magnet-compatible-96, elution-plate). A row
@@ -3226,19 +3231,42 @@ equipment:
     category: equipment
     count: 1 set
     on_deck: false
-    must_accept: standard disposable tips - see bench_consumables
+    must_accept: Rainin LTS LiteTouch tips - see bench-tips-manual
     needed_for:
       - {protocol: '4.1', why: "stated - the resuspension addition is explicitly off the deck"}
       - {protocol: '4.3', why: "stated in the protocol's own consumables line"}
-    status: stated
+    vendor: Rainin (Mettler-Toledo)
+    tip_system: LTS LiteTouch
+    cat: see set_contents
+    set_contents:
+      - {item: L-2XLS+ single-channel 0.1-2 uL, cat: '17014393', qty: 1}
+      - {item: L-20XLS+ single-channel 2-20 uL, cat: '17014392', qty: 1}
+      - {item: L-200XLS+ single-channel 20-200 uL, cat: '17014391', qty: 1}
+      - {item: L-1000XLS+ single-channel 100-1000 uL, cat: '17014382', qty: 1}
+      - {item: L12-20XLS+ 12-channel 2-20 uL, cat: 'confirm with vendor', qty: 1}
+      - {item: L12-200XLS+ 12-channel 20-200 uL, cat: '17013810', qty: 1}
+    alt_cat: 'PL-LTS 2/20/200/1000 four-pipette start kit, Material No. 30579367'
+    status: proposed
     checked: 2026-12-02
+    source: https://www.mt.com/us/en/home/products/pipettes/rainin-pipettes/manual-pipettes/single-channel-pipettes/L-200XLS.html
     note: >-
-      REQUESTED 2026-12-02. A working set spans roughly P2, P20,
-      P200 and P1000 single-channel plus an 8- or 12-channel at P20 and P200,
-      which is what makes a 96-well plate handleable by hand when the deck is
-      busy or down. The tip line has to match the pipette brand: tips are not
-      interchangeable across manufacturers in practice, and buying the
-      pipettes decides the tip part number for the life of the pipettes.
+      RAININ CONFIRMED 2026-12-02 as the brand, which settles bench-tips-manual
+      with it. Pipet-Lite XLS+ on the LTS tip system: LTS tips seat without
+      being hammered on, which is the ergonomic argument, but the operational
+      argument is that LTS is a proprietary shank - a Gilson or Eppendorf tip
+      will not fit an LTS pipette and vice versa. That is the lock-in, and it
+      is now chosen deliberately rather than inherited.
+      Part numbers: 17014391 (L-200XLS+) is off the Mettler-Toledo product page
+      and is the firmest. 17014392, 17014393, 17014382 and 17013810 come from a
+      2021 institutional price list and a Mettler-Toledo catalogue page found by
+      search, so they are PROPOSED and want confirming on the quote.
+      12-channel rather than 8-channel at both volumes: every plate on this deck
+      is SBS 96 or 384, where 12 channels fills a row in one stroke and 8 fills
+      a column - and the deep-well block and the PCR plates are both addressed
+      by row in the sample protocols.
+      The four-pipette PL-LTS start kit (30579367) covers the single-channel
+      half and bundles tips and hang-ups; the two multichannels are separate
+      lines either way.
 
   - id: pipettes-training
     name: Training pipette set, single and multichannel
@@ -3247,13 +3275,21 @@ equipment:
     on_deck: false
     needed_for:
       - onboarding anyone who will run or load a protocol
-    status: stated
+    vendor: Rainin (Mettler-Toledo)
+    tip_system: LTS LiteTouch
+    cat: see pipettes-manual set_contents
+    status: proposed
     checked: 2026-12-02
     note: >-
-      REQUESTED 2026-12-02. A second set kept for teaching, so
-      training does not take the working set out of service and a miscalibrated
-      training pipette never ends up in a run. Same brand as pipettes-manual
-      so the tips are shared; that is the whole argument for matching them.
+      REQUESTED 2026-12-02, Rainin CONFIRMED 2026-12-02. A second set kept for
+      teaching, so training does not take the working set out of service and a
+      miscalibrated training pipette never ends up in a run. Identical to
+      pipettes-manual line for line, which is the whole argument for matching
+      them: one tip part number serves both sets, and a trainee who moves to
+      the working set changes nothing about how they hold it.
+      Worth asking the vendor whether the second set can be quoted as a
+      duplicate of the first rather than priced separately - two identical sets
+      on one order is the ordinary case for a new lab.
 
 
 # `bench_consumables` is ordinary lab stock rather than automation
@@ -3284,22 +3320,35 @@ bench_consumables:
   - id: bench-tips-manual
     name: Manual pipette tips, bench
     category: bench_consumable
-    sizes: to match P2, P20, P200 and P1000 and the multichannels
-    filtered: decide per use - filtered for anything amplified
-    sterile: decide per use
+    sizes: 10, 200 and 1000 uL, covering L-2 / L-20 / L-200 / L-1000 and both multichannels
+    filtered: true
+    sterile: true
+    tip_system: LTS LiteTouch
     needed_for:
       - {protocol: '4.1', why: "stated - one resuspension addition per plate, off the deck"}
       - {protocol: '4.3', why: "stated in the protocol's own consumables line"}
-    vendor: ~
-    cat: ~
-    status: gap
+    vendor: Rainin (Mettler-Toledo)
+    cat: see set_contents
+    set_contents:
+      - {item: RT-L10F filtered LTS tip 20 uL max, cat: '17002928', pack: 960, pack_unit: tips (10 racks of 96)}
+      - {item: RT-L200F filtered LTS tip 200 uL, cat: '17002927', pack: 960, pack_unit: tips (10 racks of 96)}
+      - {item: RT-L1000F filtered LTS tip 1000 uL, cat: '17002920', pack: 768, pack_unit: tips (8 racks of 96)}
+    status: proposed
     checked: 2026-12-02
+    source: https://www.selectscience.net/product/rainin-pipette-tips-100-1000ul-filter-racked-pk768-lts-rt-l1000f
     note: >-
-      BLOCKED ON pipettes-manual, deliberately. Tip fit is brand-specific in
-      practice, so there is no part number to write until the pipettes are
-      chosen - and choosing the pipettes chooses this for years. Filtered tips
-      are worth defaulting to wherever PCR product is in the room, which on
-      this deck is 4.2, 4.13 and anything downstream of the oligo pool.
+      UNBLOCKED 2026-12-02 by the Rainin decision. Three sizes cover all six
+      pipettes: the 10 uL tip serves L-2, L-20 and the 12-channel 20, the 200
+      serves L-200 and the 12-channel 200, the 1000 serves L-1000.
+      Filtered and sterile throughout rather than per use. The earlier entry
+      left both to be decided per use; one tip line that is always safe is
+      cheaper to run than two lines and a judgement call at the bench, and this
+      deck has amplified product in 4.2, 4.13 and everything downstream of the
+      oligo pool. If an unfiltered line is ever wanted for bulk work the
+      non-filter equivalents are RT-L10 / RT-L200 / RT-L1000.
+      Check the catalogue prefix on the quote. RT- is the standard rack;
+      Mettler-Toledo also sells a visually similar TerraRack line as TR-L10F
+      and so on, which is a different product with a different part number.
 
   - id: bottles-media
     name: Laboratory bottles, borosilicate, with caps
