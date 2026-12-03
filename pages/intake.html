@@ -423,18 +423,6 @@ button.send.alt{background:transparent;color:var(--ink);border:1px solid var(--i
       </div>
     </div>
 
-    <div class="s" data-s="shape" data-for="idea caps">
-      <div class="k">What should it be?</div>
-      <div class="chips" data-g="shape">
-        <button type="button" class="c" data-v="inhibitor">Inhibitor</button>
-        <button type="button" class="c" data-v="chaperone">Crystallisation chaperone</button>
-        <button type="button" class="c" data-v="sensor">Biosensor</button>
-        <button type="button" class="c" data-v="degrader">Degrader handle</button>
-        <button type="button" class="c" data-v="reagent">Detection reagent</button>
-        <button type="button" class="c" data-v="unsure">Not sure</button>
-      </div>
-    </div>
-
     <div class="s" data-s="steps" data-for="pipeline caps">
       <div class="k">Share your experimental workflow</div>
       <div class="ahint">Add the protocol or experimental workflow you would want to
@@ -619,7 +607,7 @@ const TYPES = {
     goalHint: 'The problem, not the reagent.',
     goalNote: '',
     files: 'Or attach it, instead of typing it',
-    asks: ['shape'],
+    asks: [],
     route: false
   },
   pipeline: {
@@ -640,12 +628,12 @@ const TYPES = {
     goalNote: 'Are there specific needs, from plate types to experimental approaches, '
             + 'that you want to discuss whether the RACs can do?',
     files: 'Anything written down already',
-    asks: ['shape', 'scale', 'supply', 'expression', 'structure',
+    asks: ['scale', 'supply', 'expression', 'structure',
            'hotspot', 'homolog', 'assay', 'limits'],
     route: true
   }
 };
-const GROUPS = ['type','shape','scale','supply','expression','structure',
+const GROUPS = ['type','scale','supply','expression','structure',
                 'hotspot','homolog','assay','limits'];
 
 /* The five questions an idea answers instead of the single goal box. The
@@ -997,7 +985,15 @@ function plans() {
   }
   let ids = tail(R[route] || []);
   if (A.supply === 'you') { const i = ids.indexOf('4.6'); if (i > 0) ids = ids.slice(i); }
-  if (A.shape === 'chaperone' && W['4.11']) ids = ids.concat('4.11');
+  // 4.11 is crystallography and it is the only protocol the old "What should
+  // it be?" chips ever reached. Five of their six buttons did nothing at all,
+  // and for a project idea the route is not even computed, so the whole group
+  // was dead there. Removed 2026-12-02; this reads the words instead, which is
+  // where somebody proposing a chaperone says so anyway.
+  if (W['4.11'] && /crystal|chaperone|diffract|x-?ray|structure determination/i
+      .test(val('goal') + ' ' + val('a_what') + ' ' + val('a_how'))) {
+    ids = ids.concat('4.11');
+  }
   out.push({name, why, ids});
 
   // a second line worth offering
