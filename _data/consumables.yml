@@ -23,6 +23,8 @@
 
 meta:
   compiled: 2026-12-01
+  revised: 2026-12-02 - labware, seal and tip defaults proposed; off-deck
+    equipment and bench consumables added
   covers: fifteen workflows in _data/protocols.yml
   record: one orderable line - one vendor part number, or one named slot that
     does not have one yet
@@ -32,6 +34,10 @@ meta:
       sources disagree. No catalogue number is written
     gap: the protocol does not name the consumable at all
     to_build: does not exist yet and must be made or sourced first
+    proposed: a recommended default, chosen here rather than by a protocol.
+      The part number comes from a vendor page found by search on the date in
+      `checked:`, NOT read off that page directly - so it is one grade below
+      `confirmed` and must be checked before a purchase order
 
 # Recount with:
 #   python3 -c "import yaml,collections;d=yaml.safe_load(open('_data/consumables.yml'));\
@@ -39,11 +45,20 @@ meta:
 #   print(len(i), collections.Counter(x['status'] for x in i))"
 counts:
   items: 94
-  categories: 13, plus a one-entry `tool` appendix that is not a consumable
+  categories: 13, plus three appendices that are not consumable categories -
+    `tools`, `equipment` and `bench_consumables`
   confirmed: 19
-  unverified: 10
-  gap: 62
+  proposed: 9
+  unverified: 12
+  gap: 51
   to_build: 3
+  equipment: 8
+  bench_consumables: 3
+  # 2026-12-02: gaps 62 -> 51. Nine labware, seal and tip rows got a proposed
+  # default and two moved gap -> unverified, where the search established the
+  # CONSTRAINT but no part number (magnet-compatible-96, elution-plate). A row
+  # that went from "nothing known" to "here is exactly what would be wrong
+  # about a guess" has moved forward even though its `cat:` is still blank.
 
 
 # ---------------------------------------------------------------------------
@@ -107,28 +122,33 @@ labware:
     format: 384-well SBS
     wells: 384
     sbs: true
-    material: unspecified
-    optics: unspecified
-    surface: unspecified
+    material: polypropylene
+    optics: clear
+    surface: non-sterile
     instrument_qualified: [echo, ambistore]
     lidded: true
     slots: 1
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Beckman Coulter
+    cat: 001-14555
+    pack: 100
+    pack_unit: plates per case (10 per sleeve, 10 sleeves)
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: see echo-source-384pp
+    checked: 2026-12-02
     note: >-
-      4.1 outputs "a 384-well template plate, every well at the same
-      concentration" and names no plate. It then lives in the AmbiStore and is
-      returned to 4.3, 4.4 and 4.13, so it has to be a plate the carousel and
-      the Echo both accept - which probably means an Echo source plate, but the
-      protocol does not say that.
+      PROPOSED 2026-12-02: the same Echo-qualified 384PP as echo-source-384pp,
+      lidded. 4.1 names no plate, but the plate it produces goes to the
+      AmbiStore and comes back to 4.3, 4.4 and 4.13 as an Echo SOURCE, so it
+      has to be an Echo source plate - anything else makes the template
+      unreadable by the instrument that has to read it. Choosing the part
+      already in the inventory also means one plate line covers twelve
+      protocols instead of two lines covering the same twelve. The only reason
+      to deviate is if the template needs a seal rather than a lid for ambient
+      storage, which 4.1 does not say.
 
   - id: pcr-96
     name: 96-well PCR plate
@@ -142,27 +162,35 @@ labware:
     format: 96-well SBS
     wells: 96
     sbs: true
-    material: unspecified
-    optics: unspecified
+    material: polycarbonate frame
+    optics: clear frame, clear wells
     surface: unspecified
+    working_volume: 100 uL working, 200 uL well
     instrument_qualified: [atc96]
     lidded: false
     slots: 1
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Thermo Fisher Scientific
+    cat: AB2396
+    pack: 25
+    pack_unit: plates
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://www.thermofisher.com/order/catalog/product/AB2396
+    checked: 2026-12-02
     note: >-
-      The three 96-well ATC blocks take 10-100 uL. 4.13's 30 uL Golden Gate
-      assembly fits here and does not fit the 384 block - that is the whole
-      reason both block formats are on the system. No plate is named for any
-      of the five protocols.
+      PROPOSED 2026-12-02: the 96-well Armadillo, sibling of the confirmed
+      384-well AB3384. Two reasons beyond family tidiness. Its 100 uL working
+      volume sits exactly inside the 96 ATC block's stated 10-100 uL, so the
+      block's full range is usable rather than most of it. And a deck that
+      runs one plate family across both cyclers has one seal compatibility
+      question rather than two. Barcoded is BC2396, semi-skirted low profile
+      is AB2496, white wells AB3396. Coloured frames exist (AB2396Y/O and the
+      BC2596 series) and are worth considering for 4.3, where four plates of
+      four different temperatures are in flight at once and the frame colour
+      is the cheapest way to tell them apart by eye.
 
   - id: pcr-384-armadillo
     name: 384-well PCR plate
@@ -209,28 +237,37 @@ labware:
     format: 96 deep-well SBS
     wells: 96
     sbs: true
-    material: unspecified
+    material: polypropylene
     optics: n/a
-    surface: sterile required
+    surface: sterile
+    working_volume: 2 mL per well, V-bottom
     instrument_qualified: [cytomat, hig3, multiflo, a4s]
     lidded: false
     slots: 1.57
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Greiner Bio-One
+    cat: '780271'
+    pack: 1
+    pack_unit: plate, single-packed sterile (carton of 50; vendor pages disagree, see note)
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://shop.gbo.com/en/usa/products/bioscience/microplates/polypropylene-storage-plates/96-well-masterblock-2ml/780271.html
+    checked: 2026-12-02
     note: >-
-      `slots: 1.57` is the real cost: the Cytomat holds 22 standard OR 14
-      deep-well plates and is the only shaking position on the system, so
-      every deep-well block displaces 1.57 standard positions. 4.4's ceiling
-      of 14 concurrent cultures is a labware consequence. The block must also
-      survive 5000 g on the HiG3. No block is named.
+      PROPOSED 2026-12-02: MASTERBLOCK 2 mL, PP, V-bottom, STERILE. Sterile is
+      the whole decision here - 4.4 grows overnight cultures and the
+      non-sterile 780270 is the same plate without it, so the cheaper part is
+      the wrong part. CONFIRM THE PACK SIZE BEFORE ORDERING: the Greiner shop
+      page and the 2019 joint catalogue disagree, the catalogue showing pack
+      quantity 1 and case quantity 50 for a single-packed sterile item. At
+      1.57 Cytomat slots per block this is the item whose pack size actually
+      matters, because 14 concurrent cultures is the ceiling and a case of 50
+      is three and a half full runs. Bulk variants: 780280 non-sterile bulk,
+      780285 non-sterile five per bag, 780286 sterile five per bag (catalogue
+      only, not seen on a product page). HiG3 survival at 5000 g is NOT
+      confirmed by the vendor page and remains the open question on this row.
 
   - id: assay-384
     name: 384-well assay plate
@@ -243,27 +280,40 @@ labware:
     format: 384-well SBS
     wells: 384
     sbs: true
-    material: unspecified
-    optics: format-dependent - black for FP/TR-FRET, white for luminescence
-    surface: unspecified
+    material: polystyrene
+    optics: black 784900 for FP and TR-FRET, white 784904 for luminescence
+    surface: non-binding
     instrument_qualified: [echo, multiflo, plateloc, pherastar]
     lidded: false
     slots: 1
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Greiner Bio-One
+    cat: '784900'
+    alt_cat: '784904'
+    pack: 10
+    pack_unit: plates per bag
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://shop.gbo.com/en/usa/products/bioscience/microplates/non-binding-microplates/384-well-non-binding-microplates/784904.html
+    checked: 2026-12-02
     note: >-
-      The plate follows the format choice made in 4.7, and that choice is not
-      made yet. Black low-binding suits TR-FRET and FP; white suits NanoBiT.
-      One plate cannot serve both. See greiner-784900 for the black
-      non-binding candidate CF2H already determines.
+      PROPOSED 2026-12-02, and it resolves the format question rather than
+      waiting on it. 784900 (black) and 784904 (white) are the SAME small-
+      volume HiBase non-binding plate in two optics. Keeping both means the
+      well geometry, the seal, the Echo transfer and the PHERAstar focal
+      height are identical whichever assay 4.7 settles on, and only the optics
+      change - so the format decision stops being a labware decision and
+      becomes a one-line swap. 784900 is already confirmed for CF2H, so this
+      adds one part number, not two. Non-binding matters here beyond
+      convenience: Greiner advertises ultra-low non-specific binding for
+      proteins, and every assay in this group is a protein at low nM in a
+      plastic well. Barcoded white is 784904-012. The medium-binding white
+      LUMITRAC 784075 is the cheaper alternative and is the WRONG surface for
+      this deck. Greiner's page gives filling volume as 0.00 ml for 784904,
+      which is a data error, not a specification - the sibling 784076 is
+      4-25 uL working and that is unconfirmed for these two.
 
   - id: greiner-784900
     name: 384-well black non-binding small-volume HiBase microplate
@@ -305,26 +355,34 @@ labware:
     format: 1536-well SBS
     wells: 1536
     sbs: true
-    material: unspecified
-    optics: unspecified
-    surface: unspecified
+    material: polystyrene
+    optics: black 782900 for FP and TR-FRET, white 782904 for luminescence
+    surface: non-binding
     instrument_qualified: [echo6xx, multiflo, plateloc, pherastar]
     lidded: false
     slots: 1
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Greiner Bio-One
+    cat: '782900'
+    alt_cat: '782904'
+    pack: 15
+    pack_unit: plates
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://shop.gbo.com/en/usa/products/bioscience/microplates/non-binding-microplates/1536-well-non-binding-microplates/782900.html
+    checked: 2026-12-02
     note: >-
-      Assay only on this deck - 1536 is reachable because the Echo builds the
-      plate, and for the same deck time as 96. Gated on the Echo 6XX: the 525
-      cannot do 1536. No plate is named.
+      PROPOSED 2026-12-02: the 1536 members of the same non-binding family as
+      assay-384, black and white, so the whole assay stack is one surface
+      chemistry across both densities. HiBase, F-bottom, non-sterile, 15 per
+      pack. Greiner's page gives no filling volume for 782900 and these are
+      NOT branded Small Volume, unlike the 384s - so the well working volume
+      is an open item and it is the number that decides whether 4.12's Echo
+      transfer lands a usable assay. Get it from the datasheet before the
+      first 1536 run. Gated on the Echo 6XX regardless: the 525 cannot address
+      1536.
 
   - id: uv-star-384
     name: UV-transparent 384-well microplate
@@ -373,6 +431,7 @@ labware:
     material: unspecified
     optics: n/a
     surface: unspecified
+    working_volume: must be at or under 350 uL - the accessory's stated ceiling
     instrument_qualified: [bravo, bioshake]
     lidded: false
     slots: 1
@@ -383,13 +442,23 @@ labware:
     shelf_life: ~
     lead_time: unknown
     stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    status: unverified
+    source: https://automation.help.agilent.com/AutomationSolutionsKB14/Bravo%20User%20Guide/Accessories.07.10.html
+    checked: 2026-12-02
     note: >-
-      Bead separation is the Bravo's job and the plate has to sit on the deck
-      magnet with the right skirt height for the pin spacing. Not named in any
-      of the three protocols that need it.
+      DELIBERATELY STILL BLANK after a search on 2026-12-02. Agilent publishes
+      no compatibility list naming a plate for the Magnetic Bead Accessory,
+      and the skirt height against the pin spacing is exactly the dimension a
+      guess gets wrong. What the search did establish and what the row now
+      carries: the accessory is specified for volumes up to 350 uL, and its
+      footprint is larger than a standard platepad in both x and y, which is a
+      deck layout constraint as well as a plate one. Agilent's own published
+      workflows use a 96-well V-bottom or a skirted PCR plate - the PCR
+      cleanup note pairs Eppendorf PCR plates with a separate Invitrogen side
+      magnet, and the SISCAPA note uses V-bottom plates over a 24-pin array
+      (Novagen 71101-3). Neither is the deck magnet quoted here. ASK AGILENT
+      which plate the quoted accessory takes; it is one of the four vendor
+      questions already outstanding and costs nothing to add.
 
   - id: elution-plate
     name: Elution plate
@@ -399,26 +468,37 @@ labware:
     format: 96-well SBS
     wells: 96
     sbs: true
-    material: unspecified
+    material: polypropylene
     optics: n/a
-    surface: low-binding would be the sensible choice at microgram yields
+    surface: low-binding, and the SPECIFICATION MATTERS - see note
+    working_volume: 150 uL
     instrument_qualified: [bravo, steristore_cold]
     lidded: false
     slots: 1
-    vendor: ~
+    vendor: Eppendorf (candidate)
     cat: ~
-    pack: ~
+    pack: 25
+    pack_unit: plates
     storage: ambient
     shelf_life: ~
     lead_time: unknown
     stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    status: unverified
+    source: https://www.eppendorf.com/us-en/Products/Lab-Consumables/Plates/Eppendorf-twintec-PCR-Plates-LoBind-p-PF-58208
+    checked: 2026-12-02
     note: >-
-      4.5 produces micrograms per well. Whether the elution plate needs a
-      low-binding surface at that concentration is not stated anywhere and is
-      worth deciding before the first run rather than after a yield surprise.
+      The candidate is the Eppendorf twin.tec 96 LoBind, skirted, 150 uL,
+      colourless, 25 per pack, listed as 0030129512 - and it is recorded
+      WITHOUT a cat because of what the search turned up. Eppendorf specifies
+      LoBind for NUCLEIC ACID recovery: the claim is near-100% DNA and RNA
+      recovery, and no protein-binding figure appears on the listing. 4.5
+      elutes PROTEIN at micrograms per well. A plate qualified for the wrong
+      analyte is the exact failure this row was flagged for in the first
+      place, so buying it on the strength of the word "LoBind" would be
+      guessing with a part number attached. Eppendorf sells a separate
+      Protein LoBind line; whether it exists in a 96-well skirted plate is the
+      thing to check. Related numbers seen: 0030129768 (Trace, NOT LoBind) and
+      0030531086 (BioBased LoBind).
 
   - id: nest-rated-96
     name: 96-well plate rated for the 4 C and 42 C Bravo deck nests
@@ -429,27 +509,36 @@ labware:
     format: 96-well SBS
     wells: 96
     sbs: true
-    material: unspecified
-    optics: n/a
+    material: polycarbonate frame
+    optics: clear frame, clear wells
     surface: unspecified
+    working_volume: 100 uL working, 200 uL well
     instrument_qualified: [bravo]
     lidded: false
     slots: 1
-    vendor: ~
-    cat: ~
-    pack: ~
+    vendor: Thermo Fisher Scientific
+    cat: AB2396
+    pack: 25
+    pack_unit: plates
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://www.thermofisher.com/order/catalog/product/AB2396
+    checked: 2026-12-02
     note: >-
-      The 45-second pulse is a plate move from the 4 C nest to the 42 C nest
-      and back. The plate has to make good thermal contact with both nests and
-      survive the excursion - a thin-walled PCR plate is the obvious candidate
-      and no protocol names one.
+      PROPOSED 2026-12-02: the same AB2396 as pcr-96, which is the point. A
+      45-second 42 C pulse works or fails on how fast heat crosses the well
+      wall, and a thin-walled 0.2 mL PCR plate is the thinnest wall available
+      in an SBS footprint. Using the plate the deck already stocks also means
+      the transformation plate and the cycling plate are interchangeable,
+      which matters for 4.2 where the same plate does both. This is a
+      THERMAL-CONTACT argument, not a vendor rating: Thermo does not certify
+      AB2396 against the Bravo nests and no plate vendor certifies against
+      another vendor's nest. If the pulse underperforms on the first run, the
+      plate is the first thing to suspect and a semi-skirted low profile
+      (AB2496) is the next thing to try.
 
   - id: swissci-sitting-drop
     name: SwissCI sitting-drop crystallisation plate
@@ -495,21 +584,32 @@ labware:
       - {protocol: '4.14', per_use: 1, unit: lid, basis: per agar plate, note: "stated - plates are lidded on deck"}
     format: SBS
     sbs: true
-    material: unspecified
+    material: polystyrene
+    profile: ultra low, universal fit, no corner notches
     instrument_qualified: [a4s, ambistore]
-    vendor: ~
-    cat: ~
+    vendor: Greiner Bio-One
+    cat: '657160'
     pack: ~
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://www.gbo.com/en-gb/product-finder/hts
+    checked: 2026-12-02
     note: >-
-      The a4s delids and relids; the AmbiStore stores lidded plates. Lid type
-      has to match the plate, so this resolves once the plates do.
+      PROPOSED 2026-12-02: the ultra-low-profile UNIVERSAL lid, non-sterile.
+      Universal fit with no corner notches is the property that matters on a
+      deck with a delidder - a notched lid has an orientation, and an
+      orientation is something the a4s can get wrong. Ultra low profile is
+      also what Greiner recommends for 384 LoBase Small Volume and 1536, which
+      is most of this deck's plate stack. Two things it does NOT cover. It is
+      non-sterile, so 4.4's sterile deep-well block needs its own answer. And
+      4.14's agar plates are not SBS microplates at all and take whatever lid
+      they ship with. Sterile alternatives if needed: 656191 low profile
+      sterile for 384, 656171 high profile sterile with condensation rings for
+      96 cell culture.
+
 
 
 # ---------------------------------------------------------------------------
@@ -571,28 +671,37 @@ seals:
     format: roll
     applicator: a4s
     seal_temp: a4s applies at 100-195 C
+    material: heat-sealing woven membrane
     optical: false
     gas_permeable: true
     peelable: true
-    pierceable: false
-    plates_per_roll: unknown
-    vendor: ~
-    cat: ~
-    pack: ~
+    pierceable: true
+    seal_integrity: -20 C to 80 C
+    plates_per_roll: not stated; roll is 610 m x 78 mm
+    vendor: Azenta Life Sciences (4titude)
+    cat: 4ti-0598
+    pack: 1
+    pack_unit: roll, 610 m x 78 mm
     storage: ambient
-    shelf_life: ~
+    shelf_life: not stated
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://www.azenta.com/products/gas-permeable-heat-seal
+    checked: 2026-12-02
     note: >-
-      Carried on the second sealer so both seal types stay resident without a
-      manual roll change - that is the whole argument for having two sealers.
-      No breathable roll part number is named anywhere in the repository, and
-      Agilent's seal selection guide does not list breathability as a property
-      of any PlateLoc seal (checked 2026-12-01). The a4s roll is the thing to
-      source and it is unidentified.
+      PROPOSED 2026-12-02, and it closes the gap this row was opened for. The
+      earlier search failed because it looked in Agilent's seal guide: the
+      a4s is an AZENTA instrument, now sold as the Automated Roll Heat Sealer,
+      and Azenta's own page names 4ti-0598 as its gas-permeable seal. Seals to
+      PP, PS and COC, which covers the MASTERBLOCK. Peelable AND pierceable,
+      which the aluminium 24210-001 is not - so a culture block can be sampled
+      without unsealing. Stated integrity -20 to 80 C, far beyond 4.4's 37 C.
+      Smaller rolls exist and matter for a first order: 4ti-0598/122 is 122 m
+      and 4ti-0598/S is a 5 m sample roll. START WITH THE SAMPLE ROLL - 610 m
+      of a seal nobody has run on this deck is a large commitment to a
+      membrane whose grip on a sterile PP block is untested. Sealer part is
+      4ti-0665 if the deck's unit ever needs matching.
 
   - id: seal-clear-optical
     name: Optically clear adhesive film seal
@@ -677,28 +786,39 @@ tips:
     category: tip
     used_by:
       - {protocol: '4.6', per_use: 384, unit: tip, basis: per normalisation pass, note: "inferred - the volume-verified normalisation"}
-    format: unknown
+    format: 50 racks of 96 per case, or rackless ANSI container - see note
     head: lynx
     volume_range: 1 uL minimum, 2 uL at 2% CV
-    filtered: unknown
-    sterile: unknown
-    tips_per_rack: unknown
-    racks_per_case: unknown
+    tip_volume: 300 uL
+    filtered: false
+    sterile: false
+    tips_per_rack: 96
+    racks_per_case: 50
     vendor: Dynamic Devices (Lynx)
-    cat: ~
-    pack: ~
+    cat: DDX96300NF5
+    pack: 5
+    pack_unit: cases
     storage: ambient
     shelf_life: not applicable
     lead_time: unknown
-    stocked: unknown
-    status: gap
-    source: ~
-    checked: ~
+    stocked: true
+    status: proposed
+    source: https://www.fishersci.com/shop/products/lm-series-300-ul-disp-tip-st/NC2221087
+    checked: 2026-12-02
     note: >-
-      The Lynx carries an in-line flow sensor on every channel, which is what
-      makes 4.6's normalisation measured rather than nominal. Whether that
-      sensor constrains the tip to a vendor-specific part is not recorded
-      anywhere and it is the kind of thing that does.
+      PROPOSED 2026-12-02 and the compatibility line is the reason: this part
+      is listed for the 96VVP, 96ST, f8VVP and f4iZ VVP heads by name, which
+      is the head this deck has. 300 uL non-filtered. The filtered 230 uL
+      equivalents are DDX96230F1 (one case, 4800 tips in 50 racks) and
+      DDX96230F5 (five cases). TWO THINGS UNRESOLVED, both of which change
+      what arrives. The sources contradict each other on packaging - Fisher
+      lists racks of 96 while Dynamic Devices' own marketing says Lynx tips
+      sit in ANSI containers and are picked up directly without racks or
+      loaders - and a rackless tip on a deck laid out for racks is a deck
+      layout problem, not a consumable problem. And nothing checked says
+      whether the in-line flow sensor that makes 4.6's normalisation MEASURED
+      rather than nominal constrains the tip further. Both are questions for
+      Dynamic Devices, and the second is the one that matters.
 
   - id: magniflex-pd-tips
     name: Positive-displacement tips for the Cavro Magni Flex
@@ -2961,3 +3081,240 @@ tools:
       oligo pool order - the overhang set is fixed at order time and a bad set
       is a reorder, not a bench fix. Listed so that the dependency is visible
       next to the item it constrains.
+
+
+# ---------------------------------------------------------------------------
+# A fifteenth and sixteenth group, neither of which is a consumable category
+# ---------------------------------------------------------------------------
+# `tools` above is the fourteenth. These two are here for the same reason: a
+# dependency that can invalidate a purchase, or make one impossible, belongs
+# next to the purchase.
+#
+# `equipment` is the off-deck apparatus the sample protocols assume and the
+# device set does not contain. Nothing here is on a RAC. It is listed because
+# the three cross-cutting constraints in
+# reference/consumables-ordering-rules.md are all really statements about this
+# list, and two of them were unanswerable until 2026-12-02.
+#
+# NO PRICES, same rule as everything else in this file. Vendor selection and
+# cost for this group live in protein-design-foundry-internal.
+
+equipment:
+
+  - id: freezer-minus80
+    name: -80 C upright freezer
+    category: equipment
+    count: 1
+    temp: -80 C
+    on_deck: false
+    needed_for:
+      - the BL21 Rosetta 2 dRecBCD S30 extract and any lysate-based CFPS kit
+      - chemically competent cells
+      - enzyme working stocks that are not -20 C rated
+      - HTRF and AlphaScreen reagents after reconstitution, if the vendor says so
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      CONFIRMED 2026-12-02: there will be ONE. That number, not the
+      volume, is the planning constraint. A single -80 shared across every
+      campaign is the scarcest cold resource the foundry has, and it is the
+      reason the ordering rules default to small aliquots rather than bulk for
+      anything stored here. It is also a single point of failure for the S30
+      extract, which is made in-house and cannot be reordered.
+
+  - id: freezer-minus20
+    name: -20 C freezer
+    category: equipment
+    count: 1
+    temp: -20 C
+    on_deck: false
+    needed_for:
+      - restriction enzymes, ligase and polymerase working stocks
+      - oligo pools, primers, linearised backbones and plasmid stocks
+      - dNTPs, buffers supplied frozen
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      CONFIRMED 2026-12-02: one unit. Most of the enzyme and
+      nucleic-acid inventory lives here, and the glycerol-containing enzymes
+      are the ones the Echo cannot transfer - so this freezer is upstream of
+      the Magni Flex positive-displacement tips, not independent of them.
+
+  - id: fridge-4c
+    name: 4 C laboratory fridge
+    category: equipment
+    count: 1
+    temp: 4 C
+    on_deck: false
+    needed_for:
+      - bead slurries, which must never freeze
+      - media, agar plates, antibiotics in working solution
+      - purified protein between 4.5 and 4.6
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      CONFIRMED 2026-12-02. Magnetic bead slurries are the item that
+      makes a fridge non-optional rather than convenient: freezing destroys
+      them and the deck's coldest position is 4 C, so there is nowhere on the
+      system to keep them either.
+
+  - id: cold-room-4c
+    name: 4 C cold room
+    category: equipment
+    count: 1
+    temp: 4 C
+    on_deck: false
+    purchased: false
+    needed_for:
+      - bulk buffer storage
+      - any protein handling step that has to happen cold and off the deck
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      CONFIRMED 2026-12-02, and it is the single most useful fact in
+      this group. A cold room is effectively unlimited 4 C space, which
+      REVERSES the default for 4 C items: buffers, media and anything else
+      stored at 4 C can be ordered in bulk, because the constraint that forced
+      small packs was never about 4 C. It is a facility, not a purchase.
+
+  - id: centrifuge-benchtop
+    name: Benchtop centrifuge, swinging bucket
+    category: equipment
+    count: 1
+    temp: ambient or refrigerated - see note
+    on_deck: false
+    must_accept:
+      - 50 mL conical tubes
+      - 15 mL conical tubes
+      - SBS microplates and deep-well blocks
+    needed_for:
+      - {protocol: '4.4', why: "harvesting deep-well cultures off the deck"}
+      - {protocol: '4.2', why: "pooled outgrowth harvest"}
+      - {protocol: '4.5', why: "clearing lysate before the Bravo sees it"}
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. Three rotor formats in one instrument -
+      50 mL, 15 mL and plates - means a swinging-bucket benchtop with
+      interchangeable buckets, and the plate carrier is usually a separate
+      line item from the centrifuge, so it has to be ordered with it rather
+      than after. WHETHER IT NEEDS TO BE REFRIGERATED IS AN OPEN QUESTION and
+      it roughly doubles the cost: 4.5 clears a lysate, which is normally done
+      cold. The HiG3 on the deck handles plate spins during a run; this is for
+      everything that happens before and after one.
+
+  - id: microfuge-refrigerated
+    name: Refrigerated microcentrifuge
+    category: equipment
+    count: 1
+    temp: refrigerated
+    on_deck: false
+    must_accept:
+      - 1.5 and 2.0 mL microcentrifuge tubes
+    needed_for:
+      - {protocol: '4.5', why: "small-volume clearing and bead handling off deck"}
+      - {protocol: '4.6', why: "aliquot prep for the QC reads"}
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. Refrigerated is the stated requirement
+      and the reason is protein: the deck has no position colder than 4 C, so
+      every cold spin is an off-deck spin. Small footprint, bench-top.
+
+  - id: pipettes-manual
+    name: Manual pipette set, single and multichannel
+    category: equipment
+    count: 1 set
+    on_deck: false
+    must_accept: standard disposable tips - see bench_consumables
+    needed_for:
+      - {protocol: '4.1', why: "stated - the resuspension addition is explicitly off the deck"}
+      - {protocol: '4.3', why: "stated in the protocol's own consumables line"}
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. A working set spans roughly P2, P20,
+      P200 and P1000 single-channel plus an 8- or 12-channel at P20 and P200,
+      which is what makes a 96-well plate handleable by hand when the deck is
+      busy or down. The tip line has to match the pipette brand: tips are not
+      interchangeable across manufacturers in practice, and buying the
+      pipettes decides the tip part number for the life of the pipettes.
+
+  - id: pipettes-training
+    name: Training pipette set, single and multichannel
+    category: equipment
+    count: 1 set
+    on_deck: false
+    needed_for:
+      - onboarding anyone who will run or load a protocol
+    status: stated
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. A second set kept for teaching, so
+      training does not take the working set out of service and a miscalibrated
+      training pipette never ends up in a run. Same brand as pipettes-manual
+      so the tips are shared; that is the whole argument for matching them.
+
+
+# `bench_consumables` is ordinary lab stock rather than automation
+# consumables. It is here because several sample protocols have explicit
+# off-deck steps and someone has to have bought this before the first one
+# runs. None of it is deck-qualified and none of it needs to be.
+
+bench_consumables:
+
+  - id: serological-pipettes
+    name: Serological pipettes, disposable
+    category: bench_consumable
+    sizes: 5, 10, 25 and 50 mL
+    sterile: true
+    individually_wrapped: true
+    needed_for:
+      - media and buffer handling for 4.4 and 4.2 cultures
+      - bulk transfers the manual pipette set cannot reach
+    vendor: ~
+    cat: ~
+    status: gap
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. Needs a pipette controller to go with
+      them, which is a separate purchase and is easy to leave off an order.
+      Sterile and individually wrapped for anything touching a culture.
+
+  - id: bench-tips-manual
+    name: Manual pipette tips, bench
+    category: bench_consumable
+    sizes: to match P2, P20, P200 and P1000 and the multichannels
+    filtered: decide per use - filtered for anything amplified
+    sterile: decide per use
+    needed_for:
+      - {protocol: '4.1', why: "stated - one resuspension addition per plate, off the deck"}
+      - {protocol: '4.3', why: "stated in the protocol's own consumables line"}
+    vendor: ~
+    cat: ~
+    status: gap
+    checked: 2026-12-02
+    note: >-
+      BLOCKED ON pipettes-manual, deliberately. Tip fit is brand-specific in
+      practice, so there is no part number to write until the pipettes are
+      chosen - and choosing the pipettes chooses this for years. Filtered tips
+      are worth defaulting to wherever PCR product is in the room, which on
+      this deck is 4.2, 4.13 and anything downstream of the oligo pool.
+
+  - id: bottles-media
+    name: Laboratory bottles, borosilicate, with caps
+    category: bench_consumable
+    sizes: 100 mL, 250 mL, 500 mL and 1 L
+    autoclavable: true
+    needed_for:
+      - media, agar and buffer preparation and storage
+      - bulk 4 C buffer stocks in the cold room
+    vendor: ~
+    cat: ~
+    status: gap
+    checked: 2026-12-02
+    note: >-
+      REQUESTED 2026-12-02. Borosilicate and autoclavable, with caps
+      and pour rings counted as part of the order rather than assumed.
+      Quantities scale with the cold room rather than the deck, since that is
+      where bulk buffer now lives.

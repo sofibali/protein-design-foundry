@@ -14,14 +14,29 @@ argue with first.
 
 ## The three constraints that cut across every category
 
-**1. There is no freezer or fridge footprint figure.** [assumed]
-The device set has three cold positions and their capacities are known: the
-4 °C SteriStore, the 37 °C SteriStore at 288 standard positions, and the
-AmbiStore at 216. What is **not** known is how much −20 °C and −80 °C space
-room 515 has, or will have. Every rule below that says "order in bulk" is
-conditional on that, and until someone measures the room the safe default is
-**the smallest pack that covers a quarter's use**. This is the single biggest
-open item in this document.
+**1. The off-deck cold chain is one of each.** [stated 2026-12-02]
+Room 515 will have **one −20 °C freezer, one −80 °C freezer, one 4 °C fridge
+and a 4 °C cold room**. This replaces what was the single biggest open item in
+this document, and it splits the old rule in two rather than answering it.
+
+**At 4 °C, order in bulk.** A cold room is effectively unlimited space at that
+temperature, so the constraint that forced small packs never applied here.
+Buffers, media, agar and antibiotic working stocks are limited by shelf life
+alone.
+
+**At −20 °C and −80 °C, the old default stands, and now for a stated reason
+rather than an unknown one.** One unit each, shared across every campaign, is
+the scarcest resource the foundry has. **The smallest pack that covers a
+quarter's use** remains the default for anything frozen, and the argument is
+no longer "we have not measured the room" but "there is exactly one shelf and
+everyone is on it".
+
+Two consequences worth stating. A single −80 °C is a single point of failure
+for the in-house S30 extract, which cannot be reordered — split every batch
+across more than one position, or accept that a failure costs a remake.
+And the device set's own cold positions are unchanged and separate: the 4 °C
+SteriStore, the 37 °C SteriStore at 288 standard positions, and the AmbiStore
+at 216.
 
 **2. The coldest position on the system is 4 °C.** [confident]
 Nothing on the deck is colder. Every −20 °C and −80 °C item is therefore an
@@ -438,8 +453,11 @@ reagent one, and probably in the internal repo's cost model rather than here.
 
 1. **The run rate.** Every shelf-life rule above is conditional on a
    placeholder. [assumed]
-2. **Freezer and fridge space in room 515.** Unknown, and it determines
-   whether bulk ordering is possible at all. [assumed]
+2. ~~**Freezer and fridge space in room 515.**~~ **Answered 2026-12-02**:
+   one −20 °C, one −80 °C, one 4 °C fridge, one 4 °C cold room. What is still
+   unknown is each unit's *capacity*, which decides how many quarters of
+   frozen stock actually fit. The count was the blocking question; the volume
+   is a sizing question. [stated]
 3. **Lot reservation.** Asserted as unavailable for enzymes, beads and
    cryptates on the basis that no vendor publishes such a programme. Nobody
    has asked them. [assumed]
