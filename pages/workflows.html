@@ -382,6 +382,16 @@
                               border-radius:4px}
   .loop svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--font)}
   .loop .rt{font-size:13px;line-height:1.46;margin:4px 0 0}
+  /* The loop steps as text. The diagram carries the shape; this carries where
+     each stop runs and how long it takes, which `t:` has held in the data and
+     put on no page until now. Behind the same disclosure the protocols use,
+     so the open loop is still a drawing and a sentence. */
+  .loop .proto{margin-top:11px}
+  .lsteps{display:grid;grid-template-columns:auto auto 1fr auto;gap:5px 14px;
+          font-size:12.5px;line-height:1.45;margin-top:9px}
+  .lsteps .n3{color:var(--ink-dim);font-variant-numeric:tabular-nums}
+  .lsteps .w3{display:inline-flex;align-items:center;gap:6px;color:var(--ink-dim)}
+  .lsteps .t3{color:var(--ink-dim);white-space:nowrap}
   .lp-lbl{font-size:12.5px;fill:var(--ink)}
   .lp-arc{font-size:11.5px;fill:var(--ink-dim)}
 
@@ -483,7 +493,7 @@
 
   <details class="sect" id="plandet">
     <summary>Sample campaigns<span class="count">chain protocols together and cost the
-      chain &mdash; a sandbox, nothing is submitted</span></summary>
+      chain against a 20 h day</span></summary>
     <section class="plan">
       <div class="lede" id="plan-lede"></div>
       <div class="routes" id="routes"></div>
@@ -1078,8 +1088,7 @@
   document.getElementById('ceil').innerHTML =
     '<h3>What runs out first</h3>' +
     `<p>The day is <b>${R.day_min / 60} h</b>. Each number below is where one machine, ` +
-    'rather than the protocol, becomes the limit &mdash; so a campaign that stays under ' +
-    'all four is bounded by the science and not by the deck.</p><dl>' +
+    'rather than the protocol, becomes the limit.</p><dl>' +
     R.ceilings.map(c => {
       const h = CEIL_KEY[c.what] ? heaviest(CEIL_KEY[c.what]) : null;
       const hits = h
@@ -1098,7 +1107,7 @@
   // The shut state used to read "Loops  5", which says how many of a thing
   // nobody has defined yet. The count stays; it now says what the thing is.
   document.getElementById('loopn').textContent = (P.loops || []).length
-    + ' \u00b7 the rounds a campaign runs in, and what has to close each one';
+    + ' \u00b7 the rounds a campaign runs in';
 
   const chain = w => w.deck.map((d, i) => {
     const label = INST[d] ? INST[d].label : d;
@@ -1257,16 +1266,15 @@
   let plan = [];   // [{id, n}]
 
   document.getElementById('plan-lede').innerHTML =
-    '<b>A sandbox for the system, not a submission.</b> Pick one of the sample '
-    + 'campaigns, or build your own chain out of the protocols above, and see what it '
-    + 'costs against a 20 h day. Nothing here is sent to us and nothing is saved: it is '
-    + 'here so you can find out what the deck does to a plan before writing one. '
-    + 'Each protocol ends in a gate, and the gate decides what carries forward.'
+    '<b>A sandbox, not a submission.</b> Pick a sample campaign or build a chain '
+    + 'from the protocols above, and see what it costs against a 20 h day. Nothing is '
+    + 'sent and nothing is saved. Each protocol ends in a gate that decides what '
+    + 'carries forward.'
     + '<details class="pnote"><summary>Reading the cascade</summary><div>'
-    + 'A gate is decided once, at the last protocol in the chain that feeds it \u2014 the steps '
-    + 'before it say where the decision lands. A step that decides nothing passes its whole plate '
-    + 'on. Scheduling the day is Catalyst\u2019s job, not this page\u2019s: what is planned here '
-    + 'is the order of the science and the selection between steps.</div></details>';
+    + 'A gate is decided once, at the last protocol in the chain that feeds it; the steps '
+    + 'before it say where the decision lands. A step that decides nothing passes its whole '
+    + 'plate on. This page plans the order of the science and the selection between steps. '
+    + 'Scheduling the day is Catalyst\u2019s.</div></details>';
 
   document.getElementById('routes').innerHTML =
     P.routes.map(r => `<button class="rt" data-r="${esc(r.id)}" title="${esc(r.sub)}">${esc(r.name)}</button>`).join('')
@@ -1638,6 +1646,14 @@
         stroke-linejoin="round"/></marker></defs>${parts.join('')}</svg>`;
   }
 
+  // Where a step runs and how long it takes, in words. On a phone the diagram
+  // is a sideways scroller, so this is also the readable fallback for it.
+  const lsteps = lp => '<div class="lsteps">' + lp.steps.map((st, i) =>
+    `<span class="n3">${i + 1}</span><span>${esc(st.label)}</span>`
+    + `<span class="w3"><i class="dot" style="background:${WHERE[st.where].c}"></i>`
+    + `${esc(WHERE[st.where].label)}</span>`
+    + `<span class="t3">${esc(st.t)}</span>`).join('') + '</div>';
+
   document.getElementById('lintro').textContent =
     'A protocol is one step inside one of these. Colour is where the step happens.';
 
@@ -1656,6 +1672,9 @@
          <div class="scroll" tabindex="0" role="group"
               aria-label="${esc(lp.name)} diagram, scrolls sideways">${loopSvg(lp)}</div>
          <p class="rt">${esc(lp.returns)}</p>
+         <details class="proto"><summary>Step by step</summary>
+           ${lsteps(lp)}
+         </details>
        </div>
      </article>`;
   }).join('');
