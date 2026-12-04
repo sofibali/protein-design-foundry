@@ -1299,13 +1299,6 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: selectivity margin and IC50
-    summary: >-
-      Three control proteins added as extra columns to the plate 4.7 has
-      already built, in 4.7's format and read in the same pass: a homolog of
-      the target, a point mutant at a designed hotspot, and a design against
-      an unrelated target. All three carry the target's tag, so the same
-      donor reads them. Where an IC50 is wanted, a competitor titration is
-      built into the same plate from one Echo source well.
     scale: same plate as 4.7
     time: 1-2 h
     input: "4.7's plate and its donor and acceptor, plus three control proteins carrying the target's tag, and a competitor where an IC50 is wanted"
@@ -1369,6 +1362,13 @@ workflows:
       signal is unmoved by mutating its own designed hotspots did not bind
       where it was designed to.
 
+  # Source: the 12-point, 3-fold series to 1 uM at 20 uL a well in triplicate,
+  # and the 1.26 ug of design it costs against the 2.25 ug of the whole ladder,
+  # are the per-design mass budget in protocols/express.cfps.doe.md. The Echo's
+  # 2.5 nL drop and 2.5-5,000 nL range are its own sheet, in racs: above.
+  # Building a series in the destination from one source rather than serially
+  # is a property of acoustic transfer, Ellson 2003; full citation in
+  # reference/protocols/4.9.md.
   - id: '4.9'
     name: Dose-response
     short: Dose-response
@@ -1379,15 +1379,11 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: KD or IC50 per hit
-    summary: >-
-      The dilution series is built acoustically in the destination plate from
-      a single titrant source, backfilled to constant volume, read as one
-      plate and fitted to a KD or IC50.
     scale: 384 per plate
     time: 1-2 h
-    input: "Hits from 4.7, and one Echo source plate of titrant"
-    output: "A KD or IC50 per hit, with the fitted curve behind it"
-    cost: {bravo: 0, echo: 3, reader: 8, binds: PHERAstar — a serial dilution on the Bravo would cost 32 min of the bottleneck instead of 3 on the Echo}
+    input: "Hits from 4.7 and one Echo source plate of titrant. The mass budget assumes 12 points, 3-fold, topping out at 1 uM, 20 uL a well, in triplicate"
+    output: "A KD or IC50 per hit from a fitted concentration-response curve, in 4.7's units, with the fit kept behind the number"
+    cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — 3 min a plate on the Echo against 32 min of the bottleneck for a serial dilution on the Bravo"}
     gates: [D5]
     steps:
       - step: >-
@@ -1430,9 +1426,25 @@ workflows:
           The same, off the deck, with the fit kept behind the number.
         at: ["offline"]
     inputs:
-      - item: One Echo source plate of titrant
-        spec: "the series is built acoustically in the destination; no serial dilution"
+      - item: Titrant, one Echo source plate
+        spec: "the whole series is built in the destination from this one well. 2.5 nL drop, 2.5-5,000 nL range, so the spacing can be non-linear where the curve is interesting"
+      - item: Purified design and tagged target
+        spec: "1.26 ug of design per curve at 12 points in triplicate — over half the 2.25 ug the whole assay ladder consumes, which is why D5 sits behind a single-point gate"
+      - item: Backfill to constant volume
+        spec: "assay buffer in the ordinary case. The repo specifies the backfill step and does not name the solution"
+      - item: 4.7's detection reagents
+        spec: "whichever of the four formats 4.7 settled on, off the same source plate"
+    note: >
+      Twelve points, 3-fold, 1 uM at the top is the series the per-design mass
+      budget is costed against; it is a starting series, not a measured
+      optimum. No fit model, replicate count or goodness-of-fit threshold is
+      set yet.
 
+  # Source: the plate formats and volumes are the ATC sheet in racs: above -
+  # three 96-well blocks at 10-100 uL, one 384-well at 5-20 uL - and the XPeel's
+  # 200 seals an hour is its own. Nothing is cited for the method: this is a
+  # heat challenge read by 4.7, not a melt, and citing the DSF literature would
+  # imply a measurement it does not make. See reference/protocols/4.10.md.
   - id: '4.10'
     name: Thermal stability
     short: Thermal stability
@@ -1443,14 +1455,10 @@ workflows:
     deck: [plateloc, atc, xpeel, pherastar]
     holds: [ambistore]
     gives: residual binding after a temperature ladder
-    summary: >-
-      4.7 built once and split across four plates, held at four temperatures
-      at the same time, then read for residual binding. Four points, not a
-      melt.
     scale: 384 per plate
     time: 3 h
-    input: "A sealed assay plate, and the binding reagents it is read with"
-    output: "Residual binding after each step of the temperature ladder, four points, not a Tm"
+    input: "4.7's assay built once and split four ways, sealed — three 96-well plates at 10-100 uL and one 384-well at 5-20 uL, one per ATC block"
+    output: "Residual binding at each of four temperatures, in 4.7's units. Four points, not a Tm: neither ATC has optical detection"
     cost: {bravo: 0, echo: 0, reader: 32, binds: "PHERAstar — four reads. The four ATC blocks run independent programs, so the ladder costs one pass, not four"}
     gates: []
     steps:
@@ -1497,9 +1505,13 @@ workflows:
         spec: "residual binding is the readout, so this is 4.7 run after a heat step"
       - item: Sealed plates for the ladder
         spec: "four ATCs, four temperatures, one plate each — three 96-well at 10-100 uL and one 384-well at 5-20 uL"
-    blocked: >
-      DSF is not available. Neither ATC version has optical detection, so melt
-      curves have nowhere to be read. This gives real stability data, but not a Tm.
+      - item: Thermal foil seals
+        spec: "one per plate, on the PlateLoc. Peeled on the XPeel at up to 200 seals an hour"
+    note: >
+      No DSF: neither ATC version has optical detection, so a melt curve has
+      nowhere to be read. The four temperatures are not set, and no unheated
+      reference plate is in the four — residual binding needs one, and that is
+      worth settling before the first run.
 
   - id: '4.14'
     name: Heat-shock transformation
@@ -1659,6 +1671,10 @@ workflows:
       drops in it is lidded. Trays live in the AmbiStore: 216 standard
       positions on a carousel.
 
+  # Source: the 525 transfers no DMSO and the 6XX takes it to 100% from 384PP
+  # 2.0 and LDV source plates - the Echo sheet in racs: above, and
+  # reference/consumables-ordering-rules.md, which also records that no library
+  # is chosen. The two gaps in note: are recorded in reference/protocols/4.12.md.
   - id: '4.12'
     name: Compound and fragment screening
     short: Fragment screen
@@ -1669,15 +1685,11 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore]
     gives: hit list from a compound library
-    summary: >-
-      The 4.7 assay spine with a DMSO compound library under it. Acoustic and
-      tipless at 1536, read as one plate, reported as percent effect against
-      the plate's own controls.
     scale: 1536
     time: 1-2 h
-    input: "A compound library in DMSO, and the 4.7 assay spine"
-    output: "A hit list: percent effect per compound, against the plate's own controls"
-    cost: {bravo: 0, echo: 3, reader: 8, binds: PHERAstar — the same plate cost as 4.7 for four times the wells}
+    input: "Compound source plates in DMSO on an Echo 6XX, and 4.7's reagents off a second source plate, into one 1536-well assay plate"
+    output: "Percent effect per compound against the plate's own controls, in 4.7's units"
+    cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — 8 min for 1536 wells, the same plate cost as 4.7 for four times the wells"}
     gates: []
     steps:
       - step: >-
@@ -1724,11 +1736,19 @@ workflows:
         at: ["ambistore"]
     inputs:
       - item: Compound plates in DMSO
-        spec: "the Echo 6XX again"
-      - item: The 4.7 reagents
-        spec: "same spine, different source plate"
+        spec: "no library chosen yet. Needs the Echo 6XX — the 525 transfers no DMSO at all, from 384PP 2.0 or LDV source plates at up to 100% DMSO"
+      - item: 4.7's detection reagents
+        spec: "the same format and the same concentrations, off a second Echo source plate"
+      - item: 1536-well assay plate and seal
+        spec: "plate type not chosen. Thermal foil on the PlateLoc, which runs 96 through 1536"
+      - item: On-plate controls
+        spec: "percent effect is read against them, so they are columns on the screening plate rather than a separate run"
     note: >
-      It runs on 4.7's reagents and 4.7's read. Only the source plate changes.
+      Two things a compound screen needs that are not set yet: a plate quality
+      statistic from the on-plate controls, without which percent effect at
+      1536 has no error bar, and a DMSO tolerance check for the chosen format,
+      since the four in 4.7 do not tolerate it equally. Source plates return to
+      the AmbiStore between runs, not to a freezer.
 
   - id: CF2H
     name: Cell-free two-hybrid screen
