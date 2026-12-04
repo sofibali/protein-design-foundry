@@ -800,8 +800,7 @@
       + G.a(162, 44, 206, 24, {h: 3.6}) + G.t(210, 22, 'em 665', {c: 'sm', a: 'start'})
       + G.t(248, 60, 'bound: the donor', {c: 'sm', a: 'start'})
       + G.t(248, 70, 'sits close enough', {c: 'sm', a: 'start'})
-      + G.t(248, 80, 'to light the acceptor', {c: 'sm', a: 'start'})
-      + G.t(160, 126, 'one read, no wash, no separation step', {c: 'sm'}),
+      + G.t(248, 80, 'to light the acceptor', {c: 'sm', a: 'start'}),
     o: c => {
       const R = rnd(11);
       let b = G.ax(40, 18, 264, 82), hit = 0;
@@ -1214,7 +1213,7 @@
           ${gates}
           <span class="st">${esc(w.scale)}</span>
         </div>
-        <p class="wfsum">${esc(w.summary)}</p>
+        ${w.summary ? `<p class="wfsum">${esc(w.summary)}</p>` : ''}
         <dl class="io">
           <dt>Input</dt><dd>${esc(w.input)}</dd>
           <dt>Output</dt><dd>${esc(w.output)}</dd></dl>

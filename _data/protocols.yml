@@ -1205,13 +1205,6 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: a binding signal per well
-    summary: >-
-      Protein, target and detection reagents are dispensed acoustically into
-      a 384- or 1536-well plate, developed, sealed, held to equilibrium and
-      read once. No wash and no separation step. HTRF is the default: an
-      anti-6His terbium cryptate donor at 1-5 nM against a d2 acceptor on the
-      second partner, reported as the 665/620 ratio. NanoBiT is the only one
-      of the four formats that reads a crude cell-free reaction directly.
     scale: 384 routine, 1536 reachable
     time: 1-2 h
     input: "Designed protein and a tagged target at assay concentration, plus one format's donor and acceptor"
@@ -1276,22 +1269,18 @@ workflows:
         spec: "384-well routine, 1536-well reachable, thermal foil seal on the PlateLoc"
     formats:
       - name: NanoBiT / split luciferase
-        note: "furimazine plus LgBiT, 3 min a plate, reads crude cell-free with no purification. Reach for it first"
+        note: "furimazine plus LgBiT. Crude cell-free, 3 min a plate"
       - name: HTRF
-        note: "Tb cryptate donor at 1-5 nM, d2 acceptor, 665/620 ratio, 8 min a plate. Matrix-tolerant; the PARP14 workhorse"
+        note: "Tb cryptate donor 1-5 nM, d2 acceptor, 665/620 ratio, 8 min a plate"
       - name: AlphaScreen
-        note: "the most sensitive of the four, and the only one that reads a strong binder as weak at high analyte — the hook effect"
+        note: "donor and acceptor bead pair. Hook effect above the optimum analyte concentration"
       - name: Fluorescence polarisation
-        note: "needs roughly a 10x mass ratio between tracer and partner, so peptides and small molecules only"
+        note: "fluorescein or TAMRA tracer, 10x mass ratio to its partner"
     note: >
-      Tipless on the way in and one read on the way out, so the ceiling here
-      is the reader's 150 plates a day rather than the Bravo's 75.
-    blocked: >
-      The donor and the construct disagree. The stocked donor is anti-6His
-      and the standing cassette carries Twin-Strep and split-GFP11, no His.
-      Either the donor changes or the cassette does, and that choice is made
-      before any DNA is ordered. Three of the four formats also need purified
-      protein; NanoBiT is the exception.
+      The stocked donor is anti-6His and the standing cassette carries
+      Twin-Strep and split-GFP11, no His, so either the donor or the cassette
+      changes before any DNA is ordered. Tipless in and one read out, so the
+      ceiling is the reader's 150 plates a day rather than the Bravo's 75.
 
   # Source: using a point mutant at a designed interface residue to ask
   # whether a binder found the face it was designed for is alanine-scanning

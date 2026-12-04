@@ -1357,7 +1357,7 @@ function plans() {
   let route, name, why;
   if (A.supply === 'you') {
     route = 'cellfree'; name = 'You send protein';
-    why = 'QC on arrival, then straight to the assay ladder.';
+    why = 'QC on arrival, then straight to the binding assay.';
   } else if (noEcoli || needSS) {
     route = 'cellfree'; name = 'Cell-free, arrayed';
     why = needSS && !noEcoli ? 'Disulfide, so cell-free with an oxidising lysate.'
@@ -1856,10 +1856,10 @@ const SYN = {
   denaturation:'thermal stability unfold', unfolding:'thermal stability denature',
   purify:'purification bead magnetic', purified:'purification bead',
   purification:'bead magnetic', elute:'purification bead',
-  binds:'binding affinity ladder', bind:'binding affinity ladder',
-  binder:'binding affinity ladder', affinity:'binding dose titration',
+  binds:'binding affinity homogeneous', bind:'binding affinity homogeneous',
+  binder:'binding affinity homogeneous', affinity:'binding dose titration',
   kd:'dose-response titration affinity binding', ic50:'dose-response titration',
-  ec50:'dose-response titration', titration:'dose-response ladder',
+  ec50:'dose-response titration', titration:'dose-response',
   dose:'dose-response titration',
   variants:'library array designs clonal', mutants:'library array variants',
   designs:'library array clonal', library:'pooled array clonal',
@@ -1876,7 +1876,7 @@ const SYN = {
   counterscreen:'counter-screen selectivity',
   concentration:'qc quantify standard curve', quantify:'qc concentration standard',
   yield:'qc concentration expression', aggregation:'qc polarisation',
-  screen:'screening assay ladder', screening:'screen assay',
+  screen:'screening assay', screening:'screen assay',
   plates:'plate 96 384 arrayed', plate:'96 384 arrayed',
   assemble:'assembly golden gate', assembly:'golden gate in-vitro',
   cloning:'assembly golden gate transformation'
