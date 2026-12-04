@@ -3297,8 +3297,8 @@ equipment:
       - {item: "Rainin E4 XLS+ 12-channel electronic, 20-300 uL, Multidispense mode",
          cat: '17013801', qty: 1,
          covers: "96 and 384 at 9 mm pitch, a row a stroke"}
-      - {item: "Single-channel electronic repeater, positive displacement, 1 uL to 2 mL+",
-         cat: 'not chosen', qty: 1,
+      - {item: "Rainin E4-5000XLS single-channel electronic, 500-5000 uL, Multidispense mode",
+         cat: '17012312', qty: 1,
          covers: "24-well at 19.3 mm pitch, and bulk reagent aliquoting"}
     status: proposed
     checked: 2026-12-04
@@ -3317,11 +3317,25 @@ equipment:
       more than 384 accuracy. Part numbers for the E4 XLS+ 12-channel line are
       off Rainin's own shop: 17013798 (2-20), 17013799 (5-50), 17013800
       (20-200), 17013801 (20-300), 17014499 (100-1200).
-      The single-channel repeater is NOT CHOSEN. Rainin's E4 XLS+ single-channel
-      has a Multidispense mode and would keep one vendor and one tip system; an
-      Eppendorf Repeater E3x on Combitips reaches 50 mL and is the usual answer
-      for filling 24-well blocks, at the cost of a second consumable line. That
-      trade is the open question on this row.
+      SINGLE CHANNEL CHOSEN 2026-12-04: Rainin E4-5000XLS, 500-5000 uL, item
+      17012312. A syringe repeater on Eppendorf Combitips was considered and
+      rejected on both counts that matter here. It is a second proprietary
+      consumable line beside LTS, and positive displacement is the LESS
+      accurate principle, not the more - the E4-5000XLS is air displacement on
+      ordinary LTS tips and publishes 0.6% accuracy and 0.16% precision at
+      5 mL.
+      Two things to know about it. Its accuracy at the BOTTOM of its range is
+      2.4% at 500 uL, so if most 24-well fills land at 0.5-1 mL the
+      E4-1000XLS+ is the more accurate instrument for that job and this one is
+      for the 1-5 mL end. And the 5 mL model exists only in the older E4 XLS
+      line, not XLS+, so it is a generation behind the rest of the set.
+      It needs its own tip, RT LTS 5000 uL, 192 a rack - same LTS system and
+      same shank, but a fourth tip SKU beside the 10, 200 and 1000 in
+      bench-tips-manual. Add it there when the order is placed.
+      Integra's VIAFLO single-channel 5 mL (100-5000 uL) has the same repeat
+      dispense behaviour with a pre- and post-dispense, and a wider span at the
+      low end, but it is a different vendor on GripTips - a second tip line,
+      which is the thing Combitips was rejected for.
       Note what this is NOT for: bulk filling of 96 and 384 on deck is the
       MultiFlo's job and stays there. This is the off-deck equivalent, for the
       additions the protocols already say happen by hand.
