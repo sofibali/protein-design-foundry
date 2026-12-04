@@ -593,7 +593,9 @@ labware:
     profile: ultra low, universal fit, no corner notches
     instrument_qualified: [a4s, ambistore]
     vendor: Greiner Bio-One
-    cat: '657160'
+    cat: confirm with vendor
+    cat_rejected: '657160'
+    cat_candidates: ['691101', 'Fisher 07000297']
     pack: ~
     storage: ambient
     shelf_life: not stated
@@ -601,8 +603,14 @@ labware:
     stocked: true
     status: proposed
     source: https://www.gbo.com/en-gb/product-finder/hts
-    checked: 2026-12-02
+    checked: 2026-12-04
     note: >-
+      657160 IS THE WRONG NUMBER, found 2026-12-04. It resolves everywhere to
+      CELLSTAR 6-well cell culture plate, TC-treated, sterile, with lid, 100 a
+      case - a plate, not a lid, which is why no lid price was ever findable
+      against it. The lid described below is a different Greiner line: Fisher
+      carries it as 07000297 and one reseller gives the Greiner number as
+      691101, neither confirmed, so the number wants settling on the quote.
       PROPOSED 2026-12-02: the ultra-low-profile UNIVERSAL lid, non-sterile.
       Universal fit with no corner notches is the property that matters on a
       deck with a delidder - a notched lid has an orientation, and an
@@ -3245,6 +3253,7 @@ equipment:
       - {item: L-1000XLS+ single-channel 100-1000 uL, cat: '17014382', qty: 1}
       - {item: L12-20XLS+ 12-channel 2-20 uL, cat: 'confirm with vendor', qty: 1}
       - {item: L12-200XLS+ 12-channel 20-200 uL, cat: '17013810', qty: 1}
+      - {item: L12-1200XLS+ 12-channel 100-1200 uL, cat: 'confirm-L12-1200XLS+', qty: 1}
     alt_cat: 'PL-LTS 2/20/200/1000 four-pipette start kit, Material No. 30579367'
     status: proposed
     checked: 2026-12-02
@@ -3265,8 +3274,57 @@ equipment:
       a column - and the deep-well block and the PCR plates are both addressed
       by row in the sample protocols.
       The four-pipette PL-LTS start kit (30579367) covers the single-channel
-      half and bundles tips and hang-ups; the two multichannels are separate
+      half and bundles tips and hang-ups; the three multichannels are separate
       lines either way.
+      SET FIXED 2026-12-04: four single channels at 2, 20, 200 and 1000 uL and
+      three multichannels. The large multichannel is 100-1200 uL, not 1000 -
+      Rainin's 12-channel line tops out at 1200 and there is no 1000 in it.
+      Its part number is not confirmed: a search returned 17013813 against the
+      L12-1200XLS+ but nothing corroborates it, and the non-plus L12-1200XLS is
+      a different and dearer item, so check the suffix on the quote.
+
+  - id: repeat-dispenser
+    name: Electronic repeat dispenser
+    category: equipment
+    count: 1
+    on_deck: false
+    needed_for:
+      - {protocol: '4.4', why: "requested - filling 24-well blocks off the deck"}
+      - {protocol: '4.1', why: "requested - repeat aliquoting into 96 and 384"}
+    vendor: see set_contents
+    cat: see set_contents
+    set_contents:
+      - {item: "Rainin E4 XLS+ 12-channel electronic, 20-300 uL, Multidispense mode",
+         cat: '17013801', qty: 1,
+         covers: "96 and 384 at 9 mm pitch, a row a stroke"}
+      - {item: "Single-channel electronic repeater, positive displacement, 1 uL to 2 mL+",
+         cat: 'not chosen', qty: 1,
+         covers: "24-well at 19.3 mm pitch, and bulk reagent aliquoting"}
+    status: proposed
+    checked: 2026-12-04
+    source: https://www.shoprainin.com/Pipettes/Multichannel-Electronic-Pipettes/E4-XLS+-with-LTS/E4-Multi-Pipette-Multi-E12-300XLS+/p/17013801
+    note: >-
+      REQUESTED 2026-12-04: one electronic repeat dispenser for 384, 96 and
+      24-well plates. NO SINGLE DEVICE DOES ALL THREE, and the reason is pitch,
+      not volume. 96 and 384 are 9 mm and 4.5 mm formats a multichannel
+      addresses a row at a time; a 24-well plate is 4 x 6 on a 19.3 mm pitch,
+      which no fixed 9 mm multichannel can align to. So this is two instruments
+      and the row above says which does what.
+      The multichannel stays Rainin, with the pipette decision: E4 XLS+ on LTS,
+      so it shares the tip line with the manual sets. 20-300 uL is the span that
+      covers a 96-well fill and still reaches down to a 384 well; the 100-1200
+      model is the one to take instead if 24-well filling by column ever matters
+      more than 384 accuracy. Part numbers for the E4 XLS+ 12-channel line are
+      off Rainin's own shop: 17013798 (2-20), 17013799 (5-50), 17013800
+      (20-200), 17013801 (20-300), 17014499 (100-1200).
+      The single-channel repeater is NOT CHOSEN. Rainin's E4 XLS+ single-channel
+      has a Multidispense mode and would keep one vendor and one tip system; an
+      Eppendorf Repeater E3x on Combitips reaches 50 mL and is the usual answer
+      for filling 24-well blocks, at the cost of a second consumable line. That
+      trade is the open question on this row.
+      Note what this is NOT for: bulk filling of 96 and 384 on deck is the
+      MultiFlo's job and stays there. This is the off-deck equivalent, for the
+      additions the protocols already say happen by hand.
 
   - id: pipettes-training
     name: Training pipette set, single and multichannel
