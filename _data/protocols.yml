@@ -878,7 +878,7 @@ workflows:
   - id: '4.3'
     name: Cell-free expression, arrayed
     short: Cell-free expression
-    sub: the bread and butter
+    sub: lysate or PURE, 384 wells at a time
     phase: express
     draw: plate
     status: ready
@@ -1049,7 +1049,7 @@ workflows:
   - id: '4.5'
     name: Magnetic bead purification
     short: Magnetic bead purification
-    sub: His-tag on IMAC beads
+    sub: Twin-Strep on magnetic agarose
     phase: purify
     draw: beads
     status: ready
@@ -1118,7 +1118,7 @@ workflows:
   - id: '4.6'
     name: Protein QC without a gel
     short: Protein QC
-    sub: three questions, one instrument
+    sub: concentration, nucleic-acid carryover, aggregation
     phase: purify
     draw: plot
     status: ready
@@ -1190,10 +1190,15 @@ workflows:
       The normalised plate is what 4.9's concentration series starts from, and
       the per-well correction is logged against the design.
 
+  # Source: the four formats are Dixon 2016 (NanoBiT), Mathis 1993 (HTRF),
+  # Ullman 1994 (AlphaScreen) and Lea & Simeonov 2011 (FP); full citations in
+  # reference/protocols/4.7.md. Donor concentration, buffer and catalogue
+  # numbers are Revvity's own, recorded against htrf-tb-anti-6his in
+  # _data/consumables.yml and checked 2026-12-01.
   - id: '4.7'
-    name: Binding — the assay ladder
-    short: Binding ladder
-    sub: four homogeneous formats
+    name: Homogeneous binding assay
+    short: Binding assay
+    sub: mix-and-read, one plate-reader pass
     phase: bind
     draw: assay
     status: ready
@@ -1201,40 +1206,42 @@ workflows:
     holds: [ambistore, steristore_cold]
     gives: a binding signal per well
     summary: >-
-      One of four homogeneous formats, built acoustically at 384 or 1536,
-      developed, sealed, equilibrated and read once. NanoBiT runs on crude
-      cell-free; HTRF, AlphaScreen and FP each need protein in hand.
+      Protein, target and detection reagents are dispensed acoustically into
+      a 384- or 1536-well plate, developed, sealed, held to equilibrium and
+      read once. No wash and no separation step. HTRF is the default: an
+      anti-6His terbium cryptate donor at 1-5 nM against a d2 acceptor on the
+      second partner, reported as the 665/620 ratio. NanoBiT is the only one
+      of the four formats that reads a crude cell-free reaction directly.
     scale: 384 routine, 1536 reachable
     time: 1-2 h
-    input: "Protein and a tagged target, with one format's detection reagents"
-    output: "A binding signal per well: a TR-FRET ratio, a luminescence count or a polarisation"
+    input: "Designed protein and a tagged target at assay concentration, plus one format's donor and acceptor"
+    output: "665/620 TR-FRET ratio per well for HTRF, raw luminescence for NanoBiT and AlphaScreen, millipolarisation for FP"
     cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — 150 plates per 20 h day, and 3 min rather than 8 if the format is luminescent"}
     gates: [D3, D4]
     steps:
       - step: >-
-          Pick the format
+          Pick the format against the sample you have
         hand: >-
-          Four homogeneous formats, and the choice is the same at either
-          scale.
+          The same choice at either scale.
         deck: >-
-          NanoBiT reads straight out of crude cell-free and needs no
-          purification. HTRF, AlphaScreen and FP each need protein in hand.
+          HTRF unless the protein is not purified. NanoBiT reads a crude
+          cell-free reaction directly; AlphaScreen and FP do not.
         at: ["offline"]
       - step: >-
-          Build the plate
+          Dispense protein, target and controls
         hand: >-
           Multichannel into 384. 1536 is not realistic by hand.
         deck: >-
-          Acoustic, so protein, target and controls land at 384 or 1536 for
-          the same three minutes it would cost at 96.
+          2.5 nL acoustic droplets, so 384 and 1536 cost the same three
+          minutes a plate as 96 would.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
-          Develop and seal
+          Add donor and acceptor, then seal
         hand: >-
           Reagent from a reservoir, seal pressed on.
         deck: >-
-          Bulk dispense, then a thermal seal.
+          Bulk dispense from one cassette, then a thermal foil seal.
         at: ["multiflo", "plateloc"]
       - step: >-
           Hold to equilibrium
@@ -1244,39 +1251,59 @@ workflows:
           Ambient random-access storage, returned when the reader is free.
         at: ["ambistore"]
       - step: >-
-          One read
+          Read the plate once
         hand: >-
           A plate at a time on a shared reader.
         deck: >-
-          Eight minutes a TR-FRET plate, three if the format is luminescent.
+          665/620 on the PHERAstar: 8 min a 384-well TR-FRET plate, 3 min if
+          the format is luminescent.
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
     inputs:
-      - item: Detection reagents
-        spec: "by format: furimazine; Tb/Eu cryptate anti-tag donor + d2 acceptor; Alpha bead pair; or a tracer peptide"
-      - item: Protein
-        spec: "purified for HTRF/Alpha/FP, crude cell-free is enough for NanoBiT"
-      - item: Target
-        spec: "tagged to match the donor antibody"
+      - item: HTRF donor antibody
+        spec: "anti-6His terbium cryptate, Revvity 61HI2TLA. 5,000 assay points a vial, reconstituted in 0.25 mL water, 1-5 nM working in 100 mM phosphate pH 7 with 0.5% BSA"
+      - item: HTRF acceptor conjugate
+        spec: "a d2 conjugate against the OTHER partner's tag. Not yet chosen: 61HI2DLA is also anti-6His, and two His-binding reagents in one well is not an assay"
+      - item: NanoBiT reagents
+        spec: "furimazine (Promega Nano-Glo) plus LgBiT, against SmBiT or HiBiT engineered into the design. No standalone LgBiT catalogue page found 2026-12-01"
+      - item: AlphaScreen bead pair
+        spec: "anti-tag donor and acceptor beads, ordered only if the format choice lands on Alpha"
+      - item: FP tracer peptide
+        spec: "fluorescein or TAMRA, synthesised to order. Needs roughly a 10x mass ratio to its partner"
+      - item: Designed protein and tagged target
+        spec: "purified for HTRF, AlphaScreen and FP; a crude cell-free reaction is enough for NanoBiT. The target carries the tag the donor binds"
+      - item: Assay plate and seal
+        spec: "384-well routine, 1536-well reachable, thermal foil seal on the PlateLoc"
     formats:
       - name: NanoBiT / split luciferase
-        note: "reads straight out of crude cell-free, no purification — reach for it first"
+        note: "furimazine plus LgBiT, 3 min a plate, reads crude cell-free with no purification. Reach for it first"
       - name: HTRF
-        note: "ratiometric 665/620, matrix-tolerant, the PARP14 workhorse"
+        note: "Tb cryptate donor at 1-5 nM, d2 acceptor, 665/620 ratio, 8 min a plate. Matrix-tolerant; the PARP14 workhorse"
       - name: AlphaScreen
-        note: "the most sensitive, but bead-dependent and shows a hook effect"
+        note: "the most sensitive of the four, and the only one that reads a strong binder as weak at high analyte — the hook effect"
       - name: Fluorescence polarisation
-        note: "needs a ~10x mass ratio, so peptides and small molecules only"
+        note: "needs roughly a 10x mass ratio between tracer and partner, so peptides and small molecules only"
     note: >
       Tipless on the way in and one read on the way out, so the ceiling here
       is the reader's 150 plates a day rather than the Bravo's 75.
     blocked: >
-      All four need protein in hand.
+      The donor and the construct disagree. The stocked donor is anti-6His
+      and the standing cassette carries Twin-Strep and split-GFP11, no His.
+      Either the donor changes or the cassette does, and that choice is made
+      before any DNA is ordered. Three of the four formats also need purified
+      protein; NanoBiT is the exception.
 
+  # Source: using a point mutant at a designed interface residue to ask
+  # whether a binder found the face it was designed for is alanine-scanning
+  # logic, Cunningham & Wells, Science 1989. That the signal drop tracks
+  # ddG is Capin et al., Nat Commun 2026. The caveat on the competitor -
+  # it only displaces a binder it substantially out-competes - is from
+  # protocols/bind.cf2h.screen.md. Full citations in
+  # reference/protocols/4.8.md.
   - id: '4.8'
     name: Counter-screen and competition
     short: Counter-screen
-    sub: did it bind the right face?
+    sub: homolog, hotspot mutant, non-binder
     phase: bind
     draw: counter
     status: ready
@@ -1284,33 +1311,36 @@ workflows:
     holds: [ambistore, steristore_cold]
     gives: selectivity margin and IC50
     summary: >-
-      Three control columns - a counter-target homolog, a hotspot point-mutant
-      of the target, and a non-binder from an unrelated campaign - added to
-      the plate 4.7 already built, plus a competitor titration where an IC50
-      is wanted.
+      Three control proteins added as extra columns to the plate 4.7 has
+      already built, in 4.7's format and read in the same pass: a homolog of
+      the target, a point mutant at a designed hotspot, and a design against
+      an unrelated target. All three carry the target's tag, so the same
+      donor reads them. Where an IC50 is wanted, a competitor titration is
+      built into the same plate from one Echo source well.
     scale: same plate as 4.7
     time: 1-2 h
-    input: "The binding plate, plus a homolog, a hotspot point-mutant and a non-binder control"
-    output: "A selectivity margin per design: on-target signal against each control"
+    input: "4.7's plate and its donor and acceptor, plus three control proteins carrying the target's tag, and a competitor where an IC50 is wanted"
+    output: "Signal on the target against signal on each control, per design, in 4.7's units; an IC50 from the fitted competition curve where a titration was included"
     cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — three extra columns on 4.7's plate and one read"}
     gates: [D6]
     steps:
       - step: >-
-          Lay three control columns onto the binding plate
+          Dispense the three controls as extra columns
         hand: >-
           Three more columns to pipette, and a second plate once the first is
           full.
         deck: >-
-          Acoustic, onto the plate 4.7 already built.
+          Acoustic, into free columns of the plate 4.7 already built, at the
+          same concentration as the target.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
-          Add a competitor titration where an IC50 is wanted
+          Dispense a competitor titration where an IC50 is wanted
         hand: >-
           A serial dilution, with the carryover a serial dilution brings.
         deck: >-
-          Built acoustically into the same destination plate, from one titrant
-          source.
+          Every point addressed from one titrant source well, so there is no
+          serial step, no carryover, and the spacing need not be even.
         at: ["echo"]
       - step: >-
           Develop, seal and equilibrate
@@ -1328,27 +1358,32 @@ workflows:
         at: ["pherastar"]
         t: "8 min a TR-FRET plate"
       - step: >-
-          Report the selectivity margin
+          Report the margin and fit the competition curve
         hand: >-
-          On-target signal against each control, per design.
+          Signal on the target over signal on each control, per design.
         deck: >-
-          The same, off the deck.
+          The same, off the deck, with an IC50 fitted wherever a titration
+          was laid down.
         at: ["offline"]
     inputs:
-      - item: Counter-target
-        spec: "a homolog — Mac1 against MD1"
-      - item: Hotspot point-mutant of your own target
-        spec: "one extra construct. The only one of the three that catches a wrong-face binder"
+      - item: Counter-target homolog
+        spec: "Mac1 against MD1 in the PARP14 campaign. Tagged like the target so the same donor reads it"
+      - item: Hotspot point-mutant of the target
+        spec: "a point substitution at a residue the design was built against. One extra construct per target, not per design"
       - item: Non-binder control
-        spec: "a design against an unrelated target, carried on the same plate"
+        spec: "a design against an unrelated target, on the same plate. Sets the floor the margin is read against"
+      - item: Competitor
+        spec: "a known ligand of the site, where an IC50 is wanted. It only displaces a binder it substantially out-competes, so check the affinity gap before trusting a flat curve"
     note: >
       The hotspot mutant is the only one of the three controls that catches a
-      binder that found the wrong face. A homolog alone cannot.
+      binder that found the wrong face. A homolog alone cannot: a design whose
+      signal is unmoved by mutating its own designed hotspots did not bind
+      where it was designed to.
 
   - id: '4.9'
     name: Dose-response
     short: Dose-response
-    sub: the thing the Echo is best at
+    sub: acoustic titration to a KD or IC50
     phase: bind
     draw: curve
     status: ready
@@ -1412,7 +1447,7 @@ workflows:
   - id: '4.10'
     name: Thermal stability
     short: Thermal stability
-    sub: a challenge, not a melt
+    sub: four temperatures, residual binding
     phase: purify
     draw: heat
     status: limited
@@ -1638,7 +1673,7 @@ workflows:
   - id: '4.12'
     name: Compound and fragment screening
     short: Fragment screen
-    sub: the same spine, compound plates instead
+    sub: 4.7 at 1536, compound plates in DMSO
     phase: bind
     draw: chem
     status: ready
