@@ -602,7 +602,7 @@ labware:
     cat: '691101'
     cat_rejected: '657160'
     cat_sterile: '691161'
-    pack: 100 a carton. Bag size disputed - see note
+    pack: 100
     storage: ambient
     shelf_life: not stated
     lead_time: unknown

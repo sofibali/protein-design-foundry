@@ -189,6 +189,17 @@ def check_consumables(workflow_ids):
                             f"{item['cat']!r} - an unverified number reads as "
                             f"a checked one. Move it to cat_candidates:")
 
+            # `pack:` is joined on arithmetically by the budget builder in
+            # the internal repo - packs needed is units needed over this. A
+            # string here does not fail anything, it just silently drops the
+            # line out of the costed block, which is how a priced lid came to
+            # contribute nothing.
+            pack = item.get("pack")
+            if pack is not None and not isinstance(pack, (int, float)):
+                fail(where, f"pack: {pack!r} is not a number - a pack size is "
+                            f"counted in whatever the vendor sells by, and "
+                            f"prose here drops the line out of the cost model")
+
             checked = item.get("checked")
             if checked is not None and not isinstance(checked, datetime.date):
                 fail(where, f"checked: {checked!r} is not a date - an "
