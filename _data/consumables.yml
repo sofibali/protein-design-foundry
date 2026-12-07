@@ -38,27 +38,33 @@ meta:
       The part number comes from a vendor page found by search on the date in
       `checked:`, NOT read off that page directly - so it is one grade below
       `confirmed` and must be checked before a purchase order
+    stated: named by a protocol as something the facility must have, with no
+      part number because it is not an order line - existing cold storage, a
+      bench centrifuge. Appendices only
 
-# Recount with:
-#   python3 -c "import yaml,collections;d=yaml.safe_load(open('_data/consumables.yml'));\
-#   i=[x for k,v in d.items() if k not in ('meta','counts') for x in v];\
-#   print(len(i), collections.Counter(x['status'] for x in i))"
+# These are checked, not recounted by hand: `python3 scripts/check_data.py`
+# fails if any line here disagrees with the file. The status counts cover the
+# thirteen consumable categories only - the three appendices are counted by
+# section, because an appendix row is durable kit rather than an order line
+# and its status means something different.
 counts:
-  items: 94
+  items: 93
   categories: 13, plus three appendices that are not consumable categories -
     `tools`, `equipment` and `bench_consumables`
   confirmed: 19
-  proposed: 11
-  unverified: 12
-  gap: 50
+  proposed: 9
+  unverified: 11
+  gap: 51
   to_build: 3
-  equipment: 8
+  tools: 1
+  equipment: 9
   bench_consumables: 3
-  # 2026-12-02 (later): Rainin chosen as the pipette brand, which also
-  # settles bench-tips-manual - the one row in the file that was blocked
-  # on another row rather than on a search. gap 51 -> 50, proposed 9 -> 11
-  # (pipettes-manual and pipettes-training move stated -> proposed now that
-  # they carry part numbers).
+  # 2026-12-07: corrected, and now checked. The 2026-12-02 revision below
+  # moved gap 51 -> 50 and proposed 9 -> 11 on the strength of the two pipette
+  # rows, but those rows are in `equipment`, which this block counts
+  # separately - so the core totals never changed and three lines here have
+  # been wrong since. `equipment` was 8 and is 9 (the repeat dispenser), and
+  # `tools` was never counted at all.
   # 2026-12-02: gaps 62 -> 51. Nine labware, seal and tip rows got a proposed
   # default and two moved gap -> unverified, where the search established the
   # CONSTRAINT but no part number (magnet-compatible-96, elution-plate). A row

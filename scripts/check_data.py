@@ -7,7 +7,10 @@ things that quietly rot in a data-driven site. Runs without a Ruby toolchain.
 
     python3 scripts/check_data.py
 """
+import collections
+import datetime
 import pathlib
+import re
 import sys
 
 try:
@@ -39,6 +42,213 @@ def front_matter(path):
         return None, ""
     _, fm, body = text.split("---", 2)
     return yaml.safe_load(fm), body
+
+
+# ---------------------------------------------------------------------------
+# _data/consumables.yml
+#
+# 3,400 lines that no checker has ever read. It is the largest data file in
+# the repository and the one with the loosest schema - 112 distinct keys, most
+# of them specific to one category - so a required-key list could not say much
+# about it. These are the invariants that do hold, and the one that has
+# already cost us a day elsewhere.
+#
+# The comma trap first, because it is the reason this exists. An unquoted
+# comma inside a flow mapping ends the value and turns the rest of the
+# sentence into a THIRD key with a null value. `yaml.safe_load` succeeds, the
+# page renders, and the clause is gone. _instruments/ catches it by whitelist,
+# because a spec row is exactly `{label, value}` and anything else is the
+# trap. That will not work here. What works instead is the shape of the key:
+# a real key in this file is snake_case with no spaces, and a truncated
+# sentence never is.
+# ---------------------------------------------------------------------------
+
+class StrictLoader(yaml.SafeLoader):
+    """yaml.safe_load takes the last of two identical keys and says nothing.
+
+    Same failure class as the comma trap and just as quiet: in a hand-edited
+    file of this size a second `status:` four lines above the real one wins,
+    every checker below reads the surviving value, and the page renders. The
+    only way to see it is to refuse it at parse time.
+    """
+
+    duplicates = []
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for k, _ in node.value:
+            key = self.construct_object(k, deep=deep)
+            if key in seen:
+                StrictLoader.duplicates.append(
+                    (self.name, k.start_mark.line + 1, key))
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
+StrictLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+    StrictLoader.construct_mapping)
+
+
+def check_duplicate_keys():
+    for path in sorted((ROOT / "_data").glob("*.yml")):
+        StrictLoader.duplicates = []
+        try:
+            yaml.load(path.read_text(), StrictLoader)
+        except yaml.YAMLError as exc:
+            fail(path.name, f"will not parse: {exc}")
+            continue
+        for _, line, key in StrictLoader.duplicates:
+            fail(f"_data/{path.name}:{line}",
+                 f"duplicate key {key!r} - YAML keeps the last one and "
+                 f"discards the other silently")
+
+
+CONSUMABLE_STATUSES = {"confirmed", "proposed", "unverified", "gap",
+                       "to_build", "stated"}
+
+# The statuses that claim a vendor page, and so must carry the number off it.
+CONSUMABLE_SOURCED = {"confirmed", "proposed"}
+
+# The three appendices are not consumable categories: they are durable kit
+# and bench stock that the protocols lean on. `counts:` totals them
+# separately and so does this.
+APPENDICES = ("tools", "equipment", "bench_consumables")
+
+USED_BY_KEYS = {"protocol", "per_use", "unit", "basis", "note"}
+NEEDED_FOR_KEYS = {"protocol", "why"}
+
+KEY_SHAPE = re.compile(r"[a-z][a-z0-9_]*")
+
+
+def key_shapes(node, where, path=""):
+    """Every mapping key in the tree is snake_case, or it is the comma trap."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            at = f"{path}/{k}"
+            if not isinstance(k, str) or not KEY_SHAPE.fullmatch(k):
+                fail(where, f"{path or '(root)'} has a key that is not "
+                            f"snake_case: {k!r} (value {v!r}). This is the "
+                            f"flow-mapping comma trap - quote the value that "
+                            f"contains the comma")
+            key_shapes(v, where, at)
+    elif isinstance(node, list):
+        for n, v in enumerate(node):
+            key_shapes(v, where, f"{path}[{n}]")
+
+
+def check_consumables(workflow_ids):
+    path = ROOT / "_data/consumables.yml"
+    if not path.exists():
+        fail("consumables.yml", "is missing")
+        return
+    data = yaml.safe_load(path.read_text())
+
+    key_shapes(data, "consumables.yml")
+
+    sections = [k for k in data if k not in ("meta", "counts")]
+    core = [k for k in sections if k not in APPENDICES]
+    seen_ids = {}
+    tally = collections.Counter()
+
+    for section in sections:
+        rows = data[section]
+        if not isinstance(rows, list):
+            fail("consumables.yml", f"{section} is not a list of items")
+            continue
+        categories = set()
+        for item in rows:
+            if not isinstance(item, dict):
+                fail(section, f"entry is not a mapping: {item!r:.60}")
+                continue
+            iid = item.get("id")
+            where = f"{section}/{iid or '?'}"
+
+            for required in ("id", "name", "category", "status", "checked", "note"):
+                if required not in item:
+                    fail(where, f"missing {required}")
+            if iid in seen_ids:
+                fail(where, f"duplicate id, already used in {seen_ids[iid]}")
+            seen_ids[iid] = section
+            categories.add(item.get("category"))
+
+            status = item.get("status")
+            if status not in CONSUMABLE_STATUSES:
+                fail(where, f"unknown status {status!r}")
+            if section not in APPENDICES:
+                tally[status] += 1
+
+            # "A guessed catalogue number is worse than a blank, because it
+            # looks checked" - the file's own header. Both directions of that
+            # rule hold today and both are worth holding.
+            if status in CONSUMABLE_SOURCED and not item.get("cat"):
+                fail(where, f"status {status!r} but no cat: - a status that "
+                            f"claims a vendor page needs the number off it")
+            if status not in CONSUMABLE_SOURCED and item.get("cat"):
+                fail(where, f"status {status!r} but carries cat: "
+                            f"{item['cat']!r} - an unverified number reads as "
+                            f"a checked one. Move it to cat_candidates:")
+
+            checked = item.get("checked")
+            if checked is not None and not isinstance(checked, datetime.date):
+                fail(where, f"checked: {checked!r} is not a date - an "
+                            f"unquoted YYYY-MM-DD, so it sorts and compares")
+
+            # Two keys cross-reference a workflow, and neither has ever
+            # been checked against one. `used_by` is the usage model the
+            # budget joins on; `needed_for` is prose except where it is a
+            # {protocol, why} mapping, and then it is a reference too.
+            for u in item.get("needed_for") or []:
+                if not isinstance(u, dict):
+                    continue
+                proto = u.get("protocol")
+                if proto is not None and str(proto) not in workflow_ids:
+                    fail(where, f"needed_for names protocol {proto!r}, which "
+                                f"is not a workflow in _data/protocols.yml")
+                for k in u:
+                    if k not in NEEDED_FOR_KEYS:
+                        fail(where, f"needed_for entry has a stray key {k!r}")
+
+            for u in item.get("used_by") or []:
+                if not isinstance(u, dict):
+                    fail(where, f"used_by entry is not a mapping: {u!r:.40}")
+                    continue
+                proto = u.get("protocol")
+                if proto is not None and str(proto) not in workflow_ids:
+                    fail(where, f"used_by names protocol {proto!r}, which is "
+                                f"not a workflow in _data/protocols.yml")
+                for k in u:
+                    if k not in USED_BY_KEYS:
+                        fail(where, f"used_by entry has a stray key {k!r}")
+                for required in ("protocol", "per_use", "unit", "basis"):
+                    if required not in u:
+                        fail(where, f"used_by for {proto!r} has no {required}")
+
+        if len(categories) > 1:
+            fail(section, f"mixed category: values {sorted(map(str, categories))} - "
+                          f"a section is one category")
+
+    # `counts:` is a summary of the file written by hand inside the file, so
+    # it rots the moment anyone adds a row. It is worth keeping only if it is
+    # checked; otherwise it is a confident wrong number on a public page.
+    counts = data.get("counts") or {}
+    expected = {"items": sum(len(data[s]) for s in core)}
+    for s in APPENDICES:
+        expected[s] = len(data.get(s) or [])
+    for status in sorted(CONSUMABLE_STATUSES):
+        # A status nothing uses needs no line, but a line that is there is
+        # checked - so removing the last `to_build` row does not leave a
+        # stale 3 behind.
+        if tally[status] or status in counts:
+            expected[status] = tally[status]
+    for k, want in expected.items():
+        got = counts.get(k)
+        if got is None:
+            fail("consumables.yml counts", f"has no {k}: (should be {want})")
+        elif got != want:
+            fail("consumables.yml counts", f"{k}: {got}, but the file holds {want}")
+
+    return len(seen_ids), len(core)
 
 
 def main():
@@ -184,6 +394,11 @@ def main():
         if i["status"] == "quoted" and i["key"] not in documented:
             note(i["key"], "quoted instrument with no spec sheet")
 
+    check_duplicate_keys()
+    protocols = yaml.safe_load((ROOT / "_data/protocols.yml").read_text())
+    workflow_ids = {str(w["id"]) for w in protocols.get("workflows") or []}
+    consumables = check_consumables(workflow_ids)
+
     # the device set, the gates and the workflows, checked against each other
     # by the same code that builds the pages
     try:
@@ -197,8 +412,11 @@ def main():
     except Exception as exc:                      # a missing file, a YAML error
         fail("build_pages.check", f"could not run: {exc}")
 
-    print(f"{len(keys)} instruments on {len(rac_ids)} carts, "
-          f"{len(projects)} projects, {len(sheets)} spec sheets")
+    line = (f"{len(keys)} instruments on {len(rac_ids)} carts, "
+            f"{len(projects)} projects, {len(sheets)} spec sheets")
+    if consumables:
+        line += f", {consumables[0]} consumable lines in {consumables[1]} categories"
+    print(line)
     if NOTES:
         print(f"\n{len(NOTES)} note(s):")
         for n in NOTES:
