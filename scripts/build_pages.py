@@ -61,6 +61,35 @@ RAC_STATUSES = ("installed", "phase2")
 SHOW_PHASE2 = False
 
 
+def worked_examples():
+    """Group _projects/ by the `programme:` key, for the landing page.
+
+    The five archetypes and the five worked examples were disjoint sets until
+    2026-12-07: programmes.yml described a kind of campaign and _projects/
+    described a real one, and neither page could show the other. `programme:`
+    is the join, check_data.py holds it against the ids here, and this turns
+    it into something a reader sees.
+
+    Only the title, the status and the URL cross over. A project page is the
+    place for the rest of it, and this is a card on a landing page.
+    """
+    out = {}
+    for path in sorted((ROOT / "_projects").glob("*.md")):
+        text = path.read_text()
+        if not text.startswith("---"):
+            continue
+        fm = yaml.safe_load(text.split("---", 2)[1]) or {}
+        pid = fm.get("programme")
+        if not pid:
+            continue
+        out.setdefault(str(pid), []).append({
+            "title": fm.get("title"),
+            "status": fm.get("status"),
+            "url": f"/projects/{path.stem}/",
+        })
+    return out
+
+
 def load():
     data = ROOT / "_data"
     gates = {g["id"]: g for g in yaml.safe_load((data / "gates.yml").read_text())["gates"]}
@@ -973,6 +1002,15 @@ def main():
     loop["stages"] = [{k: v for k, v in st.items() if k != "open"}
                       for st in loop["stages"]]
     loop["gates"] = gates
+    # Each programme carries its own worked examples, so a card can say that a
+    # campaign of this kind is already running instead of leaving a reader to
+    # find that out on another page. Attached after hide_phase2, so a hidden
+    # programme takes its projects out of the bundle with it rather than
+    # shipping their titles to a page that does not draw them.
+    examples = worked_examples()
+    progs = dict(progs)
+    progs["programmes"] = [dict(p, projects=examples.get(str(p["id"]), []))
+                           for p in progs["programmes"]]
     loop["programmes"] = progs
     # Two figures the landing band shows are computed here rather than typed
     # into stages.yml, so the page cannot drift from the data: the cart count

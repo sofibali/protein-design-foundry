@@ -307,16 +307,23 @@
   // two loop chips came off the card on 2026-12-01: the chips were the least
   // legible thing on the page, and the loop is drawn in full the moment the
   // card is opened, so naming it twice on the shut card bought nothing. The
-  // areas are a plain line inside the panel now. Every card says the same
-  // thing at the foot because it is the same thing: this is a page for
-  // recruiting projects, and none of these is running yet.
-  document.getElementById('progs').innerHTML = PR.map(p =>
-    `<button class="prog" type="button" aria-pressed="false" data-p="${esc(p.id)}">
+  // areas are a plain line inside the panel now.
+  //
+  // The foot used to read "taking proposals" on every card, hardcoded, on the
+  // reasoning that "none of these is running yet". That stopped being true:
+  // programmes.yml gives `binders` status running, and _projects/ now says
+  // which campaign that is. So the foot is the programme's own status, and a
+  // card with a worked example says so rather than inviting proposals for
+  // something already under way.
+  document.getElementById('progs').innerHTML = PR.map(p => {
+    const c = (STYLE[p.status] || plain).c, n = (p.projects || []).length;
+    return `<button class="prog" type="button" aria-pressed="false" data-p="${esc(p.id)}">
       <div class="ph"><h3>${esc(p.name)}</h3><div class="psub">${esc(p.sub)}</div></div>
       <div class="pfoot">
-        <span class="st" style="color:var(--ink-dim);border-color:var(--ink-dim)"
-          >taking proposals</span>
-      </div></button>`).join('');
+        <span class="st" style="color:${c};border-color:${c}">${esc(p.status)}</span>
+        ${n ? `<span class="st" style="color:var(--ink-dim);border-color:var(--ink-dim)"
+          >${n === 1 ? '1 worked example' : n + ' worked examples'}</span>` : ''}
+      </div></button>`; }).join('');
 
   // The time a step takes is drawn ABOVE the arrow leaving it rather than in
   // the gap between boxes: a label in the gap would have to fit in 16px or
@@ -370,6 +377,7 @@
       const w = F.wf[s], c = w && PH[w.phase] ? PH[w.phase].c : 'var(--rule)';
       return `<span class="gpill" style="border-color:${c}">${esc(w ? w.short : s)}</span>`;
     }).join('') : '';
+    const ex = p.projects || [];
     pd.hidden = false;
     pd.innerHTML = `
       <div class="dh"><h3>${esc(p.name)}</h3>
@@ -378,6 +386,12 @@
       <div class="lbl">The problem</div><p>${esc(p.problem)}</p>
       <div class="lbl">Where it points</div><p>${esc((p.areas || []).join(', '))}</p>
       <div class="lbl">How it is targeted</div><p>${esc(p.strategy)}</p>
+      ${ex.length ? `<div class="lbl">${ex.some(x => x.status === 'running')
+          ? 'Running here' : 'Proposed here'}</div>
+        <p>${ex.map(x => `<a href="{{SITE}}${esc(x.url)}"
+          style="color:var(--ink)">${esc(x.title)}</a>
+          <span style="color:var(--ink-dim)">&middot; ${esc(x.status)}</span>`)
+          .join('<br>')}</p>` : ''}
       <div class="lbl">The loop it runs &middot; ${esc(lp.name)} &middot; planned timings</div>
       <div class="scroll">${loopSvg(lp)}</div>
       <p style="color:var(--ink-dim)">${esc(lp.returns)}</p>
