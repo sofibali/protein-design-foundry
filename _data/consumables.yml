@@ -51,8 +51,8 @@ counts:
   items: 93
   categories: 13, plus three appendices that are not consumable categories -
     `tools`, `equipment` and `bench_consumables`
-  confirmed: 19
-  proposed: 9
+  confirmed: 20
+  proposed: 8
   unverified: 11
   gap: 51
   to_build: 3
@@ -599,35 +599,54 @@ labware:
     profile: ultra low, universal fit, no corner notches
     instrument_qualified: [a4s, ambistore]
     vendor: Greiner Bio-One
-    cat: confirm with vendor
+    cat: '691101'
     cat_rejected: '657160'
-    cat_candidates: ['691101', 'Fisher 07000297']
-    pack: ~
+    cat_sterile: '691161'
+    pack: 100 a carton. Bag size disputed - see note
     storage: ambient
     shelf_life: not stated
     lead_time: unknown
     stocked: true
-    status: proposed
-    source: https://www.gbo.com/en-gb/product-finder/hts
-    checked: 2026-12-04
+    status: confirmed
+    source: https://shop.gbo.com/en/usa/products/bioscience/lids-sealers-capmats/lids/691101.html
+    checked: 2026-12-07
     note: >-
-      657160 IS THE WRONG NUMBER, found 2026-12-04. It resolves everywhere to
-      CELLSTAR 6-well cell culture plate, TC-treated, sterile, with lid, 100 a
-      case - a plate, not a lid, which is why no lid price was ever findable
-      against it. The lid described below is a different Greiner line: Fisher
-      carries it as 07000297 and one reseller gives the Greiner number as
-      691101, neither confirmed, so the number wants settling on the quote.
-      PROPOSED 2026-12-02: the ultra-low-profile UNIVERSAL lid, non-sterile.
+      CONFIRMED 2026-12-07 off Greiner's own shop page: 691101, "LID, ULTRA LOW
+      PROFILE, PS, CLEAR, 127/85 MM, 25 PCS./BAG", non-sterile. Fisher 07000297
+      is the SAME item, not an alternative - Fisher's page gives Supplier No.
+      691101. Sterile equivalent is 691161 (Fisher 07000296). 691101 and 691161
+      are the only two items in Greiner's entire lid range carrying "ultra low
+      profile"; everything else is high profile 9-11 mm (656101, 656161,
+      656170, 656171, 656176), low profile 6 mm (656190, 656191) or black 7 mm
+      (656199).
+      THE CAVEAT TO SETTLE BEFORE ORDERING: no vendor page says this lid fits a
+      standard 96-well plate. Greiner's own text recommends it for "384 well
+      LoBase Small Volume or the 1536 well microplate"; Fisher's spec field
+      reads literally "No. of Wells 384/1536"; the Greiner flyer F075066 calls
+      it the "Universal Ultra Low Profile Lid for LoBase Microplates". It is
+      universal in FOOTPRINT - 127/85 mm SBS, 5.6-6 mm tall - and specified
+      only against low-profile 384 and 1536. If a lid is needed for a
+      standard-height 96, the 9 mm high-profile family (656101 / 656161 /
+      656170 / 656171) is where to look and nothing here has chosen one.
       Universal fit with no corner notches is the property that matters on a
       deck with a delidder - a notched lid has an orientation, and an
-      orientation is something the a4s can get wrong. Ultra low profile is
-      also what Greiner recommends for 384 LoBase Small Volume and 1536, which
-      is most of this deck's plate stack. Two things it does NOT cover. It is
-      non-sterile, so 4.4's sterile deep-well block needs its own answer. And
-      4.14's agar plates are not SBS microplates at all and take whatever lid
-      they ship with. Sterile alternatives if needed: 656191 low profile
-      sterile for 384, 656171 high profile sterile with condensation rings for
-      96 cell culture.
+      orientation is something the a4s can get wrong.
+      Pack size is disputed and wants settling on the quote: Greiner's shop
+      says 25 pcs a bag, sales unit 100; Fisher says 5 a pack, 100 a case. The
+      case quantity of 100 is consistent across both.
+      Two things it does NOT cover. It is non-sterile, so 4.4's sterile
+      deep-well block needs its own answer - 691161 if the same profile suits.
+      And 4.14's agar plates are not SBS microplates at all and take whatever
+      lid they ship with.
+      CORRECTION 2026-12-07: this note previously offered "656191 low profile
+      sterile for 384" as a sterile alternative. 656191 is NOT ultra low
+      profile - Greiner's page gives it as "LID, PS, LOW PROFILE (6 MM),
+      CLEAR, STERILE" for 384 well STANDARD microplates. The sterile
+      ultra-low-profile lid is 691161.
+      657160 IS THE WRONG NUMBER, found 2026-12-04, kept here so it does not
+      come back: it resolves everywhere to CELLSTAR 6-well cell culture plate,
+      TC-treated, sterile, with lid, 100 a case - a plate, not a lid, which is
+      why no lid price was ever findable against it.
 
 
 
@@ -3257,9 +3276,9 @@ equipment:
       - {item: L-20XLS+ single-channel 2-20 uL, cat: '17014392', qty: 1}
       - {item: L-200XLS+ single-channel 20-200 uL, cat: '17014391', qty: 1}
       - {item: L-1000XLS+ single-channel 100-1000 uL, cat: '17014382', qty: 1}
-      - {item: L12-20XLS+ 12-channel 2-20 uL, cat: 'confirm with vendor', qty: 1}
+      - {item: L12-20XLS+ 12-channel 2-20 uL, cat: '17013808', qty: 1}
       - {item: L12-200XLS+ 12-channel 20-200 uL, cat: '17013810', qty: 1}
-      - {item: L12-1200XLS+ 12-channel 100-1200 uL, cat: 'confirm-L12-1200XLS+', qty: 1}
+      - {item: L12-1200XLS+ 12-channel 100-1200 uL, cat: '17014497', qty: 1}
     alt_cat: 'PL-LTS 2/20/200/1000 four-pipette start kit, Material No. 30579367'
     status: proposed
     checked: 2026-12-02
@@ -3271,10 +3290,17 @@ equipment:
       argument is that LTS is a proprietary shank - a Gilson or Eppendorf tip
       will not fit an LTS pipette and vice versa. That is the lock-in, and it
       is now chosen deliberately rather than inherited.
-      Part numbers: 17014391 (L-200XLS+) is off the Mettler-Toledo product page
-      and is the firmest. 17014392, 17014393, 17014382 and 17013810 come from a
-      2021 institutional price list and a Mettler-Toledo catalogue page found by
-      search, so they are PROPOSED and want confirming on the quote.
+      Part numbers: 17014391 (L-200XLS+), 17013808 (L12-20XLS+) and 17014497
+      (L12-1200XLS+) are off Mettler-Toledo's own product pages, Material No.
+      on each, and are the firmest. 17014392, 17014393, 17014382 and 17013810
+      come from a 2021 institutional price list and a Mettler-Toledo catalogue
+      page found by search, so they are PROPOSED and want confirming on the
+      quote.
+      17013813 was carried here for the L12-1200XLS+ and is WRONG, found
+      2026-12-07: shoprainin.com/p/17013813 is a 404 while /p/17014497 and
+      /p/17013808 both resolve to the right products. No product could be
+      found for 17013813 at all, so it is not a retired number we can trace -
+      treat it as a transcription error and do not let it back in.
       12-channel rather than 8-channel at both volumes: every plate on this deck
       is SBS 96 or 384, where 12 channels fills a row in one stroke and 8 fills
       a column - and the deep-well block and the PCR plates are both addressed
