@@ -51,8 +51,8 @@ counts:
   items: 93
   categories: 13, plus three appendices that are not consumable categories -
     `tools`, `equipment` and `bench_consumables`
-  confirmed: 20
-  proposed: 8
+  confirmed: 19
+  proposed: 9
   unverified: 11
   gap: 51
   to_build: 3
@@ -616,7 +616,7 @@ labware:
     shelf_life: not stated
     lead_time: unknown
     stocked: true
-    status: confirmed
+    status: proposed
     source: https://shop.gbo.com/en/usa/products/bioscience/lids-sealers-capmats/lids/691101.html
     checked: 2026-12-07
     note: >-
@@ -664,8 +664,16 @@ labware:
       Nothing in this inventory is a LoBase plate, and used_by gives this
       row's real jobs as 4.1 ambient storage, 4.11 a crystallisation tray and
       4.14 agar plates, none of which is one either. A standard-height 96 such
-      as Greiner MICROLON 655080 takes the 9 mm high-profile family. Do not order against this row until the plate it is
-      for is named.
+      as Greiner MICROLON 655080 takes the 9 mm high-profile family. Do not
+      order against this row until the plate it is for is named.
+      LEFT OPEN ON PURPOSE, decided 2026-12-07: the plate this lid is
+      for is deliberately not named yet, and the row drops from confirmed to
+      PROPOSED to say so. 691101 is a real part at a real price and nothing
+      above is retracted - what is unsettled is whether it is the RIGHT part,
+      and a row reading `confirmed` directly above a note saying do not order
+      against it was this file contradicting itself. The budget keeps costing
+      it: a lid is needed either way, and an ultra-low-profile price is a
+      fair stand-in for a high-profile one until the plate is chosen.
 
 
 
