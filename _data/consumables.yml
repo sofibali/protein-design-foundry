@@ -122,8 +122,11 @@ labware:
       Eleven of fifteen protocols need this and only three say so - the single
       most under-counted item in the inventory. Beckman states it is highly
       resistant to solvents including DMSO, which is what makes it the source
-      plate for 4.11 and 4.12 as well. Sterile is 001-14615, barcoded is
-      001-14618, sterile amine-coated is 001-14622.
+      plate for 4.11 and 4.12 as well. CORROBORATED 2026-12-07 by the lab's
+      internal order record, which carries 001-14555 as a bought line - a
+      number that has survived a purchase order, not only a vendor page.
+      Sterile is
+      001-14615, barcoded is 001-14618, sterile amine-coated is 001-14622.
 
   - id: destination-384-template
     name: 384-well destination / template plate
@@ -279,6 +282,12 @@ labware:
       780285 non-sterile five per bag, 780286 sterile five per bag (catalogue
       only, not seen on a product page). HiG3 survival at 5000 g is NOT
       confirmed by the vendor page and remains the open question on this row.
+      THIS IS A NEW SKU, NOT STOCKROOM STOCK (2026-12-07). What is already
+      bought here is the non-sterile 780270, as 780270-FD through Fisher. The
+      sterile decision above stands and its reason is good, but it means the
+      block cannot be taken off a shelf, and the pack size this note already
+      flags as load-bearing has to be settled on a fresh quote. See the
+      order-record note in the internal repo.
 
   - id: assay-384
     name: 384-well assay plate
@@ -647,6 +656,16 @@ labware:
       come back: it resolves everywhere to CELLSTAR 6-well cell culture plate,
       TC-treated, sterile, with lid, 100 a case - a plate, not a lid, which is
       why no lid price was ever findable against it.
+      THE CAVEAT IS NOW CLOSE TO A VERDICT (2026-12-07), and most of the
+      evidence is already in this file. 691101 is specified for LoBase plates.
+      assay-384 and greiner-784900 are both 784900/784904, which Greiner calls
+      small-volume HIBASE. LoBase and HiBase are opposite profiles - a LoBase
+      plate is shallow, which is why it takes an ultra-low-profile lid.
+      Nothing in this inventory is a LoBase plate, and used_by gives this
+      row's real jobs as 4.1 ambient storage, 4.11 a crystallisation tray and
+      4.14 agar plates, none of which is one either. A standard-height 96 such
+      as Greiner MICROLON 655080 takes the 9 mm high-profile family. Do not order against this row until the plate it is
+      for is named.
 
 
 
@@ -1962,6 +1981,13 @@ chemicals:
       than a purchasing one. DMSO is hygroscopic, which is what limits a
       compound library's freeze-thaw budget. Not a controlled substance; see
       compound-library for where a control question could actually arise.
+      ON THE SHELF, GRADE STILL OPEN (2026-12-07): Sigma-Aldrich D2653 is
+      already stocked, so DMSO is not a sourcing problem. But D2653 is a
+      general-purpose grade, not sold as anhydrous, and the grade above is
+      only assumed - so the bottle on the shelf is probably not the answer to
+      the acoustic-transfer question, and filling this row from stock would
+      quietly answer the wrong one. See the order-record note in the internal
+      repo.
 
   - id: kanamycin
     name: Kanamycin
@@ -1992,6 +2018,12 @@ chemicals:
       a four-fold difference in consumption and is exactly the kind of figure
       that gets inherited wrong from a general protocol. Studier 2005, Protein
       Expr Purif 41:207-234.
+      NOT CURRENTLY STOCKED (2026-12-07), checked against ten months of the
+      internal order record. The antibiotic that is stocked is carbenicillin,
+      an ampicillin analogue - the selection this protocol deliberately avoids
+      for the satellite reason above. So this is a genuine new line rather
+      than something to take off a shelf. See the order-record note in the
+      internal repo.
 
   - id: selection-antibiotic-414
     name: Selection antibiotic for 4.14, backbone-dependent
@@ -2188,7 +2220,9 @@ biologicals:
       6 x 0.2 mL, and the two are not interchangeable by catalogue number.
       NEB's protocol notes a ~2-fold efficiency loss for every 10 minutes the
       30-minute ice incubation is shortened, which matters for a deck sequence
-      with a scheduler in it.
+      with a scheduler in it. CORROBORATED 2026-12-07: C2527H appears in the
+      internal order record as a bought line, so the aliquot format above is
+      the one already in use here.
 
   - id: competent-cells-42
     name: Chemically competent E. coli for the pooled library
@@ -3412,13 +3446,24 @@ bench_consumables:
     needed_for:
       - media and buffer handling for 4.4 and 4.2 cultures
       - bulk transfers the manual pipette set cannot reach
-    vendor: ~
-    cat: ~
-    status: gap
-    checked: 2026-12-02
+    vendor: CELLTREAT, through Fisher Scientific
+    cat: '229225'
+    cat_10ml: '229011B'
+    pack: 1
+    pack_unit: case
+    status: proposed
+    checked: 2026-12-07
     note: >-
-      REQUESTED 2026-12-02. Needs a pipette controller to go with
-      them, which is a separate purchase and is easy to leave off an order.
+      PROPOSED 2026-12-07 against the internal order record rather than a
+      vendor page - these are numbers that have survived a purchase order. See
+      the order-record note in the internal repo. 229225 is the 25 mL sterile
+      individually wrapped and 229011B the 10 mL; both are repeat lines, not a
+      one-off, so the sizing is real. The 5 and 50 mL sizes still have no part
+      number. CELLTREAT arrives through Fisher rather than direct, which is
+      the route to price it on.
+      THE CONTROLLER IS NOT A RISK. This note previously warned that a pipette
+      controller is a separate purchase and easy to leave off an order. Four
+      are already here, bought two months before that warning was written.
       Sterile and individually wrapped for anything touching a culture.
 
   - id: bench-tips-manual
