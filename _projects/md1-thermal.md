@@ -1,6 +1,7 @@
 ---
 title: Thermal stability across the macrodomain family
 summary: Which members hold together under the conditions the deck can actually deliver.
+programme: family
 status: running
 lead: Sofia Bali
 scale: Temperature ladder plus a time course, with a lysate-matrix arm

@@ -1,6 +1,7 @@
 ---
 title: G4FP sensors
 summary: "A designed reporter: a protein that answers with light instead of with a binding curve."
+programme: enzymes
 status: proposed
 lead: Sofia Bali
 exercises: [pherastar, bravo, echo]

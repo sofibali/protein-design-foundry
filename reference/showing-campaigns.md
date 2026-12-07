@@ -36,9 +36,26 @@ programme panel say *"a campaign of this kind is running: PARP14 binders"*
 and lets the projects table group by kind. `check_data.py` can hold it the
 same way it holds `exercises:`.
 
-The mapping is already obvious from the prose: parp14-binders and
-maryl-substrates → `binders`, md1-thermal → `family`, g4fp → `enzymes`,
-crystallography → `structure`.
+**Added 2026-12-07.** All five files carry the key and `check_data.py` holds
+it against `programmes.yml`, the same way it holds `exercises:` against the
+instrument keys. Nothing renders it yet - joins 2 to 4 below, and the panel
+line this was meant to feed, are still unbuilt.
+
+The mapping: parp14-binders → `binders`, md1-thermal → `family`, g4fp and
+maryl-substrates → `enzymes`, crystallography → `structure`.
+
+**The survey had maryl-substrates under `binders`, and that was wrong.** It is
+not a binder campaign at all. Its own page says the ART domains are "skeletons
+to be optimised", the readout is activity rather than binding, and the shape of
+the run - a variant series, expressed together, compared against each other on
+one instrument - is exactly what `enzymes` describes as "redesigned
+specificity" and "substrate scope". The pull toward `ptm` is real, because
+`ptm` names ADP-ribosylation and substrate generation among its areas, but
+`ptm`'s strategy is a binder campaign against two linkages. maryl **supplies**
+a `ptm` campaign; it **runs** as an `enzymes` one.
+
+Which leaves `ptm` as the one programme with no worked example, while its page
+says `taking proposals`. That is a gap in the evidence, not in the mapping.
 
 ### 2. Programme → scale. The number people actually want
 

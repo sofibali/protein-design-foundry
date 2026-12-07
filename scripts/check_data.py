@@ -347,6 +347,15 @@ def main():
                  "and its date instead. If this is genuine authorship credit, "
                  "it belongs on a `lead:` line in _projects/")
 
+    # The five archetypes in programmes.yml and the five worked examples in
+    # _projects/ were disjoint sets until 2026-12-07, so neither page could
+    # show the other - although the comment on the `enzymes` entry already
+    # said "_projects/ and the route table point at it". `programme:` is that
+    # pointer, and it is checked here the same way `exercises:` is: a typo in
+    # it would otherwise just mean a project quietly belongs to nothing.
+    progs = yaml.safe_load((ROOT / "_data/programmes.yml").read_text())
+    programme_ids = {str(p["id"]) for p in progs.get("programmes") or []}
+
     projects = sorted((ROOT / "_projects").glob("*.md"))
     if not projects:
         fail("_projects", "no project files")
@@ -354,11 +363,15 @@ def main():
         fm, body = front_matter(path)
         if fm is None:
             continue
-        for required in ("title", "summary", "status", "lead"):
+        for required in ("title", "summary", "status", "lead", "programme"):
             if not fm.get(required):
                 fail(path.name, f"missing {required}")
         if fm.get("status") not in PROJECT_STATUSES:
             fail(path.name, f"unknown status {fm.get('status')!r}")
+        prog = fm.get("programme")
+        if prog is not None and prog not in programme_ids:
+            fail(path.name, f"programme {prog!r}, which is not an id in "
+                            f"_data/programmes.yml ({', '.join(sorted(programme_ids))})")
         for k in fm.get("exercises", []):
             if k not in keys:
                 fail(path.name, f"exercises {k!r}, which is not an instrument key")

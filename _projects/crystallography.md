@@ -1,6 +1,7 @@
 ---
 title: Automated crystallography and fragment soaking
 summary: The workflow that drives the most hardware decisions and is the least automated of them.
+programme: structure
 status: proposed
 lead: Sofia Bali
 scale: 20 complexes across 4 screens, 80 plates, 23,040 drops
