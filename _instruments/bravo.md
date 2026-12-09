@@ -10,7 +10,10 @@ specs:
   - {label: Deck magnet, value: Bead separation for magnetic purification}
   - {label: Deck temperature nests, value: "Two Peltier positions, −20 to 99.9 °C, 12 K/min, held at 4 °C and 42 °C"}
   - {label: Bead purification rate, value: "~60 min per 96-well plate (96 lysates/hour)"}
+  - {label: Deck, value: "Nine locations, numbered 1–3 back, 4–6 middle, 7–9 front. The magnet, the two nests and the BioShake already take four"}
+  - {label: Magnet ceiling, value: "350 µL — a deep-well block cannot be bead-purified here at all"}
 unknown:
+  - "Only locations 4 and 6 have through-deck cutouts, and Agilent's own Peltier station must sit in one of them. If both our nests need a cutout they take both, and nothing discards a lid through the deck"
   - Price of a 384-channel head, and whether heads swap without re-integration
   - Whether the achieved heat-shock CV across a 96-well plate matches bench transformation
 ---

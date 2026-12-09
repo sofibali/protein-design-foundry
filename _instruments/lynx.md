@@ -10,7 +10,11 @@ specs:
   - {label: Verification, value: "In-line flow sensor on every channel, measuring aspirate and dispense in real time"}
   - {label: Per-channel features, value: "Tip detection, contact dispense, mixing by pipetting"}
   - {label: Primary job, value: Concentration normalisation before assay}
+  - {label: Deck, value: "30 microplate positions, 900 mm X travel. Tip boxes are ANSI containers and sit on ordinary positions — no racks or loaders"}
+  - {label: Tool exchange, value: "On the fly inside a method, ~45 s, no recalibration"}
+  - {label: Magnetic rod tools, value: "96KS, 20–2,200 µL per well in 96 deepwell — six times the Bravo magnet's ceiling"}
 unknown:
+  - "Plates per hour for the 96KS rod tool, and whether it requires the PurePrep rod disposables. Neither is published, so on-deck purification here is a capability and not yet a schedule"
   - "VVP 2.0 reaches 1 µL and ships at SLAS in late January at no price difference — the upgrade path should be in the contract before signing, or we buy 1.0 weeks before 2.0 exists"
 ---
 
