@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="880" height="460" role="img">
+<title>UCSF Protein Design Foundry</title>
+<desc>Nine hollow circles taper from a row of five to one; three filled survivors pass into three sealed boxes on a shared track, holding a beta hairpin, a helix and a connected strand-and-helix unit. A lane returns underneath carrying a mix of filled and hollow circles and rises to the circles again.</desc>
+<style>:root{--line:#5a6568;--accent:#0b7a6e;--ink:#14191b}@media (prefers-color-scheme:dark){:root{--line:#93a3a4;--accent:#4fd0bd;--ink:#e6edec}}.l{fill:none;stroke:var(--line);stroke-width:1.2}.lw{fill:none;stroke:var(--line);stroke-width:1.5}.lf{fill:var(--line)}.a{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round}.aw{fill:none;stroke:var(--accent);stroke-width:1.5}.f{fill:var(--accent)}.n{fill:var(--ink);font:500 20px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:-0.4px}</style>
+<circle class="l" cx="64" cy="44" r="4.5"/>
+<circle class="l" cx="80" cy="44" r="4.5"/>
+<circle class="l" cx="96" cy="44" r="4.5"/>
+<circle class="l" cx="112" cy="44" r="4.5"/>
+<circle class="l" cx="128" cy="44" r="4.5"/>
+<circle class="l" cx="80" cy="61" r="4.5"/>
+<circle class="l" cx="96" cy="61" r="4.5"/>
+<circle class="l" cx="112" cy="61" r="4.5"/>
+<circle class="l" cx="96" cy="78" r="4.5"/>
+<circle class="f" cx="80" cy="104" r="4.5"/>
+<circle class="f" cx="96" cy="104" r="4.5"/>
+<circle class="f" cx="112" cy="104" r="4.5"/>
+<line class="aw" x1="124" y1="104" x2="166" y2="104"/>
+<polygon class="f" points="166,100 166,108 172,104"/>
+<rect class="l" x="178" y="82" width="44" height="44" rx="7"/>
+<line class="a" x1="192" y1="120" x2="192" y2="103"/><polygon class="f" points="188.5,103 195.5,103 192,98"/><path class="a" d="M192,98 C192,90 208,90 208,98"/><line class="a" x1="208" y1="98" x2="208" y2="113"/><polygon class="f" points="204.5,113 211.5,113 208,118"/>
+<line class="l" x1="200" y1="126" x2="200" y2="140"/>
+<rect class="l" x="236" y="82" width="44" height="44" rx="7"/>
+<path class="a" d="M250,96 C266,96 266,103 250,103 C266,103 266,110 250,110 C266,110 266,117 250,117"/>
+<line class="l" x1="258" y1="126" x2="258" y2="140"/>
+<rect class="l" x="294" y="82" width="44" height="44" rx="7"/>
+<line class="a" x1="304" y1="120" x2="304" y2="101"/><polygon class="f" points="300.5,101 307.5,101 304,96"/><path class="a" d="M304,96 C304,89 318,89 318,99"/><path class="a" d="M318,99 C331,99 331,105.5 318,105.5 C331,105.5 331,112 318,112 C331,112 331,118.5 318,118.5"/>
+<line class="l" x1="316" y1="126" x2="316" y2="140"/>
+<line class="lw" x1="168" y1="140" x2="370" y2="140"/>
+<text class="n" x="40" y="182">UCSF Protein Design Foundry</text>
+<path class="l" d="M370,140 C412,140 428,156 428,174 C428,192 414,206 394,206 L376,206"/>
+<polygon class="lf" points="376,202 376,210 370,206"/>
+<circle class="f" cx="352" cy="206" r="4.5"/>
+<circle class="l" cx="330" cy="206" r="4.5"/>
+<circle class="l" cx="308" cy="206" r="4.5"/>
+<circle class="f" cx="286" cy="206" r="4.5"/>
+<path class="l" d="M268,206 L40,206 C28,206 20,198 20,188 L20,32 C20,25 25,20 32,20 L96,20 L96,26"/>
+<polygon class="lf" points="92,26 100,26 96,32"/>
+</svg>
