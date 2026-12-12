@@ -245,13 +245,36 @@ That answers the question without touching anyone's checkout.
 ## Before you commit
 
 ```
-python3 scripts/check_data.py        # data, sheets, and the device set
-python3 scripts/check_templates.py   # Liquid, includes, and every link
-python3 scripts/build_pages.py       # then commit only your own output
+python3 scripts/check_data.py          # data, sheets, and the device set
+python3 scripts/check_templates.py     # Liquid, includes, and every link
+python3 scripts/check_audit.py         # the ratchet, below
+python3 scripts/build_pages.py         # then commit only your own output
+python3 scripts/build_search_index.py  # tracked and generated, same rule
 ```
 
 A rebuild that produces no diff means the generated files match their
 sources. That is the check worth running when the history looks confused.
+**CI now runs all five and fails on any diff**, so a commit that edits a data
+file and forgets to rebuild no longer passes — but finding that out from a red
+tick costs a round trip you can save by running them here.
+
+### The ratchet, and why it will fail on your good work
+
+`check_audit.py` holds six counts from `reference/site-audit.md`: prose living
+in data files, projects with no hypothesis, protocols with no citation, pages
+that are blank without JavaScript, inline CSS, and the palette declared more
+than once. Every one of them is bad today, so it does **not** fail on the
+counts. It fails when one goes up.
+
+It also fails when one goes **down** without `scripts/audit-baseline.yml`
+following it, and that is the half people trip over. If you fix three prose
+fields, the checker stops you and prints the replacement baseline ready to
+paste. That is not a complaint about your change; it is the only thing that
+stops the next commit putting them back. Paste it and carry on.
+
+Raising a ceiling is different. It means taking on scope the audit says should
+be shrinking, and it belongs in a commit message that says what and why — not
+in a quiet edit of the baseline.
 
 None of these looks at the rendered page, and that is where the faults have
 actually been. In one day on the live site: summary tags eaten by kramdown,
