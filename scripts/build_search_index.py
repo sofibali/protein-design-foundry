@@ -35,7 +35,6 @@ different depths.
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 import yaml
@@ -313,7 +312,13 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(
-        {"generated": date.today().isoformat(), "counts": counts, "docs": docs},
+        # No build date in here. It was never read by anything, and a
+        # self-reported one lies: this file claimed 2026-11-30 while counting
+        # four projects against five on disk. git says when a generated file
+        # was last written, and git cannot be wrong about it. Dropping it also
+        # makes the index byte-identical for a given tree, which is what lets
+        # CI diff the build against what is committed.
+        {"counts": counts, "docs": docs},
         ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e3:.0f} KB)")
     print("  " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items())))

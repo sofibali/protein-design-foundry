@@ -1,0 +1,38 @@
+# Ceilings for scripts/check_audit.py. Frozen 2026-12-11 at 83ae341.
+#
+# Each number is what reference/site-audit.md measured on the day it was
+# written. They are not targets and they are not acceptable; they are the
+# high-water mark. check_audit.py fails if one goes up, and also if one goes
+# down without this file following it, so an improvement cannot be undone by
+# the next commit without somebody noticing.
+#
+# Lowering a number is ordinary work and needs no ceremony. RAISING one is a
+# decision about scope: do it in a commit whose message says what was taken on
+# and why, not in a quiet edit here.
+#
+#   data_prose_fields            string values in _data/*.yml of 28 words or
+#                                more, instruments.yml excluded as generated.
+#                                Prose belongs on a page, not in a data file.
+#   inline_css_lines             lines of CSS inlined into pages/*.html rather
+#                                than shared. 146 lines sit in main.css against
+#                                this number, and the palette has already
+#                                shipped wrong once from the duplication.
+#   pages_without_noscript       page templates that render nothing with
+#                                JavaScript off. All six today, which is why a
+#                                54 KB landing page carries 28 visible words.
+#   projects_without_hypothesis  _projects/*.md whose front matter states no
+#                                falsifiable claim.
+#   token_declaration_sites      files declaring the palette instead of
+#                                referring to it.
+#   workflows_without_cites      entries under workflows: in protocols.yml with
+#                                nothing linking them to the fifteen STAR
+#                                Methods documents and the verified DOIs
+#                                already sitting in reference/protocols/.
+
+ceilings:
+  data_prose_fields: 188
+  inline_css_lines: 1374
+  pages_without_noscript: 6
+  projects_without_hypothesis: 5
+  token_declaration_sites: 7
+  workflows_without_cites: 15

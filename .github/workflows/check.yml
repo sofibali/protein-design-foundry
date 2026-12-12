@@ -2,13 +2,25 @@ name: Check data and templates
 
 # GitHub Pages builds the site itself, so this only checks what Jekyll will
 # not: that every key in the data files and project front matter resolves,
-# and that the templates hold together. There is no Ruby on the machines
-# these are written on, so without this a template fault is first seen on
-# the live page.
+# that the templates hold together, that the five generated files in the
+# repository still match their sources, and that the counts in
+# reference/site-audit.md have not got worse. There is no Ruby on the machines
+# these are written on, so without this a template fault is first seen on the
+# live page.
+
 on:
   push:
     branches: [main]
   pull_request:
+  # Nothing here depends on the clock, so a weekly run is not about staleness.
+  # It is about the checks themselves: a workflow that only ever runs on a
+  # push stops being exercised the moment the repository goes quiet, and the
+  # first push after a quiet month is the worst time to discover that an
+  # action version has been retired or a script no longer runs on the runner's
+  # Python. Monday morning, so a failure is read at the start of a week.
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
 
 jobs:
   check:
@@ -18,5 +30,37 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pyyaml
-      - run: python3 scripts/check_data.py
-      - run: python3 scripts/check_templates.py
+
+      - name: Data, sheets and the device set
+        run: python3 scripts/check_data.py
+
+      - name: Liquid, includes and every link
+        run: python3 scripts/check_templates.py
+
+      - name: Audit ratchet
+        run: python3 scripts/check_audit.py
+
+      # The repository tracks six generated files - _data/instruments.yml, the
+      # four pages under static/pages/, and static/search-index.json - and
+      # CLAUDE.md states the invariant: a rebuild that produces no diff means
+      # they match their sources. Until this step existed nothing enforced it,
+      # so a commit that edited _data/protocols.yml and forgot to rebuild
+      # passed, and the live page then disagreed with the data until somebody
+      # noticed. Both builders are deterministic for a given tree; the search
+      # index stamped the build date until 2026-12-11, which is what had to go
+      # before this check could exist.
+      - name: Rebuild
+        run: |
+          python3 scripts/build_pages.py
+          python3 scripts/build_search_index.py
+
+      - name: Generated files match their sources
+        run: |
+          if ! git diff --exit-code --stat; then
+            echo
+            echo "A generated file in the repository does not match what the"
+            echo "builders produce from the sources in the same commit."
+            echo "Run both builders locally and commit the file whose source"
+            echo "you own - see CLAUDE.md, 'Five files are generated'."
+            exit 1
+          fi
