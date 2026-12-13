@@ -269,10 +269,13 @@ def check(gates, stages, protos, progs):
         for gid in w.get("gates", []):
             if gid not in gates:
                 errs.append(f"workflow {wid!r}: unknown gate {gid!r}")
-        # summary: is optional. Most cards open on one, but where input,
-        # output and formats already say what the assay is - 4.7 - a
-        # paragraph above them only repeats them in prose.
-        for k in ("name", "sub", "gives", "scale", "time"):
+        # summary: is the line the card opens on, above Input and Output.
+        # It was optional until 2026-12-13 and five of fifteen went without -
+        # the whole assay block, on the argument that input, output and
+        # formats already said what the assay was. They did not say it in one
+        # sentence, which is the only job this field has, so all fifteen
+        # carry one now and it is required here.
+        for k in ("name", "sub", "gives", "scale", "time", "summary"):
             if not w.get(k):
                 errs.append(f"workflow {wid!r} is missing {k!r}")
         # every workflow states, in one plain line each, what it takes and

@@ -1205,6 +1205,10 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: a binding signal per well
+    summary: >-
+      Four homogeneous formats over one acoustic build and one read: NanoBiT,
+      HTRF, AlphaScreen or FP. Pick one per target; only NanoBiT reads out of
+      crude cell-free.
     scale: 384 routine, 1536 reachable
     time: 1-2 h
     input: "Designed protein and a tagged target at assay concentration, plus one format's donor and acceptor"
@@ -1299,6 +1303,10 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: selectivity margin and IC50
+    summary: >-
+      Three control columns added to 4.7's plate - a homolog, a hotspot
+      point-mutant and a non-binder - plus a competitor titration where an
+      IC50 is wanted.
     scale: same plate as 4.7
     time: 1-2 h
     input: "4.7's plate and its donor and acceptor, plus three control proteins carrying the target's tag, and a competitor where an IC50 is wanted"
@@ -1379,6 +1387,9 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore, steristore_cold]
     gives: KD or IC50 per hit
+    summary: >-
+      4.7's assay run on an acoustic titration built in the destination plate
+      from one titrant source, fitted to a KD or IC50 per hit.
     scale: 384 per plate
     time: 1-2 h
     input: "Hits from 4.7 and one Echo source plate of titrant. The mass budget assumes 12 points, 3-fold, topping out at 1 uM, 20 uL a well, in triplicate"
@@ -1455,6 +1466,9 @@ workflows:
     deck: [plateloc, atc, xpeel, pherastar]
     holds: [ambistore]
     gives: residual binding after a temperature ladder
+    summary: >-
+      4.7's assay built once and split across the four cycler blocks at four
+      temperatures, read for residual binding. Four points, not a Tm.
     scale: 384 per plate
     time: 3 h
     input: "4.7's assay built once and split four ways, sealed — three 96-well plates at 10-100 uL and one 384-well at 5-20 uL, one per ATC block"
@@ -1685,6 +1699,9 @@ workflows:
     deck: [echo, multiflo, plateloc, pherastar]
     holds: [ambistore]
     gives: hit list from a compound library
+    summary: >-
+      4.7's assay at 1536 over a compound source plate in DMSO, read as
+      percent effect against the plate's own controls. Needs an Echo 6XX.
     scale: 1536
     time: 1-2 h
     input: "Compound source plates in DMSO on an Echo 6XX, and 4.7's reagents off a second source plate, into one 1536-well assay plate"
