@@ -307,6 +307,15 @@ measurement this protocol does not make. Nothing to cite.
 
 ### 4.11 — Crystallisation screening
 
+> **Withdrawn from the public pages, 2026-12-13**, with the rest of the
+> crystallography content. The workflow entry is withheld rather than
+> deleted and still carries both DOIs below in its `cites:`, so **this
+> section must stay**: `scripts/check_data.py` validates every `doi:` in
+> `_data/protocols.yml` against this file and would fail without it. The
+> finding itself stands as written — it is a record of what was true on
+> 2026-11-23, not a claim about what the site shows today. See
+> `4.11.md` for the withdrawal.
+
 | | |
 |---|---|
 | **Repo states a source** | No |
