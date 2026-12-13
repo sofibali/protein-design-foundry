@@ -74,14 +74,30 @@ Communications*), the year (2026) and the PMC identifier (PMC13103306,
 PMID 41807394) in those files are all correct — only the name is wrong.
 `notes/binder_literature_record.md` in the private repository already has it
 as **Capin et al.**, so the two repositories currently disagree. This is a
-one-word fix in each file; it has deliberately **not** been made here,
+one-word fix in each file; it was deliberately **not** made in this pass,
 because both files belong to other lanes.
+
+> **Closed.** Both files now read *Capin*, and the two repositories agree
+> again. `Delauriere` survives only inside the audit documents that record
+> the erratum — here and in `CF2H.md` — which is where it should stay.
 
 **2. The 4.13 citation is two files away from the protocol.** The
 `workflows:` entry for 4.13 ends "From reference/fida-pipeline.md" and that
 file carries the full citation and DOI. A reader on the workflows page has
 no way to reach it. This is the strongest case in the set for a `refs:`
 field (see the proposal at the end of this file).
+
+> **Closed 2026-12-13.** Every workflow now carries `cites:`, and 4.13's
+> entry holds the DOI, the preprint flag and what the protocol takes from
+> the paper. The citation is on the protocol rather than two files from it,
+> and `scripts/check_data.py` holds every `doi:` in `_data/protocols.yml`
+> against this file, so one cannot appear there that has not been verified
+> here. The shape adopted differs from the proposal below in two ways: the
+> key is `cites:` rather than `refs:`, and `kind:` became two keys —
+> `derives_from:` and `components:` — which is the same separation the
+> proposal asks for, made structural. A protocol with no protocol source
+> carries `derives_from: []` **and** a `no_protocol_source:` line, rather
+> than an empty list alone.
 
 ---
 
