@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.title != site.short_name %}{{ page.title }} &middot; {% endif %}{{ site.short_name }}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  <!-- Nothing in the repository sets page.description, so until now all
+       thirty-odd Jekyll pages shared one sentence - in the description meta
+       and, once the share tags below existed, in every unfurl too. Projects
+       carry summary: and instruments carry standfirst:, both already written
+       as one plain sentence of 70-150 characters, which is what a description
+       wants. Captured once so the two metas below cannot drift apart. Any
+       page may still override it by setting description: itself. escape is
+       belt and braces: no current value contains a quote or an ampersand. -->
+  {%- capture page_desc %}{{ page.description | default: page.summary | default: page.standfirst | default: site.description }}{% endcapture -%}
+  <meta name="description" content="{{ page_desc | escape }}">
   <!-- Share metadata. The four built pages got this on 2026-12-11 and these
        did not, so every Jekyll URL unfurled as a bare title with no picture -
        the site root included, which is the one a person actually pastes.
@@ -20,7 +29,7 @@
        lanes, so they were left alone rather than fixed from here. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{% if page.title and page.title != site.short_name %}{{ page.title }} &middot; {% endif %}{{ site.short_name }}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/static/foundry-card.png' | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
