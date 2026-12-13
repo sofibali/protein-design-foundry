@@ -11,7 +11,8 @@ be frozen leaves the enclosure, which breaks the unattended run.
 
 **No size exclusion and no concentrator.** Bead purification gives micrograms at
 screening purity. There is no route from a 0.3–0.5 mg/mL eluate to the
-10–20 mg/mL a crystallisation screen needs, so that protein is made off-system.
+10–20 mg/mL that downstream structural work needs, so that protein is made
+off-system. The gap, and what would close it, is in the future capabilities.
 
 **No colony picking.** Plating is in scope but nothing returns a clone from agar
 to liquid, so well position does not carry identity unless sequencing supplies

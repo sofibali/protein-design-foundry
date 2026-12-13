@@ -17,7 +17,6 @@ vendor marketing, and the per-stage figures in that model are estimates.
 | In-cell expression | **51.5 h** | 1,344 cultures | 14 shaking deep-well positions |
 | Cell-free, 384-well | **11.7 h** | 57,600 reactions | reagent cost, then reader time |
 | Cell-free, 1536-well | **11.7 h** | 230,400 reactions | reagent cost, then reader time |
-| Crystallography screening | 11.5 h on-system | 150 tray positions | tray positions, then imaging |
 
 Of the 51.5 hours on the in-cell route, 20 are unattended overnight expression
 and **12 are magnetic-bead clean-up**, which is 23% of the run. If an assay
@@ -59,7 +58,7 @@ acoustic nanolitre transfer with no tips.
 
 | Store | Standard | Deep-well | Holds |
 |---|---|---|---|
-| Ambient, controlled | 216 | 50 | crystallography trays, bulk, plates in flight |
+| Ambient, controlled | 216 | 50 | trays, bulk reagents, plates in flight |
 | 4 °C | 216 | 50 | DNA, detection reagents, grown blocks |
 | 37 °C | 288 | 20 | assay incubation, cell-free, static culture |
 | Shaking | — | 14 | all shaking growth |

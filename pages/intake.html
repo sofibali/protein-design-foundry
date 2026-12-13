@@ -1479,8 +1479,9 @@ const SYN = {
   colony:'colonies transformation picking', picking:'colony transformation plating',
   express:'expression cell-free coli', expressed:'expression cell-free coli',
   expression:'cell-free coli arrayed', soluble:'expression qc',
-  crystal:'crystallisation crystallography drop', crystals:'crystallisation crystallography',
-  crystallography:'crystallisation drop soak', soak:'fragment crystallisation',
+  // The crystal / crystallography / soak synonyms were dropped 2026-12-13
+  // with the 4.11 protocol they pointed at. A synonym that resolves to
+  // nothing is worse than no synonym: it makes the search look broken.
   selectivity:'counter-screen specificity homolog',
   specificity:'counter-screen selectivity', homolog:'counter-screen selectivity',
   counterscreen:'counter-screen selectivity',
