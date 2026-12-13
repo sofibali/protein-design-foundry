@@ -7,7 +7,13 @@ specs:
   - {label: Allocation, value: "9 standard stackers + 5 deep-well"}
   - {label: Access, value: "Random-access carousel, up to six transfer nests"}
   - {label: Retrieval time, value: As little as 12 s to present a plate}
-  - {label: Holds, value: "Crystallography trays, bulk precipitant, compound source plates, plates in flight"}
+  # Generalised 2026-12-13 to match cart 5's role: and note: in
+  # _data/protocols.yml, which say the same thing. Two sources for one fact
+  # disagreeing is how the palette shipped wrong once already. This row is an
+  # inventory of what the store holds; the standfirst and the body above and
+  # below still carry the campaign that justifies random access, and those
+  # are part of the open question about the instrument sheets.
+  - {label: Holds, value: "Trays, bulk precipitant, compound source plates, plates in flight"}
   - {label: Chassis range, value: "Specified down to −20 °C, though configured here for ambient"}
 unknown:
   - Setpoint and stability (± °C) as configured are still unconfirmed
