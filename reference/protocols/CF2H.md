@@ -1,6 +1,8 @@
 # STAR Methods — CF2H Cell-free two-hybrid screen
 
-_Working document, 2026-11-23. Derived from `_data/protocols.yml`
+_Working document. Written 2026-11-23, reconciled against the data on
+**2026-12-13** — the next review should diff `_data/protocols.yml` from
+that date rather than from 2026-11-23. Derived from `_data/protocols.yml`
 (`workflows:`, id `CF2H`), from `protocols/bind.cf2h.screen.md`, from
 `reference/capabilities.md` §8, and from the citation audit in
 `00-citation-audit.md`. Intended practice; the facility installs April 2027
@@ -17,13 +19,12 @@ PMC13103306, PMID 41807394. DOI resolved live against Crossref on
 2026-11-23; PMC and PMID resolved live against the NCBI ID converter the
 same day.
 
-> **Erratum.** `protocols/bind.cf2h.screen.md` and
-> `reference/capabilities.md` both attribute this DOI to *"Delauriere et
-> al."* Crossref returns **Capin et al.** The DOI, journal, year and PMC id
-> in those files are correct; only the author name is wrong. The private
-> repository's `notes/binder_literature_record.md` already has it right, so
-> the two repositories currently disagree. Not fixed here — both files
-> belong to other lanes.
+> **Erratum 1, closed 2026-12-13.** `protocols/bind.cf2h.screen.md` and
+> `reference/capabilities.md` both attributed this DOI to *"Delauriere et
+> al."*; Crossref returns **Capin et al.**, and the DOI, journal, year and
+> PMC id in those files were correct all along. Both files now read *Capin*,
+> so this repository and the private one agree again. The wrong name
+> survives only inside the audit documents that record the erratum.
 
 **Everything numeric below that is attributed to the paper is theirs; the
 deck mapping is this facility's and is unvalidated.** The repository's own
