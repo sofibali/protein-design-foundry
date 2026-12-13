@@ -169,7 +169,7 @@ instruments:
   vendor: HighRes Biosolutions
   rac: 5
   status: quoted
-  role: controlled ambient storage — crystallography trays, Echo source plates, assay plates in flight
+  role: controlled ambient storage — trays, Echo source plates, assay plates in flight
   note: HighRes Biosolutions random-access carousel. 14 stackers, each holding 24 standard or 10 deep-well
     plates, so 336 standard or 140 deep-well at the extremes. Configured here as 9 standard + 5 deep-well
     = 216 + 50. Up to six transfer nests and a plate delivered in as few as 12 seconds. The same chassis

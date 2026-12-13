@@ -294,7 +294,12 @@ instruments:
     label: AmbiStore D
     vendor: HighRes Biosolutions
     kind: store
-    role: controlled ambient storage — crystallography trays, Echo source plates, assay plates in flight
+    # "crystallography trays" led this list until 2026-12-13. It is an
+    # inventory of what the store holds, not a justification for anything, so
+    # generalising it costs nothing - and this string was the last
+    # crystallography on the protocols page, shipping twice there, once in
+    # the payload as role: and once in the rendered cart sheet.
+    role: controlled ambient storage — trays, Echo source plates, assay plates in flight
     spec: >
       HighRes Biosolutions random-access carousel. 14 stackers, each holding
       24 standard or 10 deep-well plates, so 336 standard or 140 deep-well at
@@ -547,7 +552,7 @@ racs:
     io: true
     note: >
       216 standard + 50 deep-well, delivered in as little as 12 s.
-      Crystallography trays, Echo source plates, assay plates in flight.
+      Trays, Echo source plates, assay plates in flight.
 
   - n: 14
     id: consumable
