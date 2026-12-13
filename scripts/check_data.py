@@ -349,6 +349,14 @@ def main():
 
     # `cites:` on a workflow, against the citation audit.
     #
+    # Lane note: this file belongs to the Jekyll layer. This block is the one
+    # exception and it was agreed in words before it was written - priority 3
+    # of reference/site-audit.md assigns the cites: validation to the
+    # schematics lane, which owns `workflows:` in protocols.yml, and the
+    # Jekyll lane confirmed it. Nothing else in this file was touched. A
+    # later change to the cites: rules belongs to whoever owns `workflows:`;
+    # the rest of the file does not.
+    #
     # reference/protocols/00-citation-audit.md resolved every DOI it asserts
     # live against the Crossref REST API on 2026-11-23 and states that nothing
     # in it is cited from memory. That standard is only worth anything if the

@@ -1199,7 +1199,8 @@ workflows:
       separation is the Bravo's job: a Cavro Magni Flex is a piston-pump
       pipetting framework with no magnet.
     blocked: >
-      Not milligrams. Crystallography protein cannot come from here.
+      Not milligrams. Anything that needs protein at that scale is made
+      off-system, in a flask and on a column.
 
   - id: '4.6'
     name: Protein QC without a gel
@@ -1932,9 +1933,9 @@ workflows:
     cites:
       derives_from: []
       no_protocol_source: >-
-        This facility's own, built on the 4.7 spine with a compound
-        source plate substituted. Yin 2014 applies only if this is
-        ever run as in-situ co-crystallisation.
+        This facility's own, built entirely on the 4.7 spine with a
+        compound source plate substituted. There is no separate method
+        here to cite.
       components: []
     note: >
       Two things a compound screen needs that are not set yet: a plate quality
