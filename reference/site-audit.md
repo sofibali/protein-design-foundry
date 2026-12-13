@@ -318,3 +318,157 @@ Ordered by value over effort, not by the numbering above.
 
 Nothing here has been changed. This file is a survey, and the three lanes own
 different parts of it.
+
+---
+
+# Review, 2026-12-13
+
+_First run of `.claude/skills/site-review`, against `47fb70b`. All three
+checkers clean, both builders produce no diff, local and `origin/main` agree,
+so the live site is this tree. Findings below; nothing was changed by the
+review itself except this section._
+
+## What was checked and was fine
+
+The rendered pages hold up. All four built pages and the Jekyll root were
+read at 390 px with every `max-width` media rule re-inserted: **no element
+overflows its container on any of them**. The one 560 px SVG on
+`workflows.html` sits inside `div.scroll` with `overflow-x:auto` and is a
+deliberate horizontal scroller, not a break. Both theme blocks were read back
+from the live page and **agree token for token with `main.css`**, light and
+dark, and the masthead inlined on 2026-12-11 follows `data-theme` in both
+directions — the `<img>` fault that fix was for is gone.
+
+**Citation-audit erratum 1 is closed.** The CF2H paper's first author was
+wrong in `protocols/bind.cf2h.screen.md` and `reference/capabilities.md`.
+Both now read *Capin*; `Delauriere` survives only inside the audit documents
+that record the erratum. Erratum 2 (4.13's citation two files from the
+protocol) is still open and is priority 3 above.
+
+## 1. The STAR Methods have drifted from the data, and the direction is mixed
+
+`reference/protocols/` was last touched **2026-11-23** (`ce0a537`). Every one
+of the fifteen documents states that date as what it was derived from.
+`_data/protocols.yml` has had **six commits since**, on 1 and 3 December,
+changing 435 lines. Nothing links the two, so nothing noticed.
+
+Most of it is prose tightening. These are not:
+
+- **4.7 lost its `blocked:` field**, and with it the reason. The field said
+  "All four need protein in hand." The current `note:` replaces it with a
+  sharper and unresolved problem: *the stocked donor is anti-6His and the
+  standing cassette carries Twin-Strep and split-GFP11, no His, so either the
+  donor or the cassette changes before this runs.* `4.7.md` still describes
+  this as a generic "the tag must match the donor" design consideration. A
+  reader following the method document orders the wrong construct.
+- **4.10 also lost `blocked:`**, folded into `note:`. `4.10.md` still carries
+  a "Stated limitation" section sourced from a field that no longer exists.
+  `4.13.md` and `4.4.md` carry the same section shape and should be checked
+  against their current fields.
+- **4.7 gained a named reagent** — anti-6His terbium cryptate, Revvity
+  61HI2TLA, 5,000 assay points a vial, 0.25 mL water, 1–5 nM working. The
+  STAR doc has the generic "terbium or europium cryptate anti-tag donor".
+- **4.9 gained its titration series** (12 points, 3-fold, 1 µM top, 20 µL,
+  triplicate), explicitly "a starting series, not a measured optimum".
+- **4.12 gained a hardware constraint** — it needs an Echo 6XX, because the
+  525 transfers no DMSO at all — and the standing admission that no library
+  is chosen.
+- **CF2H gained a sensitivity floor**, ~100 nM. This one is fine: `CF2H.md`
+  already states it.
+- **Ten of fifteen workflows gained a `summary:` field** that did not exist
+  on 2026-11-23. The five without it are 4.7, 4.8, 4.9, 4.10 and 4.12 —
+  exactly the assay block.
+
+**Lane: schematics.** This is the case for `cites:` (priority 3) made
+concretely: the drift is not that anyone was careless, it is that the two
+records have no edge between them.
+
+## 2. `4.5`'s card contradicts itself on the live page
+
+`sub:` reads **"Twin-Strep on magnetic agarose"**. The `summary:` directly
+under it reads **"His-tag capture on IMAC beads"**. Both strings are in
+`static/pages/workflows.html` today, in the same card.
+
+`inputs:` agrees with the subtitle — MagStrep Strep-Tactin XT first, IMAC
+listed as "only if the construct is His-tagged". So does `4.5.md`, which
+calls MagStrep "The default". The `summary:` is the odd one out; it was
+added on 2026-12-03 and written against the older subtitle. Different resin,
+different elution, different downstream constraint.
+
+**Lane: schematics.** One field.
+
+## 3. `protocols.yml` carries vendor part numbers under no provenance rule
+
+`_data/consumables.yml` has `source:` on 97 rows and `checked:` on 106.
+`_data/protocols.yml` has **neither key anywhere**, and since 2026-12-03 it
+holds catalogue numbers: `IBA 2-5090-002`, `Revvity 61HI2TLA`, with
+reconstitution volumes and working concentrations.
+
+The consumables lane has already looked at both. Its note on the MagStrep row
+records that **IBA's own product page sits at URL `2-4090-002` while its
+heading reads `2-5090-002`**, and that these may be two different products.
+That doubt is written down in `consumables.yml`; the unqualified number is
+what `protocols.yml` renders onto the protocol page. The same file also
+already analyses the anti-6His/Twin-Strep donor clash that finding 1 raises.
+
+Two files hold the same class of fact to two different standards, and the
+weaker one is the published one.
+
+**Lane: schematics**, with the consumables work already done for it.
+
+## 4. The Jekyll side has no share metadata at all
+
+`_layouts/default.html` has no `og:` or `twitter:` tags. The card added on
+2026-12-11 is on `pages/foundry.html` only. So every Jekyll URL — the site
+root, `/capabilities/`, `/projects/`, `/inventory/`, all five project pages
+and all twenty instrument pages — unfurls as a bare title with no image,
+including the root, which is the URL a person actually pastes.
+
+**Lane: Jekyll layer.** Six lines in the layout head, using the same
+`site.url`/`baseurl` pair `build_pages.py` already resolves.
+
+## 5. Two projects answer "what is not solved" twice, and one pair disagrees
+
+`_layouts/project.html` renders `open:` under the heading **"Still
+unsolved"**. Two bodies carry their own heading for the same question.
+
+- **`crystallography`** — body section *"The three things that are not
+  solved"*: drop setting, **sealing**, imaging. Front-matter `open:`:
+  precipitant fluid classes, **milligram-scale protein made off-system**,
+  imaging. Two lists of three, each presented as the complete set, and they
+  name different things. Sealing — the open question about whether a 200 nL
+  drop survives a thermal sealer — is in the body and not in `open:`.
+- **`g4fp`** — body *"The part that is not solved"* and `open:` agree in
+  substance; this one is redundancy, not contradiction.
+
+Also still true: `open:` is **absent from `md1-thermal` and
+`maryl-substrates`**, so two of five projects state no open question at all,
+and `md1-thermal` is the one project at `status: running`. `g4fp` is still
+missing `scale:`.
+
+**Lane: `_projects/` has no owner in CLAUDE.md's table.** Worth assigning
+before the skeleton work in priority 4 starts.
+
+## 6. The `data_prose_fields` ceiling is counting two different things
+
+188 fields, and they are not one population:
+
+| Where | Fields | What they are |
+|---|---|---|
+| `consumables.yml` `note:` | 94 | decision records — "CONFIRMED 2026-12-07 off Greiner's own shop page", "REQUESTED 2026-12-04", "DELIBERATELY STILL BLANK after a search on 2026-12-02" |
+| `gates.yml` `note:` | 15 | the same, for gate thresholds — each opens "Set 2026-11-17" and gives the reasoning |
+| `protocols.yml` | 47 | mixed: `spec` ×21, `note` ×16, the 5 new `summary` |
+| `stages.yml` | 20 | page prose — `why`, `do`, `say`, `body` |
+| `programmes.yml`, `future.yml` | 10 | page prose |
+
+The longest single field is **616 words**, on `consumables.yml`
+`labware[13]` (plate lids), and it is a purchasing audit trail attached to
+the row it justifies. Moving it to a page would separate the decision from
+the thing decided, which is the failure mode this repository has already been
+bitten by once.
+
+So roughly **111 of the 188 should not move**, and the metric as written will
+drive the wrong work — or, worse, will be satisfied by moving the records
+that most need to stay next to their rows. Splitting it, or exempting fields
+on rows that carry `checked:`, is a scope decision and belongs to the lead;
+**the ceiling has not been touched.**
