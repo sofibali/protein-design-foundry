@@ -3718,41 +3718,6 @@ window.PROTOCOLS = {
     oc: 'The dilution series is there to count, not to pick from. A titre an order of magnitude down is the first sign the cells warmed up in transit.'
   },
 
-  '4.11': {
-    s: c =>
-      G.l(84, 32, 246, 32, {c: 'ln dash'}) + G.t(165, 26, 'lid, not a seal', {c: 'sm'})
-      + G.well(84, 44, 162, 52) + G.liq(84, 44, 162, 52, 68, c)
-      + G.r(92, 48, 56, 12, {r: 1, f: c, o: .3})
-      + G.p('M106 48A12 7 0 0 1 134 48Z', {f: c, o: .75, c: 'ln'})
-      + G.a(66, 36, 104, 44, {h: 3.5}) + G.t(62, 34, '200 nL protein', {c: 'sm', a: 'end'})
-      + G.t(62, 44, '+ condition', {c: 'sm', a: 'end'})
-      + G.p('M140 46Q164 50 170 64', {c: 'mu dash'}) + G.a(168, 58, 171, 66, {h: 3})
-      + G.t(196, 56, 'vapour diffusion', {c: 'sm', a: 'start'})
-      + G.t(250, 84, 'reservoir', {c: 'sm', a: 'start'})
-      + G.t(165, 112, 'sitting drop, one subwell of a SwissCI tray', {c: 'sm'})
-      + G.t(160, 128, '1,536 drops a tray; the trays live in the AmbiStore', {c: 'sm'}),
-    o: c => {
-      const R = rnd(17);
-      let b = '', xtal = 0;
-      for (let i = 0; i < 16; i++) for (let j = 0; j < 5; j++) {
-        const x = 36 + i * 16, y = 24 + j * 14, v = R();
-        b += G.r(x, y, 13, 11, {r: 1.5, c: 'mu'});
-        if (v > .62 && v < .94) { b += G.dot(x + 4, y + 4, 1) + G.dot(x + 8, y + 7, 1) + G.dot(x + 6, y + 9, 1); }
-        else if (v >= .94) { xtal++;
-          b += G.p(`M${x + 6.5} ${y + 2}L${x + 11} ${y + 5.5}L${x + 6.5} ${y + 9}L${x + 2} ${y + 5.5}Z`, {f: c, o: .85}); }
-      }
-      b = G.t(36, 16, xtal + ' crystal hits in this block of 80', {c: 'sm', a: 'start'}) + b;
-      return b + G.r(36, 100, 13, 11, {r: 1.5, c: 'mu'}) + G.t(54, 109, 'clear', {c: 'sm', a: 'start'})
-        + G.r(96, 100, 13, 11, {r: 1.5, c: 'mu'}) + G.dot(100, 104, 1) + G.dot(104, 107, 1) + G.dot(102, 109, 1)
-        + G.t(114, 109, 'precipitate', {c: 'sm', a: 'start'})
-        + G.r(184, 100, 13, 11, {r: 1.5, c: 'mu'})
-        + G.p('M190.5 102L195 105.5L190.5 109L186 105.5Z', {f: c, o: .85})
-        + G.t(202, 109, 'crystal', {c: 'sm', a: 'start'})
-        + G.t(160, 128, 'scored by eye today - imagers and automated scoring are not quoted', {c: 'sm'});
-    },
-    oc: 'A scored condition matrix. What it does not give you is diffraction: that happens off the rack, after someone looks at these.'
-  },
-
   '4.12': {
     s: c =>
       G.plate(14, 48, 110, 34, 16, 6, {f: c, wr: .28})

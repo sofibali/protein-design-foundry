@@ -355,11 +355,24 @@ def check(gates, stages, protos, progs):
     # because they are drawing code, but a protocol added to the YAML with no
     # figure would render as a card with a hole in it, so the build checks the
     # registry here rather than letting the page fall back silently.
+    #
+    # A withheld workflow is the one case where the registry is deliberately
+    # short. withhold() thins the payload and runs after this check, which is
+    # what lets 4.11 keep its data; but FIGURES is in the page rather than the
+    # payload, so a drawing left here would ship whichever way the payload is
+    # filtered - and 4.11's drawing carried "crystal hits in this block of 80"
+    # and a caption about diffraction. So the drawing goes where the data
+    # stays, and this is the one place in check() that has to know it.
     drawn, shapes = figures("workflows.html", "FIGURES", ("s", "o", "oc"))
-    for wid in sorted({w["id"] for w in protos["workflows"]} - drawn):
+    expected = {w["id"] for w in protos["workflows"]} - set(WITHHELD_WORKFLOWS)
+    for wid in sorted(expected - drawn):
         errs.append(f"workflow {wid!r} has no figure - add a '{wid}' entry to the FIGURES "
                     f"block in pages/workflows.html, with s:, o: and oc:")
-    for wid in sorted(drawn - {w["id"] for w in protos["workflows"]}):
+    for wid in sorted(drawn & set(WITHHELD_WORKFLOWS)):
+        errs.append(f"pages/workflows.html still draws a figure for {wid!r}, which is "
+                    f"withheld. The drawing is in the page and ships even when the "
+                    f"workflow does not - remove the FIGURES entry and its oc: caption")
+    for wid in sorted(drawn - expected - set(WITHHELD_WORKFLOWS)):
         errs.append(f"pages/workflows.html draws a figure for {wid!r}, which is not a workflow")
     for key, n in sorted(shapes.items()):
         if n != len(drawn):
