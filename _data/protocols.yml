@@ -1057,9 +1057,9 @@ workflows:
     holds: [microserve, steristore_cold, ambistore]
     gives: micrograms, which is plenty for plate assays
     summary: >-
-      His-tag capture on IMAC beads, with bind, wash and elute all on the
-      Bravo deck beside the magnet. Yields micrograms, which is enough for
-      plate assays and not enough for crystallography.
+      Twin-Strep capture on MagStrep magnetic agarose, with bind, wash and
+      elute all on the Bravo deck beside the magnet. IMAC beads only where
+      the construct is His-tagged instead.
     scale: 96 per plate
     time: one hour
     input: "Cleared lysate or a finished cell-free reaction, and tagged beads"
