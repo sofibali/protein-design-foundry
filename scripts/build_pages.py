@@ -336,6 +336,19 @@ def check(gates, stages, protos, progs):
         where = "deck chain" if KINDS.get(kind.get(i)) == "deck" else "workflow's holds: list"
         errs.append(f"instrument {i!r} appears in no {where} — it would render as a dead chip")
 
+    # --- the citations reach the page ---
+    # cites: is carried in the blob whether or not anything renders it, and a
+    # citation nobody can see is the state the audit of 2026-12-11 found and
+    # asked to end. The panel renders it behind a shut disclosure, which is
+    # the whole visibility it should have; this is the check that the
+    # disclosure is still there, since deleting the renderer would leave the
+    # data valid, the build green and the page back where it started.
+    panel = (PAGES / "workflows.html").read_text(encoding="utf-8")
+    for needed in ("w.cites", "derives_from", "no_protocol_source", "components"):
+        if needed not in panel:
+            errs.append(f"pages/workflows.html no longer reads {needed!r}, so the "
+                        f"citations in protocols.yml render nowhere")
+
     # --- every protocol is drawn ---
     # The planner page carries two panels per protocol: a schematic of what
     # physically happens, and a sketch of the readout. They live in the page

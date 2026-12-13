@@ -1379,6 +1379,11 @@ window.PROTOCOLS = {
      "spec": "resuspension; eBlocks at 10 ng/uL, Twist fragments at 0.5 ng/uL"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "No published source: vendor resuspension instructions over this deck's own acoustic normalisation. The audit lists one candidate component source and does not adopt it.",
+    "components": []
+   },
    "note": "The Bravo never touches this protocol, so 384 format costs no extra time. Everywhere the Bravo dispenses, 384 costs 4x.\n"
   },
   {
@@ -1500,6 +1505,32 @@ window.PROTOCOLS = {
      "spec": "chemically competent, as 4.14; outgrown as a pool, never plated. Delivered cold on the day; the coldest position on the system is the 4 C SteriStore"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "No single source: the ordinary pooled-library route rather than one lab's protocol. Four published components sit under it, below.",
+    "components": [
+     {
+      "for": "Type IIS digestion-ligation",
+      "cite": "Engler, Kandzia & Marillonnet, PLoS ONE 2008",
+      "doi": "10.1371/journal.pone.0003647"
+     },
+     {
+      "for": "The overhang set, from NEBridge GetSet",
+      "cite": "Potapov et al., ACS Synth Biol 2018",
+      "doi": "10.1021/acssynbio.8b00333"
+     },
+     {
+      "for": "SPRI paramagnetic beads",
+      "cite": "DeAngelis, Wang & Hawkins, Nucleic Acids Res 1995",
+      "doi": "10.1093/nar/23.22.4742"
+     },
+     {
+      "for": "0.8x ratio size selection",
+      "cite": "Rohland & Reich, Genome Res 2012",
+      "doi": "10.1101/gr.128124.111"
+     }
+    ]
+   },
    "ends": "sequencing, to find out what is actually in the pool",
    "blocked": "NGS path undecided \u2014 in-lab Nanopore or a campus core",
    "note": "Transformation is here only to amplify a pool. For an arrayed build, 4.13 skips cells entirely.\n"
@@ -1613,6 +1644,23 @@ window.PROTOCOLS = {
      "spec": "twice - after the PCR and after the assembly. 1.8x then elute small"
     }
    ],
+   "cites": {
+    "derives_from": [
+     {
+      "cite": "Ruiz Espi et al., bioRxiv 2026",
+      "doi": "10.64898/2026.10.19.759856",
+      "preprint": true,
+      "note": "Circularising-vector Golden Gate into CFPS. The insert is normalised by mass here and by volume in the paper."
+     }
+    ],
+    "components": [
+     {
+      "for": "Golden Gate assembly chemistry",
+      "cite": "Engler, Kandzia & Marillonnet, PLoS ONE 2008",
+      "doi": "10.1371/journal.pone.0003647"
+     }
+    ]
+   },
    "note": "The two SPRI cleanups are the only Bravo steps here, so taking the assembly to 384 quadruples them.\n"
   },
   {
@@ -1729,6 +1777,11 @@ window.PROTOCOLS = {
      "spec": "added in excess after expression; the standard curve is on every plate"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "This facility's own design of experiments on a standard cell- free platform. The audit's two component sources are candidates and stay unadopted.",
+    "components": []
+   },
    "note": "The four cyclers are 3 x 96-well plus 1 x 384-well. The 384 block takes 5-20 uL against the 96 block's 10-100 uL, so both volume levels fit if the 5 uL runs go to the 384 arm. At production scale the 37 C SteriStore replaces the arms: 288 standard positions of static incubation, up to 98% RH.\n"
   },
   {
@@ -1832,6 +1885,17 @@ window.PROTOCOLS = {
      "spec": "detergent-based, plate-compatible; no sonication on deck"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "Ordinary arrayed-expression bench practice with no single source. One component is published and the repository names it by product rather than by paper.",
+    "components": [
+     {
+      "for": "ZYM-5052 autoinduction medium",
+      "cite": "Studier, Protein Expr Purif 2005",
+      "doi": "10.1016/j.pep.2005.01.016"
+     }
+    ]
+   },
    "note": "Growth runs on the Cytomat, not the Bravo deck nests, which hold fixed temperatures and do not aerate. Grown blocks go from the Cytomat to the 4 C SteriStore; static, non-shaking recovery goes to the 37 C one.\n",
    "blocked": "Confirm the Cytomat's temperature range covers 30 C. If it does, yeast and slow-folding constructs stop being blocked on hardware.\n"
   },
@@ -1921,6 +1985,22 @@ window.PROTOCOLS = {
      "spec": "only if the construct is His-tagged: PureCube Ni-INDIGO (20 mM EDTA/DTT) or Pierce High-Capacity Ni-IMAC. Plain Ni-NTA strips in a cell-free reaction"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "A vendor method: the bead manufacturer's bind, wash and elute cycle, over a published affinity-tag system cited below.",
+    "components": [
+     {
+      "for": "The Strep-tag / Strep-Tactin system",
+      "cite": "Schmidt & Skerra, Nat Protoc 2007",
+      "doi": "10.1038/nprot.2007.209"
+     },
+     {
+      "for": "Twin-Strep, the tag the constructs carry",
+      "cite": "Schmidt et al., Protein Expr Purif 2013",
+      "doi": "10.1016/j.pep.2013.08.021"
+     }
+    ]
+   },
    "note": "At 96 lysates an hour this is the dominant cost in the E. coli route. Heat lysis at 95 C in a 96 block removes it, 14 h to 2.1 h. Bead separation is the Bravo's job: a Cavro Magni Flex is a piston-pump pipetting framework with no magnet.\n",
    "blocked": "Not milligrams. Crystallography protein cannot come from here.\n"
   },
@@ -2019,6 +2099,27 @@ window.PROTOCOLS = {
      "spec": "fluorescein or TAMRA; doubles as the aggregation readout"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "This facility's own combination of three published readouts, assembled to avoid a gel. A260/A280 is standard spectrophotometry and no source has been invented for it.",
+    "components": [
+     {
+      "for": "Concentration by split-GFP complementation",
+      "cite": "Cabantous, Terwilliger & Waldo, Nat Biotechnol 2005",
+      "doi": "10.1038/nbt1044"
+     },
+     {
+      "for": "Concentration by HiBiT, the stated alternative",
+      "cite": "Schwinn et al., ACS Chem Biol 2018",
+      "doi": "10.1021/acschembio.7b00549"
+     },
+     {
+      "for": "Fluorescence polarisation in a screening format",
+      "cite": "Lea & Simeonov, Expert Opin Drug Discov 2011",
+      "doi": "10.1517/17460441.2011.537322"
+     }
+    ]
+   },
    "note": "The normalised plate is what 4.9's concentration series starts from, and the per-well correction is logged against the design.\n"
   },
   {
@@ -2133,6 +2234,32 @@ window.PROTOCOLS = {
      "spec": "384-well routine, 1536-well reachable, thermal foil seal on the PlateLoc"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "This facility's own ladder over four established homogeneous formats. Which to reach for first is a cost argument about this deck, not a published method.",
+    "components": [
+     {
+      "for": "NanoBiT split luciferase",
+      "cite": "Dixon et al., ACS Chem Biol 2016",
+      "doi": "10.1021/acschembio.5b00753"
+     },
+     {
+      "for": "HTRF, the rare-earth cryptate donor",
+      "cite": "Mathis, Clin Chem 1993",
+      "doi": "10.1093/clinchem/39.9.1953"
+     },
+     {
+      "for": "AlphaScreen, luminescent oxygen channeling",
+      "cite": "Ullman et al., PNAS 1994",
+      "doi": "10.1073/pnas.91.12.5426"
+     },
+     {
+      "for": "Fluorescence polarisation",
+      "cite": "Lea & Simeonov, Expert Opin Drug Discov 2011",
+      "doi": "10.1517/17460441.2011.537322"
+     }
+    ]
+   },
    "formats": [
     {
      "name": "NanoBiT / split luciferase",
@@ -2252,6 +2379,22 @@ window.PROTOCOLS = {
      "spec": "a known ligand of the site, where an IC50 is wanted. It only displaces a binder it substantially out-competes, so check the affinity gap before trusting a flat curve"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "Standard practice with a canonical origin, cited below for the hotspot arm rather than for the protocol.",
+    "components": [
+     {
+      "for": "The hotspot point-mutant, as alanine-scanning logic",
+      "cite": "Cunningham & Wells, Science 1989",
+      "doi": "10.1126/science.2471267"
+     },
+     {
+      "for": "That delta-signal on a hotspot mutant tracks ddG, shown against SPR",
+      "cite": "Capin et al., Nat Commun 2026",
+      "doi": "10.1038/s41467-026-69741-1"
+     }
+    ]
+   },
    "note": "The hotspot mutant is the only one of the three controls that catches a binder that found the wrong face. A homolog alone cannot: a design whose signal is unmoved by mutating its own designed hotspots did not bind where it was designed to.\n"
   },
   {
@@ -2352,6 +2495,11 @@ window.PROTOCOLS = {
      "spec": "whichever of the four formats 4.7 settled on, off the same source plate"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "Standard practice: a dilution series, a fit, a KD or IC50. The acoustic implementation is this deck's and nothing here is a published assay method.",
+    "components": []
+   },
    "note": "Twelve points, 3-fold, 1 uM at the top is the series the per-design mass budget is costed against; it is a starting series, not a measured optimum. No fit model, replicate count or goodness-of-fit threshold is set yet.\n"
   },
   {
@@ -2444,6 +2592,11 @@ window.PROTOCOLS = {
      "spec": "one per plate, on the PlateLoc. Peeled on the XPeel at up to 200 seals an hour"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "This facility's own, and deliberately uncited: the DSF literature would imply a melt this protocol does not measure.",
+    "components": []
+   },
    "note": "No DSF: neither ATC version has optical detection, so a melt curve has nowhere to be read. The four temperatures are not set, and no unheated reference plate is in the four \u2014 residual binding needs one, and that is worth settling before the first run.\n"
   },
   {
@@ -2558,6 +2711,17 @@ window.PROTOCOLS = {
      "spec": "plating is in scope for titre and QC, lidded on the a4s. Colony picking is not \u2014 nothing returns a clone to liquid"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "Standard practice with a canonical origin, cited below for the pulse. The implementation - two deck nests, one plate move - is this facility's.",
+    "components": [
+     {
+      "for": "Chemical transformation with a ~45 s pulse at 42 C",
+      "cite": "Hanahan, J Mol Biol 1983",
+      "doi": "10.1016/s0022-2836(83)80284-8"
+     }
+    ]
+   },
    "ends": "plating for titre and QC, and sequencing \u2014 nothing picks a colony",
    "note": "A single block ramps at about 12 K/min and takes three minutes to cross 4 C to 42 C; a cycler in another cart cannot time the pulse at all. Two fixed-temperature nests and one plate move is the only way to get 45 seconds.\n"
   },
@@ -2649,6 +2813,22 @@ window.PROTOCOLS = {
      "spec": "needs the Echo 6XX; the 525 cannot transfer DMSO"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "Ordinary crystallisation practice over two published methods, cited below. The hard limits - 10 mg/mL, the Echo 6XX, unquoted imaging - are facility facts.",
+    "components": [
+     {
+      "for": "Commercial sparse-matrix screens",
+      "cite": "Jancarik & Kim, J Appl Crystallogr 1991",
+      "doi": "10.1107/S0021889891004430"
+     },
+     {
+      "for": "Acoustic drop setting and in-situ co-crystallisation",
+      "cite": "Yin et al., Acta Crystallogr D 2014",
+      "doi": "10.1107/S1399004713034603"
+     }
+    ]
+   },
    "ends": "imaging, then diffraction",
    "blocked": "Needs the Echo 6XX, not the 525 \u2014 the 525 cannot do DMSO, 1536, or the drop volumes this needs. Imagers and automated scoring are unquoted.\n",
    "note": "PlateLoc runs 30-200 C and the a4s 100-195 C, which is why a tray with drops in it is lidded. Trays live in the AmbiStore: 216 standard positions on a carousel.\n"
@@ -2749,6 +2929,11 @@ window.PROTOCOLS = {
      "spec": "percent effect is read against them, so they are columns on the screening plate rather than a separate run"
     }
    ],
+   "cites": {
+    "derives_from": [],
+    "no_protocol_source": "This facility's own, built on the 4.7 spine with a compound source plate substituted. Yin 2014 applies only if this is ever run as in-situ co-crystallisation.",
+    "components": []
+   },
    "note": "Two things a compound screen needs that are not set yet: a plate quality statistic from the on-plate controls, without which percent effect at 1536 has no error bar, and a DMSO tolerance check for the chosen format, since the four in 4.7 do not tolerate it equally. Source plates return to the AmbiStore between runs, not to a freezer.\n"
   },
   {
@@ -2865,6 +3050,18 @@ window.PROTOCOLS = {
      "spec": "format 3 only: pre-mixed 1:1 at 150 nM"
     }
    ],
+   "cites": {
+    "derives_from": [
+     {
+      "cite": "Capin et al., Nat Commun 2026",
+      "doi": "10.1038/s41467-026-69741-1",
+      "pmc": "PMC13103306",
+      "pmid": 41807394,
+      "note": "Every number attributed to the paper is theirs; the deck mapping is this facility's and is unvalidated."
+     }
+    ],
+    "components": []
+   },
    "blocked": "Three offline components that do not exist yet: the pRM/OR3* sfGFP reporter plasmid, the CI(1-92)+GGSx5 cassette, and a dRecBCD extract.\n",
    "note": "Nothing weaker than ~100 nM is detected. This is the only binding workflow with the Bravo in the chain: at 384 the master mix step costs 32 minutes of the system bottleneck against 3 minutes on the Echo.\n"
   }
@@ -3843,6 +4040,38 @@ window.PROTOCOLS = {
       `<span class="step" data-i="${esc(d)}">${esc(label)}</span>`;
   }).join('');
 
+  // Citations, shut by default and inside the protocol disclosure, so a
+  // reader never trips over one: CLAUDE.md asks for findable rather than
+  // visible, and this is the weakest form of visible there is. The two keys
+  // stay two keys. cites.derives_from is the paper this protocol IS - only
+  // 4.13 and CF2H have one - and cites.components is the paper one named
+  // reagent or step is. Ten of the fifteen have the second and not the
+  // first, so flattening them would read as though every protocol had a
+  // source. Where there is no protocol source the line says what the
+  // protocol is instead, because an empty list cannot say whether anybody
+  // looked. No CSS is added for this: .pnote already spaces its children,
+  // and the inline_css_lines ceiling is one the audit wants coming down.
+  const srcs = w => {
+    const c = w.cites;
+    if (!c) return '';
+    const doi = d => `<a href="https://doi.org/${esc(d)}" rel="noopener">`
+      + `${esc(d)}</a>`;
+    const from = (c.derives_from || []).map(r =>
+      `<p>${esc(r.cite)}`
+      + (r.preprint ? ' &mdash; <b>preprint, not peer reviewed</b>' : '')
+      + `<br>${doi(r.doi)}`
+      + (r.note ? `<br>${esc(r.note)}` : '') + '</p>').join('');
+    const comp = (c.components || []).map(r =>
+      `<p>${esc(r.for)}<br>${esc(r.cite)} &middot; ${doi(r.doi)}</p>`).join('');
+    return '<details class="pnote"><summary>Sources</summary>'
+      + '<p><b>This protocol derives from</b></p>'
+      + (from || `<p>${esc(c.no_protocol_source)}</p>`)
+      + (comp ? '<p><b>A named reagent or step is</b></p>' + comp : '')
+      + '<p>Verified against Crossref 2026-11-23 and recorded in '
+      + 'reference/protocols/00-citation-audit.md.</p>'
+      + '</details>';
+  };
+
   const holds = w => {
     const h = w.holds || [];
     if (!h.length) return '';
@@ -3964,6 +4193,7 @@ window.PROTOCOLS = {
           <h4>Expected outcome</h4>
           ${figO(w, ph.c)}
           ${w.note ? `<h4>Notes</h4><p class="body">${esc(w.note)}</p>` : ''}
+          ${srcs(w)}
           ${w.protocol ? `<p class="meta">${esc(w.protocol)}</p>` : ''}
         </details>
       </div>

@@ -1114,6 +1114,38 @@
       `<span class="step" data-i="${esc(d)}">${esc(label)}</span>`;
   }).join('');
 
+  // Citations, shut by default and inside the protocol disclosure, so a
+  // reader never trips over one: CLAUDE.md asks for findable rather than
+  // visible, and this is the weakest form of visible there is. The two keys
+  // stay two keys. cites.derives_from is the paper this protocol IS - only
+  // 4.13 and CF2H have one - and cites.components is the paper one named
+  // reagent or step is. Ten of the fifteen have the second and not the
+  // first, so flattening them would read as though every protocol had a
+  // source. Where there is no protocol source the line says what the
+  // protocol is instead, because an empty list cannot say whether anybody
+  // looked. No CSS is added for this: .pnote already spaces its children,
+  // and the inline_css_lines ceiling is one the audit wants coming down.
+  const srcs = w => {
+    const c = w.cites;
+    if (!c) return '';
+    const doi = d => `<a href="https://doi.org/${esc(d)}" rel="noopener">`
+      + `${esc(d)}</a>`;
+    const from = (c.derives_from || []).map(r =>
+      `<p>${esc(r.cite)}`
+      + (r.preprint ? ' &mdash; <b>preprint, not peer reviewed</b>' : '')
+      + `<br>${doi(r.doi)}`
+      + (r.note ? `<br>${esc(r.note)}` : '') + '</p>').join('');
+    const comp = (c.components || []).map(r =>
+      `<p>${esc(r.for)}<br>${esc(r.cite)} &middot; ${doi(r.doi)}</p>`).join('');
+    return '<details class="pnote"><summary>Sources</summary>'
+      + '<p><b>This protocol derives from</b></p>'
+      + (from || `<p>${esc(c.no_protocol_source)}</p>`)
+      + (comp ? '<p><b>A named reagent or step is</b></p>' + comp : '')
+      + '<p>Verified against Crossref 2026-11-23 and recorded in '
+      + 'reference/protocols/00-citation-audit.md.</p>'
+      + '</details>';
+  };
+
   const holds = w => {
     const h = w.holds || [];
     if (!h.length) return '';
@@ -1235,6 +1267,7 @@
           <h4>Expected outcome</h4>
           ${figO(w, ph.c)}
           ${w.note ? `<h4>Notes</h4><p class="body">${esc(w.note)}</p>` : ''}
+          ${srcs(w)}
           ${w.protocol ? `<p class="meta">${esc(w.protocol)}</p>` : ''}
         </details>
       </div>

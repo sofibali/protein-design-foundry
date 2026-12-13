@@ -347,6 +347,78 @@ def main():
                  "and its date instead. If this is genuine authorship credit, "
                  "it belongs on a `lead:` line in _projects/")
 
+    # `cites:` on a workflow, against the citation audit.
+    #
+    # reference/protocols/00-citation-audit.md resolved every DOI it asserts
+    # live against the Crossref REST API on 2026-11-23 and states that nothing
+    # in it is cited from memory. That standard is only worth anything if the
+    # data file cannot drift away from it, so every doi: under workflows:
+    # must appear in the audit - the same pointer check `programme:` gets
+    # against programmes.yml, for the same reason: a citation nobody verified
+    # is worse than no citation, because it reads as though somebody did.
+    #
+    # It does not check the other direction. The audit holds candidate
+    # citations it deliberately does not adopt, so a DOI in the audit and not
+    # in the data is the normal case, not a fault.
+    # Matched as substrings of the audit rather than by pulling DOIs out of it
+    # with a pattern: Hanahan 1983 is 10.1016/s0022-2836(83)80284-8 and the
+    # brackets inside it end any regex that also has to stop at the bracket
+    # closing a markdown link. Asking whether the audit contains this string
+    # is the question anyway.
+    audit = ROOT / "reference/protocols/00-citation-audit.md"
+    audit_text = audit.read_text().lower() if audit.exists() else None
+    if audit_text is None:
+        fail("_data/protocols.yml", "reference/protocols/00-citation-audit.md is "
+                                    "gone, so cites: cannot be checked against it")
+
+    protos = yaml.safe_load((ROOT / "_data/protocols.yml").read_text())
+    for w in protos.get("workflows") or []:
+        wid = w.get("id")
+        cites = w.get("cites")
+        if not cites:
+            fail("_data/protocols.yml", f"workflow {wid!r} has no cites: - a protocol "
+                                        f"with no published source says so, it does "
+                                        f"not leave the key off")
+            continue
+        extra = set(cites) - {"derives_from", "components", "no_protocol_source"}
+        if extra:
+            fail("_data/protocols.yml",
+                 f"workflow {wid!r}: cites: has {', '.join(sorted(extra))}, which is "
+                 f"neither derives_from:, components: nor no_protocol_source:")
+        for key in ("derives_from", "components"):
+            if not isinstance(cites.get(key), list):
+                fail("_data/protocols.yml",
+                     f"workflow {wid!r}: cites.{key} must be a list, empty if the "
+                     f"audit found nothing")
+        # An empty derives_from: is only a statement that somebody looked if it
+        # is paired with the reason. This is the half the audit asked for.
+        derives = cites.get("derives_from") or []
+        if bool(derives) == bool(cites.get("no_protocol_source")):
+            fail("_data/protocols.yml",
+                 f"workflow {wid!r}: cites: needs exactly one of a non-empty "
+                 f"derives_from: or a no_protocol_source: line saying what the "
+                 f"protocol is instead")
+        for entry in derives + (cites.get("components") or []):
+            if not isinstance(entry, dict):
+                fail("_data/protocols.yml", f"workflow {wid!r}: a cites: entry is not "
+                                            f"a mapping")
+                continue
+            for required in ("cite", "doi"):
+                if not entry.get(required):
+                    fail("_data/protocols.yml",
+                         f"workflow {wid!r}: a cites: entry has no {required}:")
+            doi = str(entry.get("doi") or "").lower()
+            if audit_text is not None and doi and doi not in audit_text:
+                fail("_data/protocols.yml",
+                     f"workflow {wid!r}: doi {entry.get('doi')!r} is not in "
+                     f"reference/protocols/00-citation-audit.md. Verify it there "
+                     f"first - this file does not hold unverified citations")
+        for entry in cites.get("components") or []:
+            if isinstance(entry, dict) and not entry.get("for"):
+                fail("_data/protocols.yml",
+                     f"workflow {wid!r}: a component citation has no for:, so it does "
+                     f"not say which reagent or step it is the source of")
+
     # The five archetypes in programmes.yml and the five worked examples in
     # _projects/ were disjoint sets until 2026-12-07, so neither page could
     # show the other - although the comment on the `enzymes` entry already

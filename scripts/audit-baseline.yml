@@ -28,6 +28,9 @@
 #                                nothing linking them to the fifteen STAR
 #                                Methods documents and the verified DOIs
 #                                already sitting in reference/protocols/.
+#                                Lowered 15 -> 0 on 2026-12-13: every workflow
+#                                now carries cites:, and check_data.py holds
+#                                each doi: against 00-citation-audit.md.
 
 ceilings:
   data_prose_fields: 188
@@ -35,4 +38,4 @@ ceilings:
   pages_without_noscript: 6
   projects_without_hypothesis: 5
   token_declaration_sites: 7
-  workflows_without_cites: 15
+  workflows_without_cites: 0
