@@ -1042,10 +1042,16 @@ def main():
     # nothing. Checked against gates.yml, not stripped from it.
     gates = {gid: {k: v for k, v in g.items() if k != "note"}
              for gid, g in gates.items()}
+    # withhold() comes BEFORE derive(), not after. derive() computes each
+    # cart's runs: list from the workflow list, so filtering afterwards left
+    # "4.11" in the runs: arrays of the Echo and the AmbiStore - shipped in
+    # the payload, on the live page, after everything else had been cleaned
+    # out. Anything derived from the workflow list has to be derived from the
+    # list the pages actually get.
+    protos = withhold(protos)
     protos = derive(protos)
     if not SHOW_PHASE2:
         protos, progs = hide_phase2(protos, progs)
-    protos = withhold(protos)
 
     # The landing page answers "can the foundry take my project". It needs the
     # programmes, the loops each one runs, and the gates those loops decide at
