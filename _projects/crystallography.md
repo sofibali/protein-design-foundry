@@ -1,4 +1,16 @@
 ---
+# Hidden from the public site 2026-12-13. Crystallography is phase 2, and the
+# decision is that nothing about it belongs on the public pages beyond the
+# future-capabilities blurb in _data/future.yml. published: false takes this
+# document out of site.projects, so the page is not built and the row
+# disappears from projects/index.md without that template knowing anything
+# about it; scripts/build_search_index.py skips it for the same reason.
+#
+# The file stays, and check_data.py still validates it, which is the same
+# bargain SHOW_PHASE2 strikes in scripts/build_pages.py: the data is kept and
+# checked, it is just not shipped. Deleting it would lose the only written
+# record of what the campaign was for.
+published: false
 title: Automated crystallography and fragment soaking
 summary: The workflow that drives the most hardware decisions and is the least automated of them.
 programme: structure

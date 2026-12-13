@@ -265,6 +265,12 @@ def projects(base):
     docs = []
     for p in sorted((ROOT / "_projects").glob("*.md")):
         fm, body = frontmatter(p)
+        # Jekyll drops published: false from site.projects, so the page is not
+        # built and the index must not point at it either - a search hit on a
+        # URL that 404s is worse than no hit. Added 2026-12-13 for the
+        # crystallography project; see its front matter for why.
+        if fm.get("published") is False:
+            continue
         docs.append({
             "kind": "project",
             "id": "project:" + p.stem,
