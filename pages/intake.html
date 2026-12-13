@@ -985,15 +985,10 @@ function plans() {
   }
   let ids = tail(R[route] || []);
   if (A.supply === 'you') { const i = ids.indexOf('4.6'); if (i > 0) ids = ids.slice(i); }
-  // 4.11 is crystallography and it is the only protocol the old "What should
-  // it be?" chips ever reached. Five of their six buttons did nothing at all,
-  // and for a project idea the route is not even computed, so the whole group
-  // was dead there. Removed 2026-12-02; this reads the words instead, which is
-  // where somebody proposing a chaperone says so anyway.
-  if (W['4.11'] && /crystal|chaperone|diffract|x-?ray|structure determination/i
-      .test(val('goal') + ' ' + val('a_what') + ' ' + val('a_how'))) {
-    ids = ids.concat('4.11');
-  }
+  // A rule here used to read the proposal's own words and append a protocol
+  // that was withdrawn on 2026-12-13. Its guard was W[id], so it had already
+  // stopped firing the moment that protocol left the payload - but a dead
+  // rule still ships, and this one named its subject twice over in a regex.
   out.push({name, why, ids});
 
   // a second line worth offering
@@ -1479,9 +1474,9 @@ const SYN = {
   colony:'colonies transformation picking', picking:'colony transformation plating',
   express:'expression cell-free coli', expressed:'expression cell-free coli',
   expression:'cell-free coli arrayed', soluble:'expression qc',
-  // The crystal / crystallography / soak synonyms were dropped 2026-12-13
-  // with the 4.11 protocol they pointed at. A synonym that resolves to
-  // nothing is worse than no synonym: it makes the search look broken.
+  // Three synonyms were dropped here on 2026-12-13 with the protocol they
+  // pointed at. A synonym that resolves to nothing is worse than no synonym:
+  // it makes the search look broken rather than empty.
   selectivity:'counter-screen specificity homolog',
   specificity:'counter-screen selectivity', homolog:'counter-screen selectivity',
   counterscreen:'counter-screen selectivity',

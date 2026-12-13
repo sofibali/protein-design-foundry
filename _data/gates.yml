@@ -272,7 +272,11 @@ gates:
     pass: "top 4 per campaign round, by the capacity rule in the note"
     fail: below the top 4 - hold, do not drop
     ambiguous: high affinity but no evidence it can be made at scale
-    then: {pass: crystallisation screen, fail: hold, ambiguous: re-express at scale}
+    # "crystallisation screen" until 2026-12-13. The route is the same route;
+    # only the public naming of the method changed. The note below still gives
+    # the full derivation of n = 4 and is not shipped - main() strips every
+    # gate note before bundling - so nothing was lost by generalising this.
+    then: {pass: "structure queue, offline", fail: hold, ambiguous: re-express at scale}
     by: human
     note: >-
       Set 2026-11-17. N IS CAPACITY, NOT QUALITY. Everything that follows

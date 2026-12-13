@@ -372,13 +372,6 @@ window.FOUNDRY = {
     "name": "G4FP sensors",
     "status": "proposed",
     "say": "A designed reporter: a protein that answers with light instead of with a binding curve."
-   },
-   {
-    "id": "crystallography",
-    "also": true,
-    "name": "Automated crystallography and fragment soaking",
-    "status": "proposed",
-    "say": "The workflow that drives the most hardware decisions. It waits on the phase 2 carts."
    }
   ]
  },
@@ -508,23 +501,14 @@ window.FOUNDRY = {
    "label": "Structure",
    "sub": "right face?",
    "where": "offrac",
-   "body": "Crystallisation screening, co-crystallisation against soaking, and comparison of the solved interface to the design model. Runs on Fraser lab instruments until the imagers arrive.\n",
+   "body": "The solved interface set against the design model, so a binder is judged on where it sits, not only how well it binds. Runs off-system.\n",
    "gates": [
     "D7",
     "D8"
    ],
-   "protocols": [
-    {
-     "id": "struct.crystal.screen",
-     "status": "planned"
-    }
-   ],
+   "protocols": [],
    "instruments": [
-    "Fraser lab",
-    "imagers pending",
-    "Echo 655 required",
-    "a4s lidder",
-    "AmbiStore D"
+    "off-system"
    ]
   }
  ],
@@ -561,7 +545,7 @@ window.FOUNDRY = {
    "express": "Making the protein, by growth in cells or by cell-free reaction with no growth step at all.",
    "purify": "Pulling the protein out and asking whether it is good enough to test before anything is spent on an assay.",
    "bind": "Asking whether a design binds its target, how tightly, and whether it bound the face it was designed for.",
-   "structure": "Setting crystallisation trays, to ask where a binder actually sits rather than only how well it works."
+   "structure": "Asking where a binder actually sits, rather than only how well it works. Off the system."
   }
  },
  "soon": {
@@ -676,7 +660,7 @@ window.FOUNDRY = {
    "fail": "below the top 4 - hold, do not drop",
    "ambiguous": "high affinity but no evidence it can be made at scale",
    "then": {
-    "pass": "crystallisation screen",
+    "pass": "structure queue, offline",
     "fail": "hold",
     "ambiguous": "re-express at scale"
    },
@@ -846,7 +830,7 @@ window.FOUNDRY = {
   "phase_express": 2,
   "phase_purify": 3,
   "phase_bind": 5,
-  "phase_structure": 1
+  "phase_structure": 0
  },
  "site": "https://sofibali.github.io/protein-design-foundry",
  "loops": [
@@ -959,44 +943,6 @@ window.FOUNDRY = {
    "returns": "Ranked variants around a confirmed hit. The one loop that wants pooled handling and an NGS readout.\n"
   },
   {
-   "id": "structure",
-   "name": "Structure loop",
-   "closes": "months",
-   "steps": [
-    {
-     "label": "pick hits",
-     "where": "compute",
-     "draw": "pick",
-     "t": "days"
-    },
-    {
-     "label": "scale up",
-     "where": "offrac",
-     "draw": "flask",
-     "t": "weeks"
-    },
-    {
-     "label": "crystallise",
-     "where": "rac",
-     "draw": "drop",
-     "t": "days"
-    },
-    {
-     "label": "diffract",
-     "where": "offrac",
-     "draw": "xray",
-     "t": "weeks"
-    },
-    {
-     "label": "compare to model",
-     "where": "compute",
-     "draw": "overlay",
-     "t": "days"
-    }
-   ],
-   "returns": "Filters promoted or demoted against measured structures: where a binder sits, not only how tightly it holds.\n"
-  },
-  {
    "id": "compound",
    "name": "Compound loop",
    "closes": "months",
@@ -1012,18 +958,6 @@ window.FOUNDRY = {
      "where": "compute",
      "draw": "plot",
      "t": "days"
-    },
-    {
-     "label": "co-crystallise",
-     "where": "rac",
-     "draw": "drop",
-     "t": "days"
-    },
-    {
-     "label": "diffract",
-     "where": "offrac",
-     "draw": "xray",
-     "t": "weeks"
     },
     {
      "label": "chemistry",
@@ -1182,14 +1116,6 @@ window.FOUNDRY = {
    "short": "Heat-shock transformation",
    "phase": "dna",
    "gates": []
-  },
-  "4.11": {
-   "name": "Crystallisation screening",
-   "short": "Crystallisation screen",
-   "phase": "structure",
-   "gates": [
-    "D7"
-   ]
   },
   "4.12": {
    "name": "Compound and fragment screening",

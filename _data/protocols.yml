@@ -346,7 +346,7 @@ instruments:
     role: not on the rack
     spec: >
       Not an instrument. The chain leaves the system here — bench work,
-      sequencing, diffraction, or an imager that is not yet on the floor.
+      sequencing, or an instrument that is not yet on the floor.
 
 # ---------------------------------------------------------------------------
 # The carts. Added 2026-11-19, replicating the shape of Ginkgo's own published
@@ -2119,8 +2119,10 @@ loops:
     steps:
       - {label: fragment screen, where: rac, draw: assay, t: days}
       - {label: hits, where: compute, draw: plot, t: days}
-      - {label: co-crystallise, where: rac, draw: drop, t: days}
-      - {label: diffract, where: offrac, draw: xray, t: weeks}
+      # co-crystallise and diffract came out 2026-12-13 with the rest of the
+      # crystallography. The loop still closes: a fragment screen produces
+      # hits and hits go into chemistry, which is the part that runs on the
+      # Echo and PHERAstar spine this loop is costed against.
       - {label: chemistry, where: offrac, draw: chem, t: months}
     returns: >
       Fragment hits taken into chemistry. A service loop rather than part of

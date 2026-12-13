@@ -579,7 +579,10 @@
     'Ambient random access storage': 'ambient',
     'Tip & consumable storage': 'tips',
     'Plate reading': 'reader',
-    'Crystal imaging': 'imaging',
+    // One entry came out on 2026-12-13. Its cart is phase 2 and hidden, so
+    // the lookup never fired - but this map ships in the page source, and
+    // the key was the last thing on this page naming the withdrawn subject.
+    // gpath() falls back for an unknown unitop, so nothing else changes.
   };
   const gpath = u => GPATH[GLYPH[u]] || GPATH.ambient;
 

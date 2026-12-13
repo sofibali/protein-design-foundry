@@ -42,6 +42,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "static" / "search-index.json"
 
+# Read from the builder rather than restated here, so one edit moves both.
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_pages import WITHHELD_WORKFLOWS  # noqa: E402
+
 # Each doc's matched text is capped so one long instrument sheet cannot make
 # the index several hundred KB on its own. The cap is generous: nothing in the
 # repository currently reaches it, and it is here so that it cannot.
@@ -162,6 +166,14 @@ def protocols(base, protos, labels):
     """
     docs = []
     for w in protos["workflows"]:
+        # Withheld workflows are filtered out of the page payload by
+        # build_pages.withhold(), so an index entry for one would link to an
+        # anchor that is not on the page - worse than no hit, because the
+        # search looks like it works and the page looks broken. Imported from
+        # the builder so the two lists cannot drift apart. Added 2026-12-13
+        # with the crystallography withdrawal.
+        if w["id"] in WITHHELD_WORKFLOWS:
+            continue
         binds = [labels.get(i, i) for i in (w.get("deck") or [])]
         holds = [labels.get(i, i) for i in (w.get("holds") or [])]
         gates = w.get("gates") or []

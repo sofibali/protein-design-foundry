@@ -108,13 +108,6 @@ proof:
       say: >-
         A designed reporter: a protein that answers with light instead of
         with a binding curve.
-    - id: crystallography
-      also: true
-      name: Automated crystallography and fragment soaking
-      status: proposed
-      say: >-
-        The workflow that drives the most hardware decisions. It waits on the
-        phase 2 carts.
 
 stages:
 
@@ -208,17 +201,21 @@ stages:
     label: Structure
     sub: right face?
     where: offrac
+    # De-specified 2026-12-13. The stage stays: D7 and D8 are the end of the
+    # binder campaign - which hits earn a structure, and whether the solved
+    # interface matches the model - and D8 is what feeds the design filters
+    # back. How the structure is actually obtained is phase 2, so the method,
+    # the instruments it would need and its open questions are not described
+    # here. They are in _data/future.yml and in the internal record.
     body: >
-      Crystallisation screening, co-crystallisation against soaking, and
-      comparison of the solved interface to the design model. Runs on Fraser
-      lab instruments until the imagers arrive.
+      The solved interface set against the design model, so a binder is judged
+      on where it sits, not only how well it binds. Runs off-system.
     gates: [D7, D8]
-    protocols:
-      - {id: struct.crystal.screen, status: planned}
-    instruments: [Fraser lab, imagers pending, Echo 655 required, a4s lidder, AmbiStore D]
+    protocols: []
+    instruments: [off-system]
     open:
-      - Imagers and automated crystal scoring are not on the system yet, so
-        trays are set here and scored by hand.
+      - Structure determination is not on the system at all. What would bring
+        it on is in the future capabilities.
 
 # NOT ON THE LANDING PAGE since 2026-12-01. This table was the What/Count
 # block under the two blueprint paragraphs; the counts it carried are on the
@@ -287,8 +284,8 @@ types:
       Asking whether a design binds its target, how tightly, and whether it
       bound the face it was designed for.
     structure: >-
-      Setting crystallisation trays, to ask where a binder actually sits
-      rather than only how well it works.
+      Asking where a binder actually sits, rather than only how well it
+      works. Off the system.
 
 # ---------------------------------------------------------------------------
 # Section 4: the sign on the door. One line, and deliberately not a
@@ -497,6 +494,6 @@ limits:
   items:
     - "No FACS, so no yeast-display selection and no libraries at 10^6 and above."
     - "No kinetics. Endpoint and equilibrium only; k_on and k_off need an instrument the deck does not have."
-    - "No milligrams. Plate assays yes, crystallography protein no - that comes from offline expression."
+    - "No milligrams. Plate assays yes; protein at milligram scale comes from offline expression."
     - "No colony picking, so no clonal isolation from a transformation."
     - "No mammalian or CHO expression."

@@ -18,10 +18,6 @@ off-system. The gap, and what would close it, is in the future capabilities.
 to liquid, so well position does not carry identity unless sequencing supplies
 it. This is the unsolved step in the binder pipeline, not a detail.
 
-**No crystal imaging.** Trays are stored on the system but imaged by hand. A
-campaign of 80 trays at 7 timepoints is 560 imaging events, roughly **37 hours
-of human time** against 9 hours of robot time on an imaging cart.
-
 **Centrifugation is not refrigerated** and tops out at 5,000 g, below what
 detergent-based lysis needs to clear. Turbid lysate defeats AlphaScreen and
 fluorescence polarisation, so lysis chemistry is constrained by the centrifuge.

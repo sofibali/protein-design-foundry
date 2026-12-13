@@ -644,6 +644,49 @@ def pipeline(protos):
     }
 
 
+# Workflows that are withheld from the pages. 4.11 Crystallisation screening
+# went on 2026-12-13: crystallography is phase 2 and the decision is that
+# nothing about it reaches the public pages beyond the future-capabilities
+# blurb in _data/future.yml.
+#
+# WITHHELD, NOT DELETED, and the difference matters in three places. The entry
+# keeps its cites:, which check_data.py now requires of every workflow and
+# which check_audit.py counts - strip the citations and the ratchet goes 0 to
+# 1 and reports WORSE, which only a ceiling raise would clear. The entry keeps
+# its FIGURES block in pages/workflows.html, which check() counts against the
+# workflow list. And the entry keeps phase: structure, so the structure phase
+# still has a member at validation time.
+#
+# Which is why this runs AFTER check() rather than at load: everything is
+# validated whole, and only the payload is thinned. Removing a workflow from
+# the data instead would trip all three guards at once.
+WITHHELD_WORKFLOWS = ("4.11",)
+
+# The structure loop is pick hits -> scale up -> crystallise -> diffract ->
+# compare to model, which is crystallography end to end. Its only programme,
+# Structural biology, is already phase 2 and already hidden, so withholding
+# the loop leaves nothing on the pages pointing at it.
+WITHHELD_LOOPS = ("structure",)
+
+
+def withhold(protos):
+    """Drop withheld workflows from the pages' view of the data.
+
+    Filtering in a card renderer would not be enough. bundle() ships the whole
+    parsed structure as JSON, so a withheld workflow's steps, inputs and
+    citations would still be in the served HTML for anyone who opened the
+    source. hide_phase2's docstring sets the standard - hiding means not
+    shipped, not merely not displayed - and this holds to it.
+    """
+    protos = dict(protos)
+    protos["workflows"] = [w for w in protos["workflows"]
+                           if w["id"] not in WITHHELD_WORKFLOWS]
+    if "loops" in protos:
+        protos["loops"] = [l for l in protos["loops"]
+                           if l["id"] not in WITHHELD_LOOPS]
+    return protos
+
+
 def hide_phase2(protos, progs):
     """The pages' view of the data, with everything phase 2 left out.
 
@@ -989,6 +1032,7 @@ def main():
     protos = derive(protos)
     if not SHOW_PHASE2:
         protos, progs = hide_phase2(protos, progs)
+    protos = withhold(protos)
 
     # The landing page answers "can the foundry take my project". It needs the
     # programmes, the loops each one runs, and the gates those loops decide at

@@ -1457,7 +1457,7 @@ window.BLUEPRINT = {
    "label": "Offline",
    "kind": "virtual",
    "role": "not on the rack",
-   "spec": "Not an instrument. The chain leaves the system here \u2014 bench work, sequencing, diffraction, or an imager that is not yet on the floor.\n"
+   "spec": "Not an instrument. The chain leaves the system here \u2014 bench work, sequencing, or an instrument that is not yet on the floor.\n"
   }
  ],
  "workflows": [
@@ -1520,11 +1520,6 @@ window.BLUEPRINT = {
    "id": "4.14",
    "name": "Heat-shock transformation",
    "phase": "dna"
-  },
-  {
-   "id": "4.11",
-   "name": "Crystallisation screening",
-   "phase": "structure"
   },
   {
    "id": "4.12",
@@ -1844,7 +1839,10 @@ window.BLUEPRINT = {
     'Ambient random access storage': 'ambient',
     'Tip & consumable storage': 'tips',
     'Plate reading': 'reader',
-    'Crystal imaging': 'imaging',
+    // One entry came out on 2026-12-13. Its cart is phase 2 and hidden, so
+    // the lookup never fired - but this map ships in the page source, and
+    // the key was the last thing on this page naming the withdrawn subject.
+    // gpath() falls back for an unknown unitop, so nothing else changes.
   };
   const gpath = u => GPATH[GLYPH[u]] || GPATH.ambient;
 
@@ -2027,7 +2025,7 @@ window.BLUEPRINT = {
   document.getElementById('p2sec').hidden = false;
   document.getElementById('p2h').textContent = 'Phase 2 \u00b7 pending';
   document.getElementById('p2intro').textContent =
-    `Four carts the floor plan reserves, all of them driven by crystallography. They are ` +
+    `Four carts the floor plan reserves for phase 2. They are ` +
     `not on the track above because they are not on the track: the room is laid out for ` +
     `them and the system grows from ${RACS.length} carts to ${B.racs.length} when they land.`;
 

@@ -72,6 +72,6 @@ acoustic nanolitre transfer with no tips.
 
 Read [the limits]({{ '/capabilities/limits/' | relative_url }}) before planning
 around any of the above. In short: no frozen storage, no size exclusion, no
-concentrator, no colony picking, and no crystal imaging yet.
+concentrator and no colony picking.
 
 </details>

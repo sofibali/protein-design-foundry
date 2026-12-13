@@ -904,7 +904,7 @@ window.PROTOCOLS = {
    "label": "Offline",
    "kind": "virtual",
    "role": "not on the rack",
-   "spec": "Not an instrument. The chain leaves the system here \u2014 bench work, sequencing, diffraction, or an imager that is not yet on the floor.\n"
+   "spec": "Not an instrument. The chain leaves the system here \u2014 bench work, sequencing, or an instrument that is not yet on the floor.\n"
   }
  ],
  "cart_groups": [
@@ -2726,114 +2726,6 @@ window.PROTOCOLS = {
    "note": "A single block ramps at about 12 K/min and takes three minutes to cross 4 C to 42 C; a cycler in another cart cannot time the pulse at all. Two fixed-temperature nests and one plate move is the only way to get 45 seconds.\n"
   },
   {
-   "id": "4.11",
-   "name": "Crystallisation screening",
-   "short": "Crystallisation screen",
-   "sub": "screens protein, does not make it",
-   "phase": "structure",
-   "draw": "drop",
-   "status": "offline",
-   "deck": [
-    "offline",
-    "echo",
-    "offline"
-   ],
-   "holds": [
-    "ambistore"
-   ],
-   "gives": "nL drops in condition matrices",
-   "summary": "Acoustic sitting drops at 1536 against condition matrices, apo or co-crystallised, lidded and held on the carousel. Protein comes in from offline expression at milligram scale, and scoring is by hand.",
-   "scale": 1536,
-   "time": "hours to set, weeks to grow",
-   "input": "Purified protein at >=10 mg/mL from offline expression, and commercial screens",
-   "output": "1,536 sitting drops, scored clear, precipitate or crystal",
-   "cost": {
-    "bravo": 0,
-    "echo": 9,
-    "reader": 0,
-    "binds": "Echo \u2014 80 trays is 11.5 h on-system against 48.9 h once imaging is done by hand",
-    "worst": 9,
-    "runs": 133,
-    "share": 0.8
-   },
-   "gates": [
-    "D7"
-   ],
-   "steps": [
-    {
-     "step": "Make the protein",
-     "hand": "Flask expression and column purification to milligram scale at 10 mg/mL or better.",
-     "deck": "Off the deck. Bead purification reaches micrograms.",
-     "at": [
-      "offline"
-     ]
-    },
-    {
-     "step": "Set the drops",
-     "hand": "A dedicated drop-setter, or by hand at 96.",
-     "deck": "Acoustic sitting drops at 1536, protein against condition. Eighty trays is 11.5 h on-system.",
-     "at": [
-      "echo"
-     ],
-     "t": "3 min a plate"
-    },
-    {
-     "step": "Close and store the trays",
-     "hand": "A shelf, and a list of which tray is where.",
-     "deck": "A lid, never a seal - both sealers are thermal and a 200 nL drop has no thermal mass to survive either. The carousel returns a tray in as little as 12 seconds.",
-     "at": [
-      "ambistore"
-     ],
-     "t": "weeks to grow"
-    },
-    {
-     "step": "Image and score",
-     "hand": "A microscope. Eighty trays is 48.9 h of hand scoring.",
-     "deck": "Still by hand. The imager cart is not quoted.",
-     "at": [
-      "offline"
-     ]
-    }
-   ],
-   "inputs": [
-    {
-     "item": "Protein at >=10 mg/mL",
-     "spec": "from offline expression. Mag beads cannot reach this"
-    },
-    {
-     "item": "Commercial screens",
-     "spec": "standard sparse-matrix kits as Echo source plates"
-    },
-    {
-     "item": "SwissCI plates",
-     "spec": "sitting-drop, Echo-addressable"
-    },
-    {
-     "item": "Compound stocks in DMSO",
-     "spec": "needs the Echo 6XX; the 525 cannot transfer DMSO"
-    }
-   ],
-   "cites": {
-    "derives_from": [],
-    "no_protocol_source": "Ordinary crystallisation practice over two published methods, cited below. The hard limits - 10 mg/mL, the Echo 6XX, unquoted imaging - are facility facts.",
-    "components": [
-     {
-      "for": "Commercial sparse-matrix screens",
-      "cite": "Jancarik & Kim, J Appl Crystallogr 1991",
-      "doi": "10.1107/S0021889891004430"
-     },
-     {
-      "for": "Acoustic drop setting and in-situ co-crystallisation",
-      "cite": "Yin et al., Acta Crystallogr D 2014",
-      "doi": "10.1107/S1399004713034603"
-     }
-    ]
-   },
-   "ends": "imaging, then diffraction",
-   "blocked": "Needs the Echo 6XX, not the 525 \u2014 the 525 cannot do DMSO, 1536, or the drop volumes this needs. Imagers and automated scoring are unquoted.\n",
-   "note": "PlateLoc runs 30-200 C and the a4s 100-195 C, which is why a tray with drops in it is lidded. Trays live in the AmbiStore: 216 standard positions on a carousel.\n"
-  },
-  {
    "id": "4.12",
    "name": "Compound and fragment screening",
    "short": "Fragment screen",
@@ -3176,44 +3068,6 @@ window.PROTOCOLS = {
    "returns": "Ranked variants around a confirmed hit. The one loop that wants pooled handling and an NGS readout.\n"
   },
   {
-   "id": "structure",
-   "name": "Structure loop",
-   "closes": "months",
-   "steps": [
-    {
-     "label": "pick hits",
-     "where": "compute",
-     "draw": "pick",
-     "t": "days"
-    },
-    {
-     "label": "scale up",
-     "where": "offrac",
-     "draw": "flask",
-     "t": "weeks"
-    },
-    {
-     "label": "crystallise",
-     "where": "rac",
-     "draw": "drop",
-     "t": "days"
-    },
-    {
-     "label": "diffract",
-     "where": "offrac",
-     "draw": "xray",
-     "t": "weeks"
-    },
-    {
-     "label": "compare to model",
-     "where": "compute",
-     "draw": "overlay",
-     "t": "days"
-    }
-   ],
-   "returns": "Filters promoted or demoted against measured structures: where a binder sits, not only how tightly it holds.\n"
-  },
-  {
    "id": "compound",
    "name": "Compound loop",
    "closes": "months",
@@ -3229,18 +3083,6 @@ window.PROTOCOLS = {
      "where": "compute",
      "draw": "plot",
      "t": "days"
-    },
-    {
-     "label": "co-crystallise",
-     "where": "rac",
-     "draw": "drop",
-     "t": "days"
-    },
-    {
-     "label": "diffract",
-     "where": "offrac",
-     "draw": "xray",
-     "t": "weeks"
     },
     {
      "label": "chemistry",
@@ -3418,7 +3260,7 @@ window.PROTOCOLS = {
    "fail": "below the top 4 - hold, do not drop",
    "ambiguous": "high affinity but no evidence it can be made at scale",
    "then": {
-    "pass": "crystallisation screen",
+    "pass": "structure queue, offline",
     "fail": "hold",
     "ambiguous": "re-express at scale"
    },
@@ -3445,7 +3287,7 @@ window.PROTOCOLS = {
   "items": [
    "No FACS, so no yeast-display selection and no libraries at 10^6 and above.",
    "No kinetics. Endpoint and equilibrium only; k_on and k_off need an instrument the deck does not have.",
-   "No milligrams. Plate assays yes, crystallography protein no - that comes from offline expression.",
+   "No milligrams. Plate assays yes; protein at milligram scale comes from offline expression.",
    "No colony picking, so no clonal isolation from a transformation.",
    "No mammalian or CHO expression."
   ]
