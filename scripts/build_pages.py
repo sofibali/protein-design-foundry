@@ -711,6 +711,59 @@ def withhold(protos):
 STAR_DIR = ROOT / "reference" / "protocols"
 
 
+# Markdown's table extension emits a plain row of <td>, which is right for a
+# wide screen and useless on a phone: three columns of which SOURCE is almost
+# always empty (catalogue numbers are deliberately omitted from these
+# documents) and NOTES carries whole sentences. Stacking the rows needs two
+# things the generator does not give us, so they are added here, once, at
+# build time rather than guessed at in CSS:
+#
+#   data-label   the column heading, so a stacked cell can say what it is.
+#                Not on the first cell, which is the row's own name, and not
+#                on an empty one, which disappears entirely.
+#   class="sec"  a section row - bold first cell, every other cell empty -
+#                which is a heading rather than an entry and must not be
+#                drawn as a card. Both halves of that test matter: an
+#                ordinary row that happens to have nothing in SOURCE and
+#                NOTES is not a section, and would read very oddly as one.
+#
+# Neither changes how the table looks on a wide screen.
+_TABLE = re.compile(r"<table>.*?</table>", re.S)
+_TH = re.compile(r"<th[^>]*>(.*?)</th>", re.S)
+_TR = re.compile(r"<tr>(.*?)</tr>", re.S)
+_TD = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+
+
+def stack_labels(html):
+    """Label each body cell with its column, and mark the section rows."""
+    def table(m):
+        head, sep, body = m.group(0).partition("</thead>")
+        if not sep:
+            return m.group(0)
+        labels = [re.sub(r"<[^>]+>", "", t).strip() for t in _TH.findall(head)]
+
+        def row(rm):
+            cells = _TD.findall(rm.group(1))
+            if not cells:
+                return rm.group(0)
+            out = []
+            for i, c in enumerate(cells):
+                lab = labels[i] if i < len(labels) else ""
+                if i == 0 or not c.strip() or not lab:
+                    out.append("<td>%s</td>" % c)
+                else:
+                    out.append('<td data-label="%s">%s</td>'
+                               % (lab.replace("&", "&amp;").replace('"', "&quot;"), c))
+            sec = (cells[0].startswith("<strong>")
+                   and not any(c.strip() for c in cells[1:]))
+            return "<tr%s>\n%s\n</tr>" % (' class="sec"' if sec else "",
+                                           "\n".join(out))
+
+        return head + sep + _TR.sub(row, body)
+
+    return _TABLE.sub(table, html)
+
+
 def star_methods(protos):
     """Attach each workflow's STAR Methods document to its card.
 
@@ -748,7 +801,7 @@ def star_methods(protos):
         for a, b in (("h3", "h6"), ("h2", "h5")):
             html = html.replace("<%s>" % a, "<%s>" % b)
             html = html.replace("</%s>" % a, "</%s>" % b)
-        w["star"] = html
+        w["star"] = stack_labels(html)
     return protos
 
 
