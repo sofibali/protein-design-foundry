@@ -472,3 +472,46 @@ drive the wrong work — or, worse, will be satisfied by moving the records
 that most need to stay next to their rows. Splitting it, or exempting fields
 on rows that carry `checked:`, is a scope decision and belongs to the lead;
 **the ceiling has not been touched.**
+
+---
+
+## Closed 2026-12-14 — the Echo, and the last of the crystallography
+
+**The instrument-sheet question is answered, and it dissolved rather than
+being decided.** It had been put as *keep the facts or strip them*, because
+stripping the Echo and PlateLoc sheets would have taken the stated reason the
+600 Series was required rather than the quoted 525 off the public record.
+Decided 2026-12-14: the instrument is settled instead, and **the Echo is a
+655, for certain**. With the model chosen there is no comparison left to
+preserve, so the argument came off and the capability stayed — DMSO to 100%
+from 384PP 2.0 and LDV source plates, destinations to 1536.
+
+That is worth noting as a pattern. A question of the form *do we publish the
+reasoning for a decision that has not been made* is often best answered by
+making the decision.
+
+**Count at `e9a44e2`, verified against the live site**, over every built page,
+every instrument sheet, `/capabilities/`, `/capabilities/limits/`,
+`/inventory/`, `/projects/` and the search index: **zero** matches for
+`crystal`, `diffract`, `525` or `6XX`. The earlier sweeps missed two surfaces,
+and both are worth recording because neither is a page anyone edits:
+
+- **The limits page renders every `status: gap` entry** from the merged
+  inventory by name and note. The `drop_setter` gap exists only for 4.11, so
+  it was publishing crystallography from a file nobody had looked at.
+  `WITHHELD_FUTURE` now drops it at merge time, on the same terms as the
+  workflows: the entry stays in `future.yml`, which is the record of what the
+  machine cannot do.
+- **The search index is a public surface.** It is built from the *generated*
+  inventory, so it inherited the gap entries and would have returned them to
+  anyone typing "crystal" into the site's search box, with no page in the
+  results carrying the word.
+
+The remaining lesson from the whole withdrawal: **grep the generated files and
+the live site, not the sources.** Every miss in this sequence — the `runs:`
+arrays, the gap entries, the search index — was a string the sources did not
+contain and the build produced.
+
+`reference/` still carries the 525 argument throughout, deliberately. It is
+excluded from the build, it is where the long form belongs, and it is the only
+record of why the 655 was chosen.
