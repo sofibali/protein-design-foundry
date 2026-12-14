@@ -747,9 +747,14 @@ def stack_labels(html):
             if not cells:
                 return rm.group(0)
             out = []
+            # A label is only worth printing when there is something to tell
+            # the line apart from. Most rows here carry a name and one note,
+            # and stamping NOTES on every one of them is a word that says
+            # nothing on a screen that has no room for it.
+            filled = [c for c in cells[1:] if c.strip()]
             for i, c in enumerate(cells):
                 lab = labels[i] if i < len(labels) else ""
-                if i == 0 or not c.strip() or not lab:
+                if i == 0 or not c.strip() or not lab or len(filled) < 2:
                     out.append("<td>%s</td>" % c)
                 else:
                     out.append('<td data-label="%s">%s</td>'
