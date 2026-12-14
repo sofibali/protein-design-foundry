@@ -26,9 +26,9 @@ future:
   vendor: null
   rac: null
   status: gap
-  role: Protein for crystallography.
+  role: Protein at milligram scale.
   note: Magnetic-bead purification gives micrograms. There is no size-exclusion step and no concentrator
-    on the system, so crystallography-grade protein is made off-system for now.
+    on the system, so anything needing milligrams is expressed and purified offline.
 - key: drop_setter
   name: Dedicated crystallisation drop setter
   vendor: null

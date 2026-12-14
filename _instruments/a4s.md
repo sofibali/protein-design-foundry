@@ -44,10 +44,9 @@ lids, and filter-plus-carrier plate combinations are too tall for either
 sealer. That gap opened the day this was corrected and is
 still open.
 
-It also closes off an idea that had been floated for crystallography. Both
-sealers here are thermal — the PlateLoc at 30–200 °C, this one at
-100–195 °C — and a 200 nL drop has no thermal mass to survive either. A wet
-crystallisation tray wants a lid, and there is no longer a candidate
-instrument for putting one on.
+It also closes off a route for wet plates. Both sealers here are thermal — the
+PlateLoc at 30–200 °C, this one at 100–195 °C — and a 200 nL drop has no
+thermal mass to survive either. Such a plate wants a lid, and there is no
+longer a candidate instrument for putting one on.
 
 </details>

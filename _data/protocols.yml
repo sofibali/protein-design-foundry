@@ -1837,13 +1837,13 @@ workflows:
       - item: SwissCI plates
         spec: "sitting-drop, Echo-addressable"
       - item: Compound stocks in DMSO
-        spec: "needs the Echo 6XX; the 525 cannot transfer DMSO"
+        spec: "DMSO off the Echo, to 100% from 384PP 2.0 or LDV source plates"
     cites:
       derives_from: []
       no_protocol_source: >-
         Ordinary crystallisation practice over two published methods,
-        cited below. The hard limits - 10 mg/mL, the Echo 6XX,
-        unquoted imaging - are facility facts.
+        cited below. The hard limits - 10 mg/mL, unquoted imaging -
+        are facility facts.
       components:
         - for: Commercial sparse-matrix screens
           cite: Jancarik & Kim, J Appl Crystallogr 1991
@@ -1853,17 +1853,16 @@ workflows:
           doi: 10.1107/S1399004713034603
     ends: imaging, then diffraction
     blocked: >
-      Needs the Echo 6XX, not the 525 — the 525 cannot do DMSO, 1536, or the
-      drop volumes this needs. Imagers and automated scoring are unquoted.
+      Imagers and automated scoring are unquoted.
     note: >
       PlateLoc runs 30-200 C and the a4s 100-195 C, which is why a tray with
       drops in it is lidded. Trays live in the AmbiStore: 216 standard
       positions on a carousel.
 
-  # Source: the 525 transfers no DMSO and the 6XX takes it to 100% from 384PP
-  # 2.0 and LDV source plates - the Echo sheet in racs: above, and
-  # reference/consumables-ordering-rules.md, which also records that no library
-  # is chosen. The two gaps in note: are recorded in reference/protocols/4.12.md.
+  # Source: the Echo takes DMSO to 100% from 384PP 2.0 and LDV source plates -
+  # the Echo sheet in racs: above, and reference/consumables-ordering-rules.md,
+  # which also records that no library is chosen. The two gaps in note: are
+  # recorded in reference/protocols/4.12.md.
   - id: '4.12'
     name: Compound and fragment screening
     short: Fragment screen
@@ -1876,10 +1875,10 @@ workflows:
     gives: hit list from a compound library
     summary: >-
       4.7's assay at 1536 over a compound source plate in DMSO, read as
-      percent effect against the plate's own controls. Needs an Echo 6XX.
+      percent effect against the plate's own controls.
     scale: 1536
     time: 1-2 h
-    input: "Compound source plates in DMSO on an Echo 6XX, and 4.7's reagents off a second source plate, into one 1536-well assay plate"
+    input: "Compound source plates in DMSO on the Echo, and 4.7's reagents off a second source plate, into one 1536-well assay plate"
     output: "Percent effect per compound against the plate's own controls, in 4.7's units"
     cost: {bravo: 0, echo: 3, reader: 8, binds: "PHERAstar — 8 min for 1536 wells, the same plate cost as 4.7 for four times the wells"}
     gates: []
@@ -1889,8 +1888,8 @@ workflows:
         hand: >-
           A pin tool or a multichannel, with the carryover a pin tool brings.
         deck: >-
-          Acoustic and tipless at 1536. DMSO transfer needs the 6XX-series
-          dispenser; the 525 cannot do it.
+          Acoustic and tipless at 1536, with DMSO straight off the source
+          plate.
         at: ["echo"]
         t: "3 min a plate"
       - step: >-
@@ -1928,7 +1927,7 @@ workflows:
         at: ["ambistore"]
     inputs:
       - item: Compound plates in DMSO
-        spec: "no library chosen yet. Needs the Echo 6XX — the 525 transfers no DMSO at all, from 384PP 2.0 or LDV source plates at up to 100% DMSO"
+        spec: "no library chosen yet. 384PP 2.0 or LDV source plates, at up to 100% DMSO"
       - item: 4.7's detection reagents
         spec: "the same format and the same concentrations, off a second Echo source plate"
       - item: 1536-well assay plate and seal

@@ -8,10 +8,9 @@ specs:
   - {label: Working range here, value: 130–180 °C}
   - {label: Seal time, value: 1–3 s}
   - {label: Seal stock, value: "Roll or sheet, changed by hand"}
-  - {label: Seal types in use, value: "Gas-permeable for culture, foil for anaerobic deep-well, clear peelable for crystallography"}
+  - {label: Seal types in use, value: "Gas-permeable for culture, foil for anaerobic deep-well"}
 unknown:
-  - Whether a crystallisation plate that already holds nanolitre drops survives a heat seal at all
-  - The exact clear peelable part number for crystallography trays
+  - Whether a plate holding nanolitre drops survives a heat seal at all
   - Settable range is from vendor documentation; the 130–180 °C figure came from the proposal and the two have not been reconciled against a single sheet
 ---
 
@@ -40,9 +39,9 @@ discovered rather than designed.
 <details markdown="1">
 <summary markdown="span">Where it stops</summary>
 
-Both sealers on the system are thermal. A 200 nL crystallisation drop has
-almost no thermal mass, so neither is obviously safe over a wet tray, and
-crystallography trays are closed with a lid instead — except that nothing on
-the system currently handles lids either. That gap is still open.
+Both sealers on the system are thermal. A 200 nL drop has almost no thermal
+mass, so neither is obviously safe over an open wet plate, and the alternative
+is a lid — except that nothing on the system currently handles lids. That gap
+is still open.
 
 </details>

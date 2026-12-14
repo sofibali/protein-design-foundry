@@ -681,6 +681,14 @@ WITHHELD_WORKFLOWS = ("4.11",)
 # the loop leaves nothing on the pages pointing at it.
 WITHHELD_LOOPS = ("structure",)
 
+# Gap entries from _data/future.yml that are withheld with it. The limits page
+# renders every status: gap entry by name and note, so a gap that exists only
+# for crystallography is a crystallography string on a public page.
+# drop_setter is one: sitting-drop setting has no use outside 4.11. The entry
+# stays in future.yml, which is the record of what the machine cannot do; it
+# is simply not merged into the generated inventory.
+WITHHELD_FUTURE = ("drop_setter",)
+
 
 def withhold(protos):
     """Drop withheld workflows from the pages' view of the data.
@@ -1014,6 +1022,7 @@ def write_inventory(protos):
         later = (yaml.safe_load(fut.read_text()) or {}).get("future", [])
         if not SHOW_PHASE2:
             later = [i for i in later if i.get("status") != "phase2"]
+        later = [i for i in later if i.get("key") not in WITHHELD_FUTURE]
         insts += later
 
     racs.sort(key=lambda r: r["id"])

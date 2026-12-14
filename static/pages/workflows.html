@@ -2741,10 +2741,10 @@ window.PROTOCOLS = {
     "ambistore"
    ],
    "gives": "hit list from a compound library",
-   "summary": "4.7's assay at 1536 over a compound source plate in DMSO, read as percent effect against the plate's own controls. Needs an Echo 6XX.",
+   "summary": "4.7's assay at 1536 over a compound source plate in DMSO, read as percent effect against the plate's own controls.",
    "scale": 1536,
    "time": "1-2 h",
-   "input": "Compound source plates in DMSO on an Echo 6XX, and 4.7's reagents off a second source plate, into one 1536-well assay plate",
+   "input": "Compound source plates in DMSO on the Echo, and 4.7's reagents off a second source plate, into one 1536-well assay plate",
    "output": "Percent effect per compound against the plate's own controls, in 4.7's units",
    "cost": {
     "bravo": 0,
@@ -2760,7 +2760,7 @@ window.PROTOCOLS = {
     {
      "step": "Transfer compound from the DMSO library",
      "hand": "A pin tool or a multichannel, with the carryover a pin tool brings.",
-     "deck": "Acoustic and tipless at 1536. DMSO transfer needs the 6XX-series dispenser; the 525 cannot do it.",
+     "deck": "Acoustic and tipless at 1536, with DMSO straight off the source plate.",
      "at": [
       "echo"
      ],
@@ -2804,7 +2804,7 @@ window.PROTOCOLS = {
    "inputs": [
     {
      "item": "Compound plates in DMSO",
-     "spec": "no library chosen yet. Needs the Echo 6XX \u2014 the 525 transfers no DMSO at all, from 384PP 2.0 or LDV source plates at up to 100% DMSO"
+     "spec": "no library chosen yet. 384PP 2.0 or LDV source plates, at up to 100% DMSO"
     },
     {
      "item": "4.7's detection reagents",
@@ -3721,7 +3721,7 @@ window.PROTOCOLS = {
       G.plate(14, 48, 110, 34, 16, 6, {f: c, wr: .28})
       + G.t(69, 96, 'compound library', {c: 'lb'}) + G.t(69, 106, 'in DMSO', {c: 'sm'})
       + G.dot(140, 58, 1.8) + G.dot(140, 65, 2) + G.dot(140, 72, 2.2)
-      + G.t(140, 46, 'Echo 6XX', {c: 'sm'})
+      + G.t(140, 46, 'Echo 655', {c: 'sm'})
       + G.r(176, 22, 128, 8, {r: 2, f: c})
       + [0, 1, 2, 3, 4, 5].map(i => G.l(186 + i * 22, 30, 186 + i * 22, 44)).join('')
       + G.t(240, 16, 'the 4.7 reagents, unchanged', {c: 'sm'})

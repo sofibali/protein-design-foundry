@@ -284,15 +284,6 @@ instruments:
     is what lets a gas-permeable culture seal and a foil PCR seal both be resident without a manual roll
     change mid-run. It also covers the agar plates and the filter-plus-carrier stacks that are too tall
     for the PlateLoc.
-- key: drop_setter
-  name: Dedicated crystallisation drop setter
-  vendor: null
-  rac: null
-  status: gap
-  role: Sitting-drop setting independent of acoustic fluid classes.
-  note: Acoustic drop setting is published but needs a validated fluid class per condition, and viscous
-    precipitants fall outside them. The obvious alternative has no drop-setting API, so it would be a
-    custom integration.
 - key: lidder
   name: Lidding and de-lidding
   vendor: null
@@ -307,6 +298,6 @@ instruments:
   vendor: null
   rac: null
   status: gap
-  role: Protein for crystallography.
+  role: Protein at milligram scale.
   note: Magnetic-bead purification gives micrograms. There is no size-exclusion step and no concentrator
-    on the system, so crystallography-grade protein is made off-system for now.
+    on the system, so anything needing milligrams is expressed and purified offline.

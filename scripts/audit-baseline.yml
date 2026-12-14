@@ -33,7 +33,7 @@
 #                                each doi: against 00-citation-audit.md.
 
 ceilings:
-  data_prose_fields: 188
+  data_prose_fields: 187
   inline_css_lines: 1374
   pages_without_noscript: 6
   projects_without_hypothesis: 5

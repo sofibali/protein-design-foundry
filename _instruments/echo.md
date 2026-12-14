@@ -6,13 +6,14 @@ specs:
   - {label: Method, value: "Acoustic droplet ejection — no tips, no contact, no carryover"}
   - {label: Throughput, value: "~400 plates per 20-hour day at 384 format (modelled)"}
   - {label: Per plate, value: "~3 min"}
-  - {label: Per crystallography tray, value: "~9 min"}
   - {label: Destination formats, value: "Up to 1536"}
-  - {label: DMSO, value: "Supported on the 600 Series — required for fragment screening"}
+  # Source: Beckman 600 Series documentation — 384PP 2.0 and LDV source plates
+  # carry DMSO to 100%. Recorded here because it is the reason the compound
+  # routes specify this instrument rather than a contact dispenser.
+  - {label: DMSO, value: "To 100% from 384PP 2.0 and LDV source plates"}
   - {label: Source, value: "Plates only; no source tubes"}
-  - {label: Required model, value: "Echo 655. The proposal line reads Echo 525, which cannot do DMSO, 1536, or the drop volumes crystallography needs"}
 unknown:
-  - Which precipitant fluid classes are validated; 25–35% PEG, high salt and glycerol fall outside the published set
+  - Which fluid classes are validated beyond the published set; viscous and high-salt sources are the ones in doubt
 ---
 
 
@@ -32,10 +33,9 @@ factor of ten on the system bottleneck.
 destination plate. No serial pipetting, no tip-to-tip carryover, and
 arbitrary non-linear spacing if the curve wants it.
 
-**Fragment soaking.** Thousands of compounds from DMSO stocks into existing
-crystallisation drops. This is the thing no person can match, and it is the
-reason the 600 Series requirement is not negotiable — the 525 handles neither DMSO
-nor the volumes.
+**Compound transfer from DMSO.** Thousands of wells from DMSO stocks without
+a tip touching any of them. This is the thing no person can match, and it is
+why the compound routes are built around this instrument.
 
 </details>
 
@@ -44,9 +44,9 @@ nor the volumes.
 <summary markdown="span">The fluid class problem</summary>
 
 Acoustic dispensing works by matching a calibrated fluid class to the liquid
-in the source well. Crystallisation precipitants are where that breaks down:
-25–35% PEG, high salt and glycerol all fall outside the published classes, and
-the realistic expectation is losing 10–30% of a commercial screen.
+in the source well. Viscous and high-salt sources are where that breaks down:
+they fall outside the published classes, and a source the instrument cannot
+classify is a source it will not transfer.
 
 Glycerol-based enzyme master mixes are refused outright, which is what the
 [Magniflex]({{ '/inventory/magniflex/' | relative_url }}) is for.

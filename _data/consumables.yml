@@ -401,8 +401,7 @@ labware:
       NOT branded Small Volume, unlike the 384s - so the well working volume
       is an open item and it is the number that decides whether 4.12's Echo
       transfer lands a usable assay. Get it from the datasheet before the
-      first 1536 run. Gated on the Echo 6XX regardless: the 525 cannot address
-      1536.
+      first 1536 run.
 
   - id: uv-star-384
     name: UV-transparent 384-well microplate
@@ -1984,10 +1983,8 @@ chemicals:
     source: ~
     checked: ~
     note: >-
-      The reason both protocols need the Echo 6XX rather than the 525 - the
-      525 cannot transfer DMSO at all, so this is an instrument gate rather
-      than a purchasing one. DMSO is hygroscopic, which is what limits a
-      compound library's freeze-thaw budget. Not a controlled substance; see
+      DMSO is hygroscopic, which is what limits a compound library's
+      freeze-thaw budget. Not a controlled substance; see
       compound-library for where a control question could actually arise.
       ON THE SHELF, GRADE STILL OPEN (2026-12-07): Sigma-Aldrich D2653 is
       already stocked, so DMSO is not a sourcing problem. But D2653 is a
@@ -3062,8 +3059,7 @@ protein_reagents:
 # ---------------------------------------------------------------------------
 # 13. library
 # ---------------------------------------------------------------------------
-# Bought once, spent in freeze-thaw cycles. Both items are gated on the Echo
-# 6XX: the 525 cannot transfer DMSO or address 1536.
+# Bought once, spent in freeze-thaw cycles.
 
 libraries:
 
@@ -3093,9 +3089,8 @@ libraries:
     note: >-
       The purchase that looks like equipment - a multi-year asset with a
       storage footprint and no consumption rate, which probably belongs in the
-      internal repo's cost model rather than in a reagent inventory. Two
-      things have to settle before it can be ordered. THE ECHO 6XX, because
-      the 525 cannot transfer DMSO at all. And WHICH LIBRARY, because a
+      internal repo's cost model rather than in a reagent inventory. One
+      thing has to settle before it can be ordered: WHICH LIBRARY, because a
       commercial library can contain scheduled compounds and that turns into a
       registration question the moment one is chosen - the only place in this
       whole inventory where a controlled-substance record could arise.
