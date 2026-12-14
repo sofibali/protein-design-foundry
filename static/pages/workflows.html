@@ -40,6 +40,12 @@
     details::details-content{content-visibility:visible !important;
       display:block !important}
     details .ddb,details .why,details .gitems{display:block !important}
+    /* ...but NOT the STAR Methods. Forcing every disclosure open is right for
+       a deck panel that is a few lines; on fourteen whole method documents it
+       took the printed page from about 33 sheets to 55, and this page is
+       printed as a meeting handout. The method is a reference to read on
+       screen, or to print one at a time from reference/protocols/. */
+    .stardoc{display:none !important}
     .bd[hidden]{display:block !important}
     .lbd[hidden]{display:block !important}
     .chev{display:none !important}
