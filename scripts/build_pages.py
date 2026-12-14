@@ -708,6 +708,50 @@ def withhold(protos):
     return protos
 
 
+STAR_DIR = ROOT / "reference" / "protocols"
+
+
+def star_methods(protos):
+    """Attach each workflow's STAR Methods document to its card.
+
+    Fifteen of these were written in November, in proper five-section form
+    with a citation audit behind them, and they have sat in a directory
+    _config.yml excludes from the build - so no reader has ever seen one.
+    They go behind a second disclosure INSIDE the step-by-step panel, two
+    clicks down, because on fourteen cards the full text is most of the page
+    and the site's habit is shut by default.
+
+    Withheld workflows cannot leak this way. withhold() has already taken
+    them out of the list before this runs, so 4.11's document is never read,
+    rather than being read and then filtered.
+
+    Every workflow must have one. A protocol that reaches a reader without
+    its method is the gap this closes, so a missing file fails the build
+    instead of quietly shipping a card with nothing behind the disclosure.
+    """
+    import markdown
+
+    md = markdown.Markdown(extensions=["tables", "sane_lists"],
+                           output_format="html5")
+    for w in protos["workflows"]:
+        src = STAR_DIR / ("%s.md" % w["id"])
+        if not src.exists():
+            sys.exit("%s: no STAR Methods at %s"
+                     % (w["id"], src.relative_to(ROOT)))
+        body = src.read_text(encoding="utf-8")
+        # The H1 repeats the card's own title, which is already on screen.
+        body = re.sub(r"\A#[^\n]*\n", "", body)
+        md.reset()
+        html = md.convert(body)
+        # The card labels its own sections with h4, so the document's
+        # headings sit one level under them rather than competing with them.
+        for a, b in (("h3", "h6"), ("h2", "h5")):
+            html = html.replace("<%s>" % a, "<%s>" % b)
+            html = html.replace("</%s>" % a, "</%s>" % b)
+        w["star"] = html
+    return protos
+
+
 def hide_phase2(protos, progs):
     """The pages' view of the data, with everything phase 2 left out.
 
@@ -1058,6 +1102,8 @@ def main():
     # out. Anything derived from the workflow list has to be derived from the
     # list the pages actually get.
     protos = withhold(protos)
+    # after withhold(), so a withheld protocol's method is never even read
+    protos = star_methods(protos)
     protos = derive(protos)
     if not SHOW_PHASE2:
         protos, progs = hide_phase2(protos, progs)

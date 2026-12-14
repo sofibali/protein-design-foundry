@@ -76,7 +76,7 @@ they do.
 | Bravo 96-channel pipette tips | | The 5 µL × 3 transfer into 384 — four offset quadrant transfers |
 | MultiFlo dispense cassette **[inferred]** | BioTek | The cold master-mix bulk dispense |
 | **Instruments** | | |
-| Echo 525, MultiFlo, Bravo, PlateLoc, PHERAstar (37 °C, Ex 485 / Em 528) | | Holding: MicroServe, 4 °C SteriStore, AmbiStore |
+| Echo 655, MultiFlo, Bravo, PlateLoc, PHERAstar (37 °C, Ex 485 / Em 528) | | Holding: MicroServe, 4 °C SteriStore, AmbiStore |
 
 ## Resource availability
 

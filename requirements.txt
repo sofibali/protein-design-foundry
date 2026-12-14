@@ -1,0 +1,12 @@
+# What the Python scripts need. CI installs this file; there is no Ruby on
+# the machines these are written on, so Jekyll's own dependencies are not here.
+#
+# The pin is the interesting line. pyyaml only PARSES - its version cannot
+# change the bytes of a generated file, so it floats. markdown RENDERS:
+# build_pages.py turns the STAR Methods in reference/protocols/ into the HTML
+# that ships inside static/pages/workflows.html, and that file is tracked and
+# checked for an empty rebuild diff. A different markdown version would emit
+# different bytes and fail that check on a tree nobody had touched. Pin it,
+# and raise the pin deliberately with a rebuild in the same commit.
+pyyaml
+markdown==3.11.2
