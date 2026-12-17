@@ -20,7 +20,7 @@ from the vendor's own Fida Neo brochure, the Fida 1 specification sheet
 | Autosampler temp | 5–55 °C | 5–55 °C | **5–95 °C** |
 | Capillary chamber | 15–55 °C | 15–55 °C | 15–55 °C † |
 | Pressure | 5–3500 mbar | 5–3500 mbar | **1–4000 mbar (improved accuracy)** |
-| Minimum sample | 10 µL | 10 µL | **2 µL** |
+| Minimum sample | 10 µL | 10 µL | **2 µL** † |
 | Capillary swap | manual | manual | **click-on cartridges (semi-automated)** |
 | Size (W×H×D) | 430×480×670 mm | 520×490×610 mm | 500×497×610 mm |
 | Automation | — | not stated | **an API with a built-in SiLA driver** |
@@ -58,6 +58,15 @@ Published documents disagreeing with each other is one thing; a published
 document disagreeing with what a vendor says out loud is another, and the
 second is not a correction until it is in writing.
 
+**And one thing that is not a disagreement but a reading, 2026-12-17.** The
+**2 µL minimum sample volume** in the table above is a **dead volume, not a
+well fill.** The recommended load is **5 µL**, and the analyte side — the
+buffer that fills the capillary — takes about **12 µL a run**, deliverable in
+the plate. The published figure is true; it will also be read as a fill by
+every buyer who sees it, and we read it that way for a month. **Plan deck
+protocols on 5 µL.** The plate runs **unsealed**, so a 96-well run is four
+hours of open 5 µL wells — which is probably why the vial deck exists.
+
 Detector modules are listed inconsistently by the vendor: the specification
 page gives **280 nm (UV, label-free), 480, 530 and 640 nm**; the Evolve
 product page and the June 2026 blog both list only UV, 480 and 640. Treat
@@ -75,7 +84,7 @@ index's "0.5 to 1,000 nm in diameter", are the same claim quoted carelessly —
 
 **The Evolve's advantage over the Neo is not resolution.** Both are "down to
 1%"; it was the Fida 1 that was 5%. What the Evolve actually adds is a 2 µL
-minimum against 10 µL, an autosampler to 95 °C, 1–4000 mbar, click-on
+minimum against 10 µL — though read † on what that 2 µL is — an autosampler to 95 °C, 1–4000 mbar, click-on
 capillary cartridges, and the API. Still do not quote Neo numbers in a 2026
 purchase case — but quote the right reason for it.
 
@@ -348,20 +357,65 @@ still useful but is a different purchase.
 
 ## If this goes into a purchase case
 
+**Revised 2026-12-17**, against the vendor's Model Comparison Table and a
+conversation the same week. Struck through is closed. What is left is what
+still blocks the case, and it is shorter and sharper than it was — which is
+the point of writing the list down rather than re-deriving it each time.
+
 Ask **Fida** for:
 
-1. **Can a plate robot load it?** The question that decides everything else.
-2. Sample-tray format and the loading mechanism — door, drawer or open deck.
-3. **Is it SiLA 2, REST, or both** — and which commands does the API expose?
-   Is there documentation, and is API access licensed separately?
-4. Weight and power draw, which are not published.
-5. List price for an Evolve with the UV and 480 modules.
-6. Capillary cartridge lifetime and cost per cartridge.
-7. Service contract cost.
+1. ~~Can a plate robot load it?~~ **Narrowed, not closed.** There are **two
+   temperature-controlled deck slots, one of which is automation-friendly**,
+   and a June 2026 blog post says the deck "is presented outward for a
+   robotic arm". **Still open: which slot — the 96-well plate position or the
+   vial position — and is it an SBS footprint a gripper can reach?** Those
+   are different answers and only one of them is useful to us.
+2. ~~Sample-tray format.~~ **Answered: 96-well only, no 384**; the second
+   deck normally takes capped vials to 1.5 mL. **Still needed: the plate part
+   number, price and minimum order**, since the plates are described as
+   specific but standardised and we would buy them in quantity.
+3. **Is it SiLA 2, REST, or both** — which commands does the API expose, is
+   there documentation, is access licensed separately? **Unchanged, and still
+   the first thing an integrator will ask for.**
+4. **Weight, power draw, heat output, clearance, bench load.** Confirmed
+   2026-12-17 as published **nowhere**, the comparison table included. Only
+   Fida can close this, so do not spend a demo hunting for it.
+5. **List price for an Evolve, itemised** — with whichever detector modules
+   turn out to exist, see 8.
+6. ~~Capillary cartridge lifetime~~ **— about 400 uses, exchanged by hand**
+   (verbal, 2026-12-17, not in writing). A manual swap every ~400 samples
+   caps the walk-away figure in a workcell; it does not break the case.
+   **Cost per cartridge is still wanted as a quoted line**; the working
+   figure is held in the internal repository, not here.
+7. **Service contract cost**, what it covers, and whether there is Bay Area
+   coverage.
+
+New since this list was written, and the first is decisive:
+
+8. **The detector module list for the Evolve as configured, with part
+   numbers — is there a 640 nm channel?** See † above. This decides the
+   labelling chemistry before a single construct is designed, and it wants a
+   written answer rather than a conversation.
+9. **Maximum capillary temperature**, and whether melts run in the capillary
+   or in the autosampler. See † above.
+10. **Additive tolerances for crude lysate and cell-free** — detergent, DTT,
+    EDTA, imidazole, glycerol. Nothing published touches this and nothing
+    said so far has either, and **the entire crude-lysate argument rests on
+    it.** This is the one to push hardest after 8.
+11. **Evaporation on a four-hour unsealed run at a 5 µL load** — what they
+    recommend, and whether their own users seal plates or move to the vial
+    deck. If the answer is the vial deck, that changes which deck is worth
+    automating.
+12. **Reference sites, preferably local, and whether a sample-run service
+    exists.** Running our own plate on someone else's instrument answers more
+    than a datasheet can, and costs nothing.
 
 Ask **Ginkgo** for: whether they have integrated a Fida instrument on any
 RAC, and what a first integration of a SiLA instrument of this class costs
 in time and money.
+
+The full request, with what we believe and why for each item, is
+`questions/fida.md` in the internal repository.
 
 Compare against a Gator BLI at the same budget line. The honest framing
 is not *FIDA versus BLI for kinetics* — it is **FIDA buys kinetics on
