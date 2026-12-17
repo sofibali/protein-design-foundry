@@ -18,7 +18,7 @@ from the vendor's own Fida Neo brochure, the Fida 1 specification sheet
 | Lambda Dynamics | **no** | yes | yes |
 | Detector | multiple wavelengths | 3 swappable LED modules | click-on, integrated, smaller footprint |
 | Autosampler temp | 5–55 °C | 5–55 °C | **5–95 °C** |
-| Capillary chamber | 15–55 °C | 15–55 °C | 15–55 °C |
+| Capillary chamber | 15–55 °C | 15–55 °C | 15–55 °C † |
 | Pressure | 5–3500 mbar | 5–3500 mbar | **1–4000 mbar (improved accuracy)** |
 | Minimum sample | 10 µL | 10 µL | **2 µL** |
 | Capillary swap | manual | manual | **click-on cartridges (semi-automated)** |
@@ -39,10 +39,34 @@ accuracy (5% → down to 1%), its autosampler range (5–50 → 5–55 °C), its
 capillary chamber (15–45 → 15–55 °C), the Fida 1 autosampler (4–55 → 5–55 °C)
 and the pressure floor on both older models (1 → 5 mbar).
 
+**† Contested 2026-12-17.** A conversation with the vendor produced two
+figures that do not match the table above. They are recorded rather than
+applied, because neither has been confirmed in writing and either could be a
+mis-transcription on our side:
+
+- **Capillary chamber.** We were told the capillary is independently
+  controlled **to 90 °C and can run melts**. The comparison table puts the
+  chamber at 15–55 °C on every model, and 5–95 °C on the Evolve's
+  *autosampler* only. Either the table is stale, or the 90 °C belongs to the
+  autosampler and melts are run some other way. **Plan on 15–55 °C.** It is
+  worth settling rather than leaving: a capillary that genuinely reaches
+  90 °C is a thermal-unfolding readout, which is a different instrument to us
+  than one that is not.
+- **Detector wavelengths** — see the paragraph below.
+
+Published documents disagreeing with each other is one thing; a published
+document disagreeing with what a vendor says out loud is another, and the
+second is not a correction until it is in writing.
+
 Detector modules are listed inconsistently by the vendor: the specification
 page gives **280 nm (UV, label-free), 480, 530 and 640 nm**; the Evolve
 product page and the June 2026 blog both list only UV, 480 and 640. Treat
-530 nm as unconfirmed on the Evolve — that is question F10.
+530 nm as unconfirmed on the Evolve — that is question F10. **Contested
+2026-12-17 †:** a vendor conversation gave the Evolve's modules as **480, 520
+and 540** alongside UV, which matches neither published list. The live
+question is no longer whether 530 exists but whether there is a **640 nm
+channel at all** — the Cy5 limit of detection quoted further down this page
+depends on one, and so does any plan that uses a red label.
 
 **Size range is settled**: the comparison table gives 0.5–500 nm for all
 three models. The 0.3–500 nm figure elsewhere on the site, and the literature
@@ -105,7 +129,7 @@ different pressure programme rather than preparing anything new.
 | Assay length | ~4 min |
 | Pressure | 1 – 3500 mbar |
 | Autosampler | 5 – 50 °C |
-| Capillary chamber | 15 – 45 °C |
+| Capillary chamber | 15 – 45 °C *(the Neo brochure; the 2026 comparison table says 15–55 °C, and 90 °C was given verbally — see † at the top of this page)* |
 | Capillary | fused silica, dynamic or permanent coating |
 | Power | 120–240 VAC, 50/60 Hz |
 | Control | Windows, proprietary Fidabio suite; PDF and .txt export |
