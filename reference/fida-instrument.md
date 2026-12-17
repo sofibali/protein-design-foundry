@@ -12,23 +12,48 @@ from the vendor's own Fida Neo brochure, the Fida 1 specification sheet
 | | **Fida 1** | **Fida Neo** | **Fida Evolve** |
 |---|---|---|---|
 | Status | superseded | what the DTU paper used | **current product** |
-| Size accuracy | not stated | 5% change detectable | **1% change** |
+| Size accuracy | 5% | **down to 1%** | **down to 1%** |
+| Kinetics | **none** | sec–hrs | sec–hrs |
+| Size detection | 0.5–500 nm | 0.5–500 nm | 0.5–500 nm |
+| Lambda Dynamics | **no** | yes | yes |
 | Detector | multiple wavelengths | 3 swappable LED modules | click-on, integrated, smaller footprint |
-| Autosampler temp | 4–55 °C (both chambers) | 5–50 °C | **5–95 °C, ±1 °C per tray** |
-| Capillary chamber | — | 15–45 °C | 15–55 °C |
-| Pressure | 1–3500 mbar | 1–3500 mbar | **1–4000 mbar** |
+| Autosampler temp | 5–55 °C | 5–55 °C | **5–95 °C** |
+| Capillary chamber | 15–55 °C | 15–55 °C | 15–55 °C |
+| Pressure | 5–3500 mbar | 5–3500 mbar | **1–4000 mbar (improved accuracy)** |
 | Minimum sample | 10 µL | 10 µL | **2 µL** |
-| Capillary swap | manual | manual | click-on cartridge, semi-automated |
+| Capillary swap | manual | manual | **click-on cartridges (semi-automated)** |
+| Size (W×H×D) | 430×480×670 mm | 520×490×610 mm | 500×497×610 mm |
 | Automation | — | not stated | **an API with a built-in SiLA driver** |
 
-Detector modules are listed inconsistently by the vendor: the specification
-page gives **280 nm (UV, label-free), 480, 530 and 640 nm**; the product page
-lists only UV, 480 and 640. Size range is given as 0.5–500 nm in one place and
-0.3–500 nm in another. Small discrepancies, but confirm before quoting.
+Every row above except Detector and Automation is the vendor's own **Model
+Comparison Table** (PDF, created 2026-06-04), read 2026-12-17. It is linked
+from the instrument specifications page, which also renders the same table as
+an image:
 
-**Do not quote Neo numbers in a 2026 purchase case.** The Evolve claims
-five times the size resolution and, far more importantly here, ships an
-API. More on that below.
+- `https://7226015.fs1.hubspotusercontent-eu1.net/hubfs/7226015/Brochures/Comparison%20Table%20Fida%20Instruments.pdf`
+- `https://www.fidabio.com/knowledge-base/fida-instrument-specifications`
+
+**Corrected 2026-12-17 against that table.** Five rows here were wrong before,
+all of them flattering the Evolve at the Neo's expense: the Neo's size
+accuracy (5% → down to 1%), its autosampler range (5–50 → 5–55 °C), its
+capillary chamber (15–45 → 15–55 °C), the Fida 1 autosampler (4–55 → 5–55 °C)
+and the pressure floor on both older models (1 → 5 mbar).
+
+Detector modules are listed inconsistently by the vendor: the specification
+page gives **280 nm (UV, label-free), 480, 530 and 640 nm**; the Evolve
+product page and the June 2026 blog both list only UV, 480 and 640. Treat
+530 nm as unconfirmed on the Evolve — that is question F10.
+
+**Size range is settled**: the comparison table gives 0.5–500 nm for all
+three models. The 0.3–500 nm figure elsewhere on the site, and the literature
+index's "0.5 to 1,000 nm in diameter", are the same claim quoted carelessly —
+500 nm radius *is* 1,000 nm diameter, and the index mixes the two units.
+
+**The Evolve's advantage over the Neo is not resolution.** Both are "down to
+1%"; it was the Fida 1 that was 5%. What the Evolve actually adds is a 2 µL
+minimum against 10 µL, an autosampler to 95 °C, 1–4000 mbar, click-on
+capillary cartridges, and the API. Still do not quote Neo numbers in a 2026
+purchase case — but quote the right reason for it.
 
 ---
 
@@ -72,7 +97,7 @@ different pressure programme rather than preparing anything new.
 | Limit of detection | 100 pM FITC in PBS at SNR > 30 (480 module); 1 nM Cy5 (640 module) |
 | Signal-to-noise | > 30; claimed 3× the previous generation |
 | **Size range** | **Rh 0.5 – 500 nm** |
-| Size accuracy | 5% change detectable |
+| Size accuracy | 5% change detectable *(the Neo brochure; the 2026 comparison table says "down to 1%" for the Neo. Two vendor sources disagree — ask)* |
 | **Affinity range** | **pM – mM** |
 | Kinetics range | seconds to hours |
 | Sample capacity | **up to 2 × 96 per run** |
@@ -114,8 +139,13 @@ plate reader. **So the size is not the obstacle. Plate access is.**
 **Still not published anywhere:** weight, power draw or circuit requirement,
 required clearance or ventilation, heat output, bench load rating, **how
 plates are loaded** (door, drawer, open deck), the sample-tray format, and
-**price**. Pricing is quote-only through a configurator. A comparison-table
-PDF exists on their CDN and may hold weight and power; it has not been read.
+**price**. Pricing is quote-only through a configurator.
+
+The comparison-table PDF **has now been read** (2026-12-17) and holds none of
+them. It carries eleven rows — accuracy, kinetics, affinity, size detection,
+measurements, sample sizes, pressure, two temperature ranges, capillary type
+and instrument size — and stops there. So F15 cannot be closed from published
+material by anyone, and asking Fida directly is the only route.
 
 ---
 
@@ -253,20 +283,32 @@ mean **this would be a first integration, not a catalogue item**, and
 first integrations cost time and sit on someone's critical path. Ask
 Ginkgo directly rather than assuming the RAC's generality covers it.
 
-### The one thing nobody publishes
+### One sentence says a robot can load it. Nothing else does
 
-**Nothing on any Fida page says a robot can load the instrument.** It
-takes 2 × 96 sample positions and the tray format is not described. If
-plates seat by hand, the instrument is an offline station regardless of
-how good its API is — which is still useful, but it is a different
-purchase.
+A Fida blog post of 10 June 2026, found 2026-12-17, says of the Evolve:
+*"The deck is presented outward for a robotic arm, and with API software and
+a standard automation driver it plugs into automated workflows."*
+(`https://www.fidabio.com/blogs/fida-evolve-what-is-new-how-it-differs`)
+
+That is the only such statement anywhere. It is marketing rather than a
+specification, it appears on no product page or datasheet, and it names no
+robot, no driver standard and no integration. It is good news and it is not
+enough: it does not give the tray format, does not say whether the deck is
+SBS footprint, and does not say whether a seated plate is reachable by a
+gripper. The instrument takes 2 × 96 positions or vials.
+
+**So F3 narrows rather than closes**, and the question to ask changes shape:
+not "can a robot load it" — they have said it can — but "show me the deck,
+and tell me what has actually done it." If plates seat by hand after all, the
+instrument is an offline station regardless of how good its API is, which is
+still useful but is a different purchase.
 
 ---
 
 ## Limits, stated and implied
 
-- **It needs a size change to see anything.** Neo detects 5%, Evolve
-  claims 1%. A small binder onto a large target is the favourable
+- **It needs a size change to see anything.** Both current models claim
+  down to 1%; 5% was the Fida 1. A small binder onto a large target is the favourable
   geometry; **a small target onto an FP-fusion binder is the bad one** —
   which is exactly the DTU configuration, and exactly why their construct
   carries a whole fluorescent protein that dominates the radius.
@@ -276,7 +318,7 @@ purchase.
 - **Single vendor, single supplier.** Capillaries, consumables and
   software all come from one company in Søborg. The DTU paper has a Fida
   Biosystems author, so read its performance figures accordingly.
-- No published footprint, no published price.
+- No published weight, power draw or price.
 
 ---
 
